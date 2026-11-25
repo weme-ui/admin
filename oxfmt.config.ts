@@ -17,4 +17,5 @@ export default defineConfig({
       'unknown',
     ],
   },
+  ignorePatterns: ['node_modules', 'dist', 'public', '.weme'],
 })

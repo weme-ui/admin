@@ -1,11 +1,15 @@
 // oxlint-disable typescript/consistent-return
 import type { PluginOption } from 'vite'
+import { unheadVueComposablesImports } from '@unhead/vue'
 import Vue from '@vitejs/plugin-vue'
 import VueJsx from '@vitejs/plugin-vue-jsx'
 import MagicString from 'magic-string'
 import path from 'node:path'
 import UnoCSS from 'unocss/vite'
 import AutoImport from 'unplugin-auto-import/vite'
+import { ExternalPackageIconLoader } from 'unplugin-icons/loaders'
+import IconsResolver from 'unplugin-icons/resolver'
+import Icons from 'unplugin-icons/vite'
 import Components from 'unplugin-vue-components/vite'
 import DefineOptions from 'unplugin-vue-define-options/vite'
 import { defineConfig, loadEnv } from 'vite'
@@ -56,11 +60,17 @@ const plugins: PluginOption[] = [
     imports: [
       'vue',
       VueRouterAutoImports,
+      unheadVueComposablesImports,
       {
         'vue-router/auto': ['useLink'],
       },
     ],
-    dirs: ['src/composables'],
+    dirs: [
+      'src/composables',
+      {
+        glob: 'src/runtime/index.ts',
+      },
+    ],
     vueTemplate: true,
     viteOptimizeDeps: true,
   }),
@@ -79,6 +89,21 @@ const plugins: PluginOption[] = [
         names: ['RouterLink', 'RouterView'],
       },
     ],
+    resolvers: [
+      IconsResolver({
+        componentPrefix: 'icon',
+        customCollections: ['@iconify-json/mingcute'],
+      }),
+    ],
+  }),
+
+  // https://github.com/unplugin/unplugin-icons
+  Icons({
+    autoInstall: true,
+    compiler: 'vue3',
+    customCollections: {
+      ...ExternalPackageIconLoader('@iconify-json/mingcute'),
+    },
   }),
 
   // https://github.com/unocss/unocss
@@ -139,6 +164,7 @@ export default defineConfig(({ mode }) => {
         'defu',
         'motion-v',
         'reka-ui',
+        'reka-ui/namespaced',
         'tailwind-merge',
         'tailwind-variants/lite',
       ],

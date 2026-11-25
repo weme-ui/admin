@@ -776,6 +776,52 @@
           "dest": "src/components/ui/popover/popover.props.ts"
         }
       ]
+    },
+    {
+      "name": "icon",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "prefix": "ui",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/icon/icon.vue",
+          "dest": "src/components/ui/icon/icon.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/icon/icon.props.ts",
+          "dest": "src/components/ui/icon/icon.props.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/icon/README.md",
+          "dest": "src/components/ui/icon/README.md"
+        }
+      ]
+    },
+    {
+      "name": "modal",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "prefix": "ui",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/modal/modal.vue",
+          "dest": "src/components/ui/modal/modal.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/modal/modal.style.ts",
+          "dest": "src/components/ui/modal/modal.style.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/modal/modal.props.ts",
+          "dest": "src/components/ui/modal/modal.props.ts"
+        }
+      ]
     }
   ]
 }

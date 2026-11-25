@@ -18,6 +18,11 @@
   ],
   "unocss": {
     "cssVars": {
+      "modal": {
+        "width": "30rem",
+        "bg": "neutral.1",
+        "footer-bg": "neutral.2"
+      },
       "popover": {
         "bg": "neutral.1"
       },
