@@ -55,7 +55,7 @@ const animate = computed(() => motions[props.variant])
     <Motion
       :key="active ? 'active' : 'inactive'"
       v-bind="$attrs"
-      data-slot="animated-toggle-icon"
+      :data-slot="$attrs['data-slot'] || 'animated-toggle-icon'"
       :data-active="toBoolDataAttrValue(active)"
       :initial="animate.initial"
       :animate="animate.animate"

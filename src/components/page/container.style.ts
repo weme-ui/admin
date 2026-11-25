@@ -1,0 +1,11 @@
+import { createVariants } from '~/utils/styles'
+
+export const usePageContainerStyle = createVariants({
+  slots: {
+    root: 'relative flex flex-col',
+    header: 'flex items-center h-10 px-4 gap-3',
+    breadcrumbs: 'text-sm',
+    headerActions: 'flex items-center gap-2 ml-auto',
+    content: 'h-[calc(100vh-56px)] px-4',
+  },
+})
