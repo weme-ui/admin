@@ -1,61 +1,35 @@
 <script lang="ts" setup>
 import { toBoolDataAttrValue } from '~/utils/props'
+import { GlobalWorkspaceSwitchProps } from './workspace-switch.props'
 import { useGlobalWorkspaceSwitchStyle } from './workspace-switch.style'
 
-const active = ref(false)
+defineProps<GlobalWorkspaceSwitchProps>()
+
+const active = defineModel<string>('active', { required: true })
 
 const ui = useGlobalWorkspaceSwitchStyle()
 </script>
 
 <template>
-  <UiPopover
-    v-model:open="active"
-    :content="{ side: 'right', align: 'start' }"
-    :ui="{ content: ui.content() }"
-  >
-    <UiTooltip content="切换工作区" side="right" as-child>
-      <button :data-active="toBoolDataAttrValue(active)" :class="ui.trigger()">
-        <UiIcon name="brand:weme" :class="ui.triggerIcon()" />
-      </button>
-    </UiTooltip>
+  <UiPopover :content="{ side: 'right' }" :ui="{ content: ui.content() }">
+    <template #default="{ open }">
+      <UiTooltip content="切换工作区" side="right" as-child>
+        <button :data-active="toBoolDataAttrValue(open)" :class="ui.trigger()">
+          <UiIcon name="brand:weme" :class="ui.triggerIcon()" />
+        </button>
+      </UiTooltip>
+    </template>
 
     <template #content>
       <ul :class="ui.list()">
-        <li>
-          <div :class="ui.item()">
+        <li v-for="space in spaces" :key="space.id">
+          <div :class="ui.item()" :style="{ '--space-color': space.color }">
             <UiIcon name="mingcute:dots-line" :class="ui.drag()" />
             <div :class="ui.itemIcon()">
-              <UiIcon name="mingcute:ai-fill" class="text-info" />
+              <UiIcon :name="space.icon" class="text-$space-color" />
             </div>
-            <span>内容管理</span>
-            <UiIcon name="mingcute:check-line" :class="ui.indicator()" />
-          </div>
-        </li>
-        <li>
-          <div :class="ui.item()">
-            <UiIcon name="mingcute:dots-line" :class="ui.drag()" />
-            <div :class="ui.itemIcon()">
-              <UiIcon name="mingcute:edit-2-ai-fill" class="text-puerto" />
-            </div>
-            <span>应用设计</span>
-          </div>
-        </li>
-        <li>
-          <div :class="ui.item()">
-            <UiIcon name="mingcute:dots-line" :class="ui.drag()" />
-            <div :class="ui.itemIcon()">
-              <UiIcon name="mingcute:shopping-bag-2-fill" class="text-clay" />
-            </div>
-            <span>商城</span>
-          </div>
-        </li>
-        <li>
-          <div :class="ui.item()">
-            <UiIcon name="mingcute:dots-line" :class="ui.drag()" />
-            <div :class="ui.itemIcon()">
-              <UiIcon name="mingcute:wechat-fill" class="text-green" />
-            </div>
-            <span>微信公众号</span>
+            <span>{{ space.name }}</span>
+            <UiIcon v-if="active === space.id" name="mingcute:check-line" :class="ui.indicator()" />
           </div>
         </li>
       </ul>

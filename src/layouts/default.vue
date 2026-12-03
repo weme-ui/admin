@@ -1,7 +1,10 @@
 <script lang="ts" setup>
 import type { ActivityBarGroup } from '~/components/ui/activity-bar/activity-bar.props'
-import type { NavigationMenuItem } from '~/components/ui/navigation-menu/navigation-menu-item.props'
-import { SplitterGroup, SplitterPanel, SplitterResizeHandle } from 'reka-ui'
+import { useDefaultLayoutStyle } from './default.style'
+
+const { spaces, activeSpace, setActiveSpace } = useSpaces()
+
+const ui = useDefaultLayoutStyle()
 
 const active = ref<string | undefined>('dashboard')
 
@@ -9,35 +12,22 @@ const modules = computed(
   () =>
     [
       {
-        slot: 'content',
+        slot: 'start',
         items: [
           {
             id: 'dashboard',
             label: 'Dashboard',
-            tooltip: 'Go to dashboard',
             icon: 'mingcute:home-1-line',
             activeIcon: 'mingcute:home-1-fill',
           },
-          {
-            id: 'workspace',
-            label: 'Workspace',
-            tooltip: 'Go to workspace',
-            icon: 'mingcute:version-line',
-            activeIcon: 'mingcute:version-fill',
-          },
         ],
       },
+
       {
-        slot: 'footer',
+        slot: 'end',
         items: [
           {
-            id: 'messages',
-            label: 'Messages',
-            icon: 'mingcute:message-2-line',
-            activeIcon: 'mingcute:message-2-fill',
-          },
-          {
-            id: 'settings',
+            id: 'setting',
             label: 'Settings',
             icon: 'mingcute:settings-1-line',
             activeIcon: 'mingcute:settings-1-fill',
@@ -46,270 +36,33 @@ const modules = computed(
       },
     ] satisfies ActivityBarGroup[],
 )
-
-const menus = computed(
-  () =>
-    [
-      [
-        {
-          id: 'manage',
-          type: 'label',
-          label: 'Manage',
-          icon: 'mingcute:tool-line',
-          children: [
-            {
-              id: 'users',
-              type: 'link',
-              label: 'Users',
-              icon: 'mingcute:user-3-line',
-              to: '/users',
-            },
-            {
-              id: 'roles',
-              type: 'link',
-              label: 'Roles',
-              icon: 'mingcute:safe-lock-line',
-              to: '/roles',
-            },
-          ],
-        },
-      ],
-      [
-        {
-          id: 'manage',
-          type: 'label',
-          label: 'Manage',
-          icon: 'mingcute:tool-line',
-          children: [
-            {
-              id: 'users',
-              type: 'link',
-              label: 'Users',
-              icon: 'mingcute:user-3-line',
-              to: '/users',
-            },
-            {
-              id: 'roles',
-              type: 'link',
-              label: 'Roles',
-              icon: 'mingcute:safe-lock-line',
-              to: '/roles',
-            },
-          ],
-        },
-
-        {
-          type: 'separator',
-          label: 'Separator',
-        },
-
-        {
-          id: 'users',
-          type: 'link',
-          label: 'Users',
-          icon: 'mingcute:user-3-line',
-          to: '/users',
-        },
-        {
-          id: 'roles',
-          type: 'link',
-          label: 'Roles',
-          icon: 'mingcute:safe-lock-line',
-          to: '/roles',
-        },
-        {
-          id: 'users',
-          type: 'link',
-          label: 'Users',
-          icon: 'mingcute:user-3-line',
-          to: '/users',
-        },
-        {
-          id: 'roles',
-          type: 'link',
-          label: 'Roles',
-          icon: 'mingcute:safe-lock-line',
-          to: '/roles',
-        },
-        {
-          id: 'users',
-          type: 'link',
-          label: 'Users',
-          icon: 'mingcute:user-3-line',
-          to: '/users',
-        },
-        {
-          id: 'roles',
-          type: 'link',
-          label: 'Roles',
-          icon: 'mingcute:safe-lock-line',
-          to: '/roles',
-        },
-        {
-          id: 'users',
-          type: 'link',
-          label: 'Users',
-          icon: 'mingcute:user-3-line',
-          to: '/users',
-        },
-        {
-          id: 'roles',
-          type: 'link',
-          label: 'Roles',
-          icon: 'mingcute:safe-lock-line',
-          to: '/roles',
-        },
-        {
-          id: 'users',
-          type: 'link',
-          label: 'Users',
-          icon: 'mingcute:user-3-line',
-          to: '/users',
-        },
-        {
-          id: 'roles',
-          type: 'link',
-          label: 'Roles',
-          icon: 'mingcute:safe-lock-line',
-          to: '/roles',
-        },
-        {
-          id: 'users',
-          type: 'link',
-          label: 'Users',
-          icon: 'mingcute:user-3-line',
-          to: '/users',
-        },
-        {
-          id: 'roles',
-          type: 'link',
-          label: 'Roles',
-          icon: 'mingcute:safe-lock-line',
-          to: '/roles',
-        },
-        {
-          id: 'users',
-          type: 'link',
-          label: 'Users',
-          icon: 'mingcute:user-3-line',
-          to: '/users',
-        },
-        {
-          id: 'roles',
-          type: 'link',
-          label: 'Roles',
-          icon: 'mingcute:safe-lock-line',
-          to: '/roles',
-        },
-        {
-          id: 'users',
-          type: 'link',
-          label: 'Users',
-          icon: 'mingcute:user-3-line',
-          to: '/users',
-        },
-        {
-          id: 'roles',
-          type: 'link',
-          label: 'Roles',
-          icon: 'mingcute:safe-lock-line',
-          to: '/roles',
-        },
-        {
-          id: 'users',
-          type: 'link',
-          label: 'Users',
-          icon: 'mingcute:user-3-line',
-          to: '/users',
-        },
-        {
-          id: 'roles',
-          type: 'link',
-          label: 'Roles',
-          icon: 'mingcute:safe-lock-line',
-          to: '/roles',
-        },
-        {
-          id: 'users',
-          type: 'link',
-          label: 'Users',
-          icon: 'mingcute:user-3-line',
-          to: '/users',
-        },
-        {
-          id: 'roles',
-          type: 'link',
-          label: 'Roles',
-          icon: 'mingcute:safe-lock-line',
-          to: '/roles',
-        },
-        {
-          id: 'users',
-          type: 'link',
-          label: 'Users',
-          icon: 'mingcute:user-3-line',
-          to: '/users',
-        },
-        {
-          id: 'roles',
-          type: 'link',
-          label: 'Roles',
-          icon: 'mingcute:safe-lock-line',
-          to: '/roles',
-        },
-        {
-          id: 'users',
-          type: 'link',
-          label: 'Users',
-          icon: 'mingcute:user-3-line',
-          to: '/users',
-        },
-        {
-          id: 'roles',
-          type: 'link',
-          label: 'Roles',
-          icon: 'mingcute:safe-lock-line',
-          to: '/roles',
-        },
-      ],
-    ] satisfies NavigationMenuItem[][],
-)
 </script>
 
 <template>
-  <SplitterGroup direction="horizontal" class="h-full relative">
-    <UiActivityBar v-model:active="active" :groups="modules" class="py-2">
+  <div :class="ui.root()">
+    <UiActivityBar
+      v-model:active="active"
+      :groups="modules"
+      :class="ui.activitybar()"
+      :ui="{ header: ui.activitybarHeader() }"
+    >
       <template #header>
-        <div class="flex size-10 flex-center">
-          <GlobalLogo />
-        </div>
+        <GlobalWorkspaceSwitch
+          :active="activeSpace"
+          :spaces="spaces"
+          @update:active="setActiveSpace"
+        />
       </template>
     </UiActivityBar>
 
-    <SplitterPanel
-      id="primary-sidebar"
-      :default-size="280"
-      :min-size="240"
-      :max-size="400"
-      size-unit="px"
-      class="py-2"
-      collapsible
-    >
-      <div class="relative b b-neutral-3 rounded-lg bg-neutral-2/80 h-full">
-        <UiScrollArea class="size-full">
-          <UiNavigationMenu :items="menus" class="p-3" :ui="{ separator: 'b-neutral-3' }" />
-        </UiScrollArea>
-      </div>
-    </SplitterPanel>
-
-    <SplitterResizeHandle class="w-2" />
-
-    <SplitterPanel id="content-view" class="py-2"> Content </SplitterPanel>
-  </SplitterGroup>
+    <slot>
+      <RouterView />
+    </slot>
+  </div>
 </template>
 
 <style>
 body {
-  @apply bg-base text-foreground;
+  @apply bg-default text-default;
 }
 </style>

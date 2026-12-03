@@ -4,7 +4,7 @@ export default defineTheme({
   name: 'default',
   radius: 'xs',
   aliases: {
-    accent: 'clay',
+    accent: 'puerto',
     neutral: 'iron',
   },
 })
