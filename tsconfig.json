@@ -12,7 +12,14 @@
       "~~/*": ["./*"]
     },
     "resolveJsonModule": true,
-    "types": ["node", "vite/client", "unplugin-icons/types/vue", "vite-plugin-vue-layouts/client"],
+    "types": [
+      "node",
+      "vitest",
+      "vite/client",
+      "@weme-ui/config/client",
+      "unplugin-icons/types/vue",
+      "vite-plugin-vue-layouts/client"
+    ],
     "allowJs": true,
     "strict": true,
     "strictNullChecks": true,

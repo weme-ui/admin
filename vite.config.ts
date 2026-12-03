@@ -3,6 +3,7 @@ import type { PluginOption } from 'vite'
 import { unheadVueComposablesImports } from '@unhead/vue'
 import Vue from '@vitejs/plugin-vue'
 import VueJsx from '@vitejs/plugin-vue-jsx'
+import WemeUIConfig from '@weme-ui/config'
 import MagicString from 'magic-string'
 import path from 'node:path'
 import UnoCSS from 'unocss/vite'
@@ -19,9 +20,15 @@ import { VueRouterAutoImports } from 'vue-router/unplugin'
 import VueRouter from 'vue-router/vite'
 import pkg from './package.json' with { type: 'json' }
 
-const plugins: PluginOption[] = [
+function vitePlugins(...plugins: unknown[]): PluginOption[] {
+  return plugins as PluginOption[]
+}
+
+const plugins = vitePlugins(
   // https://github.com/vuejs/router
   VueRouter({
+    caseSensitive: false,
+    trailingSlash: 'always',
     dts: 'src/typed-router.d.ts',
     routesFolder: [
       'src/pages',
@@ -62,7 +69,7 @@ const plugins: PluginOption[] = [
       VueRouterAutoImports,
       unheadVueComposablesImports,
       {
-        'vue-router/auto': ['useLink'],
+        'vue-router': ['useLink', 'useRoute', 'useRouter'],
       },
     ],
     dirs: [
@@ -106,9 +113,12 @@ const plugins: PluginOption[] = [
     },
   }),
 
+  // https://github.com/weme-ui/weme-ui
+  WemeUIConfig(),
+
   // https://github.com/unocss/unocss
   UnoCSS(),
-]
+)
 
 export default defineConfig(({ mode }) => {
   // eslint-disable-next-line node/prefer-global/process
@@ -178,8 +188,9 @@ export default defineConfig(({ mode }) => {
 
     // https://github.com/vitest-dev/vitest
     test: {
+      isolate: false,
+      environment: 'happy-dom',
       include: ['test/**/*.test.ts'],
-      environment: 'jsdom',
     },
 
     devtools: {

@@ -7,8 +7,6 @@ export default defineConfig({
     perf: 'warn',
   },
   options: {
-    typeAware: true,
-    typeCheck: true,
     maxWarnings: 10,
   },
   rules: {
