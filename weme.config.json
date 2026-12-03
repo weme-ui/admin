@@ -16,6 +16,20 @@
       "prefix": "ui"
     }
   ],
+  "theme": {
+    "accentColors": [
+      "neutral",
+      "brown",
+      "amber",
+      "clay",
+      "green",
+      "indigo",
+      "violet",
+      "crimson",
+      "tomato"
+    ],
+    "neutralColors": ["covert", "gray", "mauve", "slate", "sage", "olive", "sand"]
+  },
   "unocss": {
     "cssVars": {
       "modal": {

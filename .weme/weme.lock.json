@@ -19,147 +19,9 @@
       ]
     },
     {
-      "name": "default-theme",
-      "type": "theme",
-      "registry": "weme-ui/slim",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/themes/slim.theme.ts",
-          "dest": "src/themes/slim.theme.ts"
-        }
-      ]
-    },
-    {
-      "name": "config-provider",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/config-provider/config-provider.vue",
-          "dest": "src/components/ui/config-provider/config-provider.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/config-provider/config-provider.props.ts",
-          "dest": "src/components/ui/config-provider/config-provider.props.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/config-provider/README.md",
-          "dest": "src/components/ui/config-provider/README.md"
-        }
-      ]
-    },
-    {
-      "name": "icon",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/icon/icon.vue",
-          "dest": "src/components/ui/icon/icon.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/icon/icon.props.ts",
-          "dest": "src/components/ui/icon/icon.props.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/icon/README.md",
-          "dest": "src/components/ui/icon/README.md"
-        }
-      ]
-    },
-    {
-      "name": "animated-toggle-icon",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/animated-toggle-icon/animated-toggle-icon.vue",
-          "dest": "src/components/ui/animated-toggle-icon/animated-toggle-icon.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/animated-toggle-icon/animated-toggle-icon.props.ts",
-          "dest": "src/components/ui/animated-toggle-icon/animated-toggle-icon.props.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/animated-toggle-icon/README.md",
-          "dest": "src/components/ui/animated-toggle-icon/README.md"
-        }
-      ]
-    },
-    {
-      "name": "float",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/float/float.vue",
-          "dest": "src/components/ui/float/float.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/float/float.props.ts",
-          "dest": "src/components/ui/float/float.props.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/float/float.style.ts",
-          "dest": "src/components/ui/float/float.style.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/float/README.md",
-          "dest": "src/components/ui/float/README.md"
-        }
-      ]
-    },
-    {
-      "name": "tooltip",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/tooltip/tooltip.vue",
-          "dest": "src/components/ui/tooltip/tooltip.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/tooltip/tooltip.props.ts",
-          "dest": "src/components/ui/tooltip/tooltip.props.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/tooltip/tooltip.style.ts",
-          "dest": "src/components/ui/tooltip/tooltip.style.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/tooltip/README.md",
-          "dest": "src/components/ui/tooltip/README.md"
-        }
-      ]
-    },
-    {
       "name": "activity-bar",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -181,36 +43,13 @@
           "source": "src/components/activity-bar/README.md",
           "dest": "src/components/ui/activity-bar/README.md"
         }
-      ]
-    },
-    {
-      "name": "icon",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/icon/icon.vue",
-          "dest": "src/components/ui/icon/icon.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/icon/icon.props.ts",
-          "dest": "src/components/ui/icon/icon.props.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/icon/README.md",
-          "dest": "src/components/ui/icon/README.md"
-        }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "animated-toggle-icon",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -227,431 +66,13 @@
           "source": "src/components/animated-toggle-icon/README.md",
           "dest": "src/components/ui/animated-toggle-icon/README.md"
         }
-      ]
-    },
-    {
-      "name": "link-overlay",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/link-overlay/link-overlay.vue",
-          "dest": "src/components/ui/link-overlay/link-overlay.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/link-overlay/link-overlay.props.ts",
-          "dest": "src/components/ui/link-overlay/link-overlay.props.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/link-overlay/link-overlay.style.ts",
-          "dest": "src/components/ui/link-overlay/link-overlay.style.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/link-overlay/README.md",
-          "dest": "src/components/ui/link-overlay/README.md"
-        }
-      ]
-    },
-    {
-      "name": "badge",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/badge/badge.vue",
-          "dest": "src/components/ui/badge/badge.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/badge/badge.props.ts",
-          "dest": "src/components/ui/badge/badge.props.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/badge/badge.style.ts",
-          "dest": "src/components/ui/badge/badge.style.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/badge/README.md",
-          "dest": "src/components/ui/badge/README.md"
-        }
-      ]
-    },
-    {
-      "name": "chip",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/chip/chip.vue",
-          "dest": "src/components/ui/chip/chip.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/chip/chip.props.ts",
-          "dest": "src/components/ui/chip/chip.props.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/chip/chip.style.ts",
-          "dest": "src/components/ui/chip/chip.style.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/chip/README.md",
-          "dest": "src/components/ui/chip/README.md"
-        }
-      ]
-    },
-    {
-      "name": "link",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/link/link.vue",
-          "dest": "src/components/ui/link/link.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/link/link.props.ts",
-          "dest": "src/components/ui/link/link.props.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/link/link.style.ts",
-          "dest": "src/components/ui/link/link.style.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/link/README.md",
-          "dest": "src/components/ui/link/README.md"
-        }
-      ]
-    },
-    {
-      "name": "navigation-menu",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/navigation-menu/navigation-menu.vue",
-          "dest": "src/components/ui/navigation-menu/navigation-menu.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/navigation-menu/navigation-menu.props.ts",
-          "dest": "src/components/ui/navigation-menu/navigation-menu.props.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/navigation-menu/navigation-menu.style.ts",
-          "dest": "src/components/ui/navigation-menu/navigation-menu.style.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/navigation-menu/navigation-menu-list.vue",
-          "dest": "src/components/ui/navigation-menu/navigation-menu-list.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/navigation-menu/navigation-menu-list.props.ts",
-          "dest": "src/components/ui/navigation-menu/navigation-menu-list.props.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/navigation-menu/navigation-menu-item.vue",
-          "dest": "src/components/ui/navigation-menu/navigation-menu-item.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/navigation-menu/navigation-menu-item.props.ts",
-          "dest": "src/components/ui/navigation-menu/navigation-menu-item.props.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/navigation-menu/navigation-menu-item.style.ts",
-          "dest": "src/components/ui/navigation-menu/navigation-menu-item.style.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/navigation-menu/README.md",
-          "dest": "src/components/ui/navigation-menu/README.md"
-        }
-      ]
-    },
-    {
-      "name": "scroll-area",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/scroll-area/scroll-area.vue",
-          "dest": "src/components/ui/scroll-area/scroll-area.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/scroll-area/scroll-area.props.ts",
-          "dest": "src/components/ui/scroll-area/scroll-area.props.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/scroll-area/scroll-area.style.ts",
-          "dest": "src/components/ui/scroll-area/scroll-area.style.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/scroll-area/README.md",
-          "dest": "src/components/ui/scroll-area/README.md"
-        }
-      ]
-    },
-    {
-      "name": "icon",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/icon/icon.vue",
-          "dest": "src/components/ui/icon/icon.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/icon/icon.props.ts",
-          "dest": "src/components/ui/icon/icon.props.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/icon/README.md",
-          "dest": "src/components/ui/icon/README.md"
-        }
-      ]
-    },
-    {
-      "name": "button",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/button/button.vue",
-          "dest": "src/components/ui/button/button.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/button/button.props.ts",
-          "dest": "src/components/ui/button/button.props.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/button/button.style.ts",
-          "dest": "src/components/ui/button/button.style.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/button/button.uno.ts",
-          "dest": "src/components/ui/button/button.uno.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/button/README.md",
-          "dest": "src/components/ui/button/README.md"
-        }
-      ]
-    },
-    {
-      "name": "theme",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/theme/theme.vue",
-          "dest": "src/components/ui/theme/theme.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/theme/theme.props.ts",
-          "dest": "src/components/ui/theme/theme.props.ts"
-        }
-      ]
-    },
-    {
-      "name": "use-theme",
-      "type": "composable",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/composables/use-theme.ts",
-          "dest": "src/composables/use-theme.ts"
-        }
-      ]
-    },
-    {
-      "name": "use-theme",
-      "type": "composable",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/composables/use-theme.ts",
-          "dest": "src/composables/use-theme.ts"
-        }
-      ]
-    },
-    {
-      "name": "theme-provider",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/theme-provider/theme-provider.vue",
-          "dest": "src/components/ui/theme-provider/theme-provider.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/theme-provider/theme-provider.props.ts",
-          "dest": "src/components/ui/theme-provider/theme-provider.props.ts"
-        }
-      ]
-    },
-    {
-      "name": "icon",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/icon/icon.vue",
-          "dest": "src/components/ui/icon/icon.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/icon/icon.props.ts",
-          "dest": "src/components/ui/icon/icon.props.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/icon/README.md",
-          "dest": "src/components/ui/icon/README.md"
-        }
-      ]
-    },
-    {
-      "name": "button",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/button/button.vue",
-          "dest": "src/components/ui/button/button.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/button/button.props.ts",
-          "dest": "src/components/ui/button/button.props.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/button/button.style.ts",
-          "dest": "src/components/ui/button/button.style.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/button/button.uno.ts",
-          "dest": "src/components/ui/button/button.uno.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/button/README.md",
-          "dest": "src/components/ui/button/README.md"
-        }
-      ]
-    },
-    {
-      "name": "button-group",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/button-group/button-group.vue",
-          "dest": "src/components/ui/button-group/button-group.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/button-group/button-group.props.ts",
-          "dest": "src/components/ui/button-group/button-group.props.ts"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/button-group/button-group.style.ts",
-          "dest": "src/components/ui/button-group/button-group.style.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/button-group/README.md",
-          "dest": "src/components/ui/button-group/README.md"
-        }
-      ]
-    },
-    {
-      "name": "icon",
-      "type": "component",
-      "registry": "weme-ui/slim",
-      "prefix": "ui",
-      "files": [
-        {
-          "kind": "file",
-          "source": "src/components/icon/icon.vue",
-          "dest": "src/components/ui/icon/icon.vue"
-        },
-        {
-          "kind": "file",
-          "source": "src/components/icon/icon.props.ts",
-          "dest": "src/components/ui/icon/icon.props.ts"
-        },
-        {
-          "kind": "doc",
-          "source": "src/components/icon/README.md",
-          "dest": "src/components/ui/icon/README.md"
-        }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "avatar",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -673,13 +94,204 @@
           "source": "src/components/avatar/README.md",
           "dest": "src/components/ui/avatar/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "badge",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/badge/badge.vue",
+          "dest": "src/components/ui/badge/badge.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/badge/badge.props.ts",
+          "dest": "src/components/ui/badge/badge.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/badge/badge.style.ts",
+          "dest": "src/components/ui/badge/badge.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/badge/README.md",
+          "dest": "src/components/ui/badge/README.md"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "breadcrumb",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/breadcrumb/breadcrumb.vue",
+          "dest": "src/components/ui/breadcrumb/breadcrumb.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/breadcrumb/breadcrumb.style.ts",
+          "dest": "src/components/ui/breadcrumb/breadcrumb.style.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/breadcrumb/breadcrumb.props.ts",
+          "dest": "src/components/ui/breadcrumb/breadcrumb.props.ts"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "button",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/button/button.vue",
+          "dest": "src/components/ui/button/button.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/button/button.props.ts",
+          "dest": "src/components/ui/button/button.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/button/button.style.ts",
+          "dest": "src/components/ui/button/button.style.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/button/button.uno.ts",
+          "dest": "src/components/ui/button/button.uno.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/button/README.md",
+          "dest": "src/components/ui/button/README.md"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "button-group",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/button-group/button-group.vue",
+          "dest": "src/components/ui/button-group/button-group.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/button-group/button-group.props.ts",
+          "dest": "src/components/ui/button-group/button-group.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/button-group/button-group.style.ts",
+          "dest": "src/components/ui/button-group/button-group.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/button-group/README.md",
+          "dest": "src/components/ui/button-group/README.md"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "chip",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/chip/chip.vue",
+          "dest": "src/components/ui/chip/chip.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/chip/chip.props.ts",
+          "dest": "src/components/ui/chip/chip.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/chip/chip.style.ts",
+          "dest": "src/components/ui/chip/chip.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/chip/README.md",
+          "dest": "src/components/ui/chip/README.md"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "config-provider",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/config-provider/config-provider.vue",
+          "dest": "src/components/ui/config-provider/config-provider.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/config-provider/config-provider.props.ts",
+          "dest": "src/components/ui/config-provider/config-provider.props.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/config-provider/README.md",
+          "dest": "src/components/ui/config-provider/README.md"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "float",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/float/float.vue",
+          "dest": "src/components/ui/float/float.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/float/float.props.ts",
+          "dest": "src/components/ui/float/float.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/float/float.style.ts",
+          "dest": "src/components/ui/float/float.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/float/README.md",
+          "dest": "src/components/ui/float/README.md"
+        }
+      ],
+      "prefix": "ui"
     },
     {
       "name": "icon",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -696,13 +308,13 @@
           "source": "src/components/icon/README.md",
           "dest": "src/components/ui/icon/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "link",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -729,36 +341,117 @@
           "source": "src/components/link/README.md",
           "dest": "src/components/ui/link/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
-      "name": "breadcrumb",
+      "name": "link-overlay",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
-          "source": "src/components/breadcrumb/breadcrumb.vue",
-          "dest": "src/components/ui/breadcrumb/breadcrumb.vue"
+          "source": "src/components/link-overlay/link-overlay.vue",
+          "dest": "src/components/ui/link-overlay/link-overlay.vue"
         },
         {
           "kind": "file",
-          "source": "src/components/breadcrumb/breadcrumb.style.ts",
-          "dest": "src/components/ui/breadcrumb/breadcrumb.style.ts"
+          "source": "src/components/link-overlay/link-overlay.props.ts",
+          "dest": "src/components/ui/link-overlay/link-overlay.props.ts"
         },
         {
           "kind": "file",
-          "source": "src/components/breadcrumb/breadcrumb.props.ts",
-          "dest": "src/components/ui/breadcrumb/breadcrumb.props.ts"
+          "source": "src/components/link-overlay/link-overlay.style.ts",
+          "dest": "src/components/ui/link-overlay/link-overlay.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/link-overlay/README.md",
+          "dest": "src/components/ui/link-overlay/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "modal",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/modal/modal.vue",
+          "dest": "src/components/ui/modal/modal.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/modal/modal.style.ts",
+          "dest": "src/components/ui/modal/modal.style.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/modal/modal.props.ts",
+          "dest": "src/components/ui/modal/modal.props.ts"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "navigation-menu",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/navigation-menu/navigation-menu.vue",
+          "dest": "src/components/ui/navigation-menu/navigation-menu.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/navigation-menu/navigation-menu-list.vue",
+          "dest": "src/components/ui/navigation-menu/navigation-menu-list.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/navigation-menu/navigation-menu-item.vue",
+          "dest": "src/components/ui/navigation-menu/navigation-menu-item.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/navigation-menu/navigation-menu.props.ts",
+          "dest": "src/components/ui/navigation-menu/navigation-menu.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/navigation-menu/navigation-menu.style.ts",
+          "dest": "src/components/ui/navigation-menu/navigation-menu.style.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/navigation-menu/navigation-menu-list.props.ts",
+          "dest": "src/components/ui/navigation-menu/navigation-menu-list.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/navigation-menu/navigation-menu-item.props.ts",
+          "dest": "src/components/ui/navigation-menu/navigation-menu-item.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/navigation-menu/navigation-menu-item.style.ts",
+          "dest": "src/components/ui/navigation-menu/navigation-menu-item.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/navigation-menu/README.md",
+          "dest": "src/components/ui/navigation-menu/README.md"
+        }
+      ],
+      "prefix": "ui"
     },
     {
       "name": "popover",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -775,51 +468,105 @@
           "source": "src/components/popover/popover.props.ts",
           "dest": "src/components/ui/popover/popover.props.ts"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
-      "name": "icon",
+      "name": "scroll-area",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
-          "source": "src/components/icon/icon.vue",
-          "dest": "src/components/ui/icon/icon.vue"
+          "source": "src/components/scroll-area/scroll-area.vue",
+          "dest": "src/components/ui/scroll-area/scroll-area.vue"
         },
         {
           "kind": "file",
-          "source": "src/components/icon/icon.props.ts",
-          "dest": "src/components/ui/icon/icon.props.ts"
+          "source": "src/components/scroll-area/scroll-area.props.ts",
+          "dest": "src/components/ui/scroll-area/scroll-area.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/scroll-area/scroll-area.style.ts",
+          "dest": "src/components/ui/scroll-area/scroll-area.style.ts"
         },
         {
           "kind": "doc",
-          "source": "src/components/icon/README.md",
-          "dest": "src/components/ui/icon/README.md"
+          "source": "src/components/scroll-area/README.md",
+          "dest": "src/components/ui/scroll-area/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
-      "name": "modal",
+      "name": "theme-provider",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
-          "source": "src/components/modal/modal.vue",
-          "dest": "src/components/ui/modal/modal.vue"
+          "source": "src/components/theme-provider/theme-provider.vue",
+          "dest": "src/components/ui/theme-provider/theme-provider.vue"
         },
         {
           "kind": "file",
-          "source": "src/components/modal/modal.style.ts",
-          "dest": "src/components/ui/modal/modal.style.ts"
+          "source": "src/components/theme-provider/theme-provider.props.ts",
+          "dest": "src/components/ui/theme-provider/theme-provider.props.ts"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "tooltip",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/tooltip/tooltip.vue",
+          "dest": "src/components/ui/tooltip/tooltip.vue"
         },
         {
           "kind": "file",
-          "source": "src/components/modal/modal.props.ts",
-          "dest": "src/components/ui/modal/modal.props.ts"
+          "source": "src/components/tooltip/tooltip.props.ts",
+          "dest": "src/components/ui/tooltip/tooltip.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/tooltip/tooltip.style.ts",
+          "dest": "src/components/ui/tooltip/tooltip.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/tooltip/README.md",
+          "dest": "src/components/ui/tooltip/README.md"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "use-theme",
+      "type": "composable",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/composables/use-theme.ts",
+          "dest": "src/composables/use-theme.ts"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "default-theme",
+      "type": "theme",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/themes/slim.theme.ts",
+          "dest": "src/themes/slim.theme.ts"
         }
       ]
     }

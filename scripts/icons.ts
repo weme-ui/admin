@@ -1,22 +1,68 @@
-import { info, icons } from '@iconify-json/mingcute'
+import { icons } from '@iconify-json/lucide-extended'
 import fs from 'node:fs'
 
-type IconifyCollection = {
-  prefix: string
-  name: string
-  total: number
-  samples: string[]
-  icons: string[]
-}
+const suffix = '-filled'
+const excludes = [
+  '-block-',
+  '-clock-',
+  '-delete-',
+  '-half-',
+  '-minus-',
+  '-next',
+  '-off-',
+  '-on-',
+  '-prev',
+  '-small-',
+  '-x-',
+  '-lock-',
+  '-key-',
+  '-search-',
+  '-shield-',
+  '-cog-',
+  '-pen-',
+  '-star-',
+  '-collaboration-',
+  '-in-',
+  '-out-',
+  '-1-',
+  '-2-',
+  '-3-',
+  '-4-',
+  '-5-',
+  '-6-',
+  '-7-',
+  '-8-',
+  '-9-',
+  'align-',
+  'arrow-',
+  'arrows-',
+  'caret-',
+  'check-',
+  'chevron-',
+  'circle-',
+  'close-',
+  'delete-',
+  'remove-',
+  'corner-',
+  'down-',
+  'equal-',
+  'git-',
+  'layout-',
+  'left-',
+  'line-',
+  'margin-',
+  'minus-',
+  'panel-',
+  'plus-',
+  'refresh-',
+  'right-',
+  'square-',
+  'text-',
+  'up-',
+]
 
-const filteredIcons: string[] = Object.keys(icons.icons).filter((i) => i.endsWith('-fill'))
+const filtered: string[] = Object.keys(icons.icons)
+  .filter((i) => i.endsWith(suffix) && !excludes.some((e) => i.includes(e)))
+  .map((i) => `${icons.prefix}:${i}`)
 
-const collections: IconifyCollection = {
-  prefix: icons.prefix,
-  name: info.name,
-  total: filteredIcons.length,
-  samples: info.samples || [],
-  icons: filteredIcons,
-}
-
-fs.writeFileSync('public/icons.json', JSON.stringify(collections) + '\n', 'utf-8')
+fs.writeFileSync('public/icons.json', JSON.stringify(filtered) + '\n', 'utf-8')

@@ -23,19 +23,17 @@
 
   // For generated files
   "files.readonlyInclude": {
-    ".weme/*.*": true,
+    "**/**.lock.json": true,
     "**/auto-imports.d.ts": true,
     "**/components.d.ts": true,
     "**/typed-router.d.ts": true
   },
   "files.watcherExclude": {
-    ".weme/*.*": true,
     "**/auto-imports.d.ts": true,
     "**/components.d.ts": true,
     "**/typed-router.d.ts": true
   },
   "search.exclude": {
-    ".weme/*.*": true,
     "**/auto-imports.d.ts": true,
     "**/components.d.ts": true,
     "**/typed-router.d.ts": true
