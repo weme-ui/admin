@@ -6,9 +6,9 @@ export const useScrollAreaStyle = createVariants({
     root: '',
     viewport: 'outline-none rounded-inherit size-full',
     scrollbar:
-      'bg-scrollbar rounded-full my-1 mr-1 flex select-none animate-ease-in-out touch-none data-[state=hidden]:(animate-fade-out animate-duration-100) data-[state=visible]:(animate-fade-in animate-duration-150)',
+      'rounded-full bg-scrollbar flex select-none animate-ease-in-out touch-none data-[state=hidden]:(animate-fade-out animate-duration-100) data-[state=visible]:(animate-fade-in animate-duration-150)',
     thumb:
-      'bg-scrollbar-thumb hover:bg-scrollbar-thumb-hover rounded-inherit transition-colors relative',
+      'rounded-inherit bg-scrollbar-thumb transition-colors relative hover:bg-scrollbar-thumb-hover',
   },
 
   variants: {
