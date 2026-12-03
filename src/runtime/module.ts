@@ -1,125 +1,120 @@
-import type { ComputedRef, Ref } from 'vue'
-import type { RouteLocationMatched } from 'vue-router'
-import type { Module, ModuleDefinition, ModuleHandler, ModuleMenu } from './types'
-import { computed, inject, ref } from 'vue'
-import { useRoute } from 'vue-router'
-import { defineMenu, getDeepestMenu, updateMensMeta } from './internal/menu'
-import { sortByAsc } from './internal/utils'
+import type { Ref } from 'vue'
+import type {
+  Module,
+  RuntimeCallback,
+  RuntimeContext,
+  RuntimeHooksInstance,
+  UserModuleOptions,
+} from './types'
 
-const DEFAULT_MODULE_ICON = 'ri:apps-line'
-const DEFAULT_MODULE_ACTIVE_ICON = 'ri:apps-fill'
+const DEFAULT_MODULE_ICON = 'mingcute:classify-3-line'
+const DEFAULT_MODULE_ACTIVE_ICON = 'mingcute:classify-3-fill'
 
 /**
- * The modules injection key is used to inject the modules into the application.
+ * The module manager
  */
-export const MODULE_INJECTION_KEY = Symbol('weme.runtime.module')
+export class ModuleManager {
+  private hooks: RuntimeHooksInstance
+  private modulesRef: Ref<Module[]>
+
+  constructor(modulesRef: Ref<Module[]>, hooks: RuntimeHooksInstance) {
+    this.modulesRef = modulesRef
+    this.hooks = hooks
+
+    this.bindHooks()
+  }
+
+  /**
+   * Get the modules
+   *
+   * @param fn The filter function
+   * @returns The modules
+   */
+  getModules(fn?: (module: Module) => boolean): Readonly<Module[]> {
+    const modules = fn ? this.modulesRef.value.filter(fn) : this.modulesRef.value
+
+    return modules.toSorted((a, b) => {
+      const orderBySort = (a.sort || 0) - (b.sort || 0)
+      if (orderBySort !== 0) return orderBySort
+
+      const orderBySpace = a.space.localeCompare(b.space)
+      if (orderBySpace !== 0) return orderBySpace
+
+      return a.id.localeCompare(b.id)
+    })
+  }
+
+  /**
+   * Register a module
+   *
+   * @param options The user module options
+   * @returns The registered module
+   */
+  async register(options: UserModuleOptions): Promise<Module> {
+    if (this.modulesRef.value.some((m) => m.id === options.id)) {
+      throw new Error(`Module ${options.id} already registered`)
+    }
+
+    const newModule: Module = {
+      id: options.id,
+      space: options.space || 'internal',
+      name: options.name,
+      icon: options.icon || DEFAULT_MODULE_ICON,
+      activeIcon:
+        options.activeIcon || options.icon === DEFAULT_MODULE_ICON
+          ? DEFAULT_MODULE_ACTIVE_ICON
+          : options.icon,
+      path: options.path || '',
+      sort: options.sort || this.modulesRef.value.length + 1,
+      hidden: options.hidden === undefined ? false : options.hidden,
+    }
+
+    return newModule
+  }
+
+  /**
+   * Bind hooks
+   */
+  private bindHooks() {
+    this.hooks.hook('module:ready', (module) => {
+      if (!this.modulesRef.value.some((m) => m.id === module.id)) {
+        this.modulesRef.value.push(module)
+      }
+    })
+  }
+}
+
+/**
+ * Load modules
+ *
+ * @param ctx The runtime context
+ */
+export async function loadModules(ctx: RuntimeContext) {
+  const installers = import.meta.glob<RuntimeCallback>('~/modules/**/module.config.ts', {
+    eager: true,
+    import: 'default',
+  })
+
+  await Promise.all(Object.entries(installers).map(async ([, installer]) => installer(ctx)))
+}
 
 /**
  * Define a module
  *
- * The module is a collection of components, pages, and other resources that are
- * used to build the application.
- *
- * @param id - The module id
- * @param definition - The module definition
- * @returns The module handler
+ * @param options The user module options
+ * @returns The user callback
  */
-export function defineModule(id: string, definition: ModuleDefinition): ModuleHandler {
-  if (!definition.name) {
+export function defineModule(options: UserModuleOptions): RuntimeCallback {
+  if (!options.id || options.id.trim() === '') {
+    throw new Error('Module ID is required')
+  }
+  if (!options.name || options.name.trim() === '') {
     throw new Error('Module name is required')
   }
 
-  return (modules, metas, hooks) => {
-    if (modules.value.some((m) => m.id === id)) {
-      throw new Error(`Module ${id} already defined`)
-    }
-
-    const menus: ModuleMenu[] = []
-    const definitionMenus = (definition.menus || []).toSorted(sortByAsc)
-
-    definitionMenus.forEach((menu) => {
-      menus.push(defineMenu(id, menu, id))
+  return (ctx) => {
+    ctx.modules.register(options).then((module) => {
+      ctx.hooks.callHook('module:register', module, options.menus, ctx)
     })
-
-    const defaultMenuPath =
-      definitionMenus.length > 0 ? getDeepestMenu(menus[0]).path : definition.path
-
-    const newModule: Module = {
-      id,
-      name: definition.name,
-      description: definition.description,
-      tooltip: definition.tooltip || definition.name,
-      icon: definition.icon || DEFAULT_MODULE_ICON,
-      activeIcon:
-        definition.activeIcon || definition.icon === DEFAULT_MODULE_ICON
-          ? DEFAULT_MODULE_ACTIVE_ICON
-          : definition.icon,
-      path: defaultMenuPath || '',
-      sort: definition.sort || modules.value.length + 1,
-      hidden: definition.hidden === undefined ? false : definition.hidden,
-      menus: menus.length > 0 ? menus : undefined,
-    }
-
-    modules.value.push(newModule)
-
-    // Define the module meta
-    metas.value.push({
-      id: newModule.id,
-      module: newModule.id,
-      name: newModule.name,
-      description: newModule.description,
-      icon: newModule.icon,
-    })
-
-    // Update the module menu metas
-    updateMensMeta(metas, menus)
-
-    // Call the module setup function
-    definition.setup?.(newModule)
-
-    // Call the module ready hook
-    hooks.callHook('module:ready', newModule)
-  }
-}
-
-interface UseModulesReturn {
-  store: Ref<Module[]>
-  matched: ComputedRef<Module | undefined>
-  findModules: (...moduleIds: string[]) => Module[]
-}
-
-/**
- * Use the modules composable
- *
- * @example
- * ```ts
- * const { store, matched, findModule } = useModules()
- *
- * // Get the module store
- * console.log(store.value)
- *
- * // Get the matched module
- * console.log(matched.value)
- *
- * // Find modules by id
- * console.log(findModules('module-id'))
- * console.log(findModules('module-id-1', 'module-id-2'))
- * ```
- */
-export function useModules(): UseModulesReturn {
-  const route = useRoute()
-
-  const leading = computed<RouteLocationMatched>(() => route.matched[0])
-  const store = inject<Ref<Module[]>>(MODULE_INJECTION_KEY, ref<Module[]>([]))
-  const matched = computed(() => store.value.find((m) => leading.value.path.startsWith(`/${m.id}`)))
-
-  function findModules(...moduleIds: string[]): Module[] {
-    return store.value.filter((m) => moduleIds.includes(m.id)).toSorted(sortByAsc)
-  }
-
-  return {
-    store,
-    matched,
-    findModules,
   }
 }

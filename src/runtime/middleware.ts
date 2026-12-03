@@ -1,22 +1,35 @@
 import type { NavigationGuard, RouteLocationNormalized } from 'vue-router'
-import type { RuntimeCallback } from './types'
+import type { RuntimeCallback, RuntimeContext } from './types'
 
 interface MiddlewareHandler {
   (to: RouteLocationNormalized, from: RouteLocationNormalized): ReturnType<NavigationGuard>
 }
-
 /**
  * Define a middleware
  *
  * @param handler - The middleware handler
- * @returns The middleware callback
+ * @returns The user callback
  */
 export function defineMiddleware(handler: MiddlewareHandler): RuntimeCallback {
-  return ({ router }) => {
-    router.beforeEach((to, from) => {
+  return (ctx) => {
+    ctx.router.beforeEach((to, from) => {
       if (handler(to, from) === false) {
         return false
       }
     })
   }
+}
+
+/**
+ * Load middlewares
+ *
+ * @param ctx The runtime context
+ */
+export async function loadMiddlewares(ctx: RuntimeContext) {
+  const middlewares = import.meta.glob<RuntimeCallback>('~/middlewares/**/install.ts', {
+    eager: true,
+    import: 'default',
+  })
+
+  await Promise.all(Object.entries(middlewares).map(async ([, middleware]) => middleware(ctx)))
 }

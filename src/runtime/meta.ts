@@ -1,0 +1,130 @@
+import type { RouteRecordRaw } from 'vue-router'
+import type { ModuleMenu, ModuleMeta, RuntimeHooksInstance } from './types'
+import { setupLayouts } from 'virtual:generated-layouts'
+import { routes } from 'vue-router/auto-routes'
+import { resolveDottedPath } from './utils'
+
+/**
+ * The meta manager
+ */
+export class MetaManager {
+  private hooks: RuntimeHooksInstance
+  private metaRef: Ref<ModuleMeta[]>
+
+  constructor(metaRef: Ref<ModuleMeta[]>, hooks: RuntimeHooksInstance) {
+    this.metaRef = metaRef
+    this.hooks = hooks
+
+    this.bindHooks()
+  }
+
+  /**
+   * Extend the routes meta
+   *
+   * @param routes The routes
+   * @param routes The parent
+   */
+  private extendRoutes(routes: RouteRecordRaw[], parent: string = '') {
+    const extendedRoutes: RouteRecordRaw[] = []
+    const prev = parent
+
+    for (const r of routes) {
+      const route = { ...r }
+
+      const matched = this.metaRef.value.find((m) => {
+        if ((!route.name && route.path === '') || route.path === '/') {
+          return false
+        }
+
+        const path = resolveDottedPath(m.id)
+        return route.path.startsWith('/') || (route.name && (route.name as string).startsWith('/'))
+          ? path === route.name ||
+              path === route.path ||
+              `${path}/` === route.path ||
+              `${path}/index` === route.path
+          : path === `${parent}/${route.path}`
+      })
+
+      if (matched) {
+        route.meta = {
+          ...route.meta,
+          id: matched.id,
+          module: matched.module,
+          name: matched.name,
+          description: matched.description,
+          icon: matched.icon,
+        }
+      }
+
+      if (route.children && route.children.length > 0) {
+        parent += (
+          route.path.startsWith('/') && route.path !== '' ? route.path : `/${route.path}`
+        ).replace(/\/$/, '')
+
+        route.children = this.extendRoutes(route.children, parent)
+      }
+      parent = matched || (route.children && route.children.length > 0) ? prev : ''
+
+      extendedRoutes.push(route)
+    }
+
+    return extendedRoutes
+  }
+
+  /**
+   * Make menus meta
+   *
+   * @param menus The menus
+   */
+  private makeMenusMeta(menus: ModuleMenu[]) {
+    menus.forEach((menu) => {
+      if (!this.metaRef.value.some((m) => m.id === menu.id)) {
+        this.metaRef.value.push({
+          id: menu.id,
+          module: menu.module,
+          name: menu.label,
+          description: menu.description,
+          icon: menu.icon,
+        })
+
+        if (menu.children && menu.children.length > 0) {
+          this.makeMenusMeta(menu.children)
+        }
+      }
+    })
+  }
+
+  /**
+   * Bind hooks
+   */
+  private bindHooks() {
+    // Set modules meta
+    this.hooks.hook('module:ready', (module, menus) => {
+      if (!this.metaRef.value.some((m) => m.id === module.id)) {
+        const newMeta: ModuleMeta = {
+          id: module.id,
+          module: module.id,
+          name: module.name,
+          description: module.description,
+          icon: module.icon,
+        }
+
+        this.metaRef.value.push(newMeta)
+
+        if (menus && menus.length > 0) {
+          this.makeMenusMeta(menus)
+        }
+      }
+    })
+
+    // Setup routes meta
+    this.hooks.hook('runtime:mount', ({ router }) => {
+      const layoutRoutes = setupLayouts(routes)
+      const extendedRoutes = this.extendRoutes(layoutRoutes)
+
+      extendedRoutes.forEach((route) => {
+        router.addRoute(route)
+      })
+    })
+  }
+}

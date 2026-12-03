@@ -1,98 +1,166 @@
-import type { VueHeadClient } from '@unhead/vue/client'
+import type { VueHeadClient } from '@unhead/vue/types'
 import type { Pinia } from 'pinia'
-import type { App, Ref } from 'vue'
+import type { App } from 'vue'
 import type { Router } from 'vue-router'
-import type { Hook } from './internal/hook'
+import type { Hook } from './hook'
+import type { MenuManager } from './menu'
+import type { MetaManager } from './meta'
+import type { ModuleManager } from './module'
+import type { SpaceManager } from './space'
+
+export type { MetaManager, ModuleManager, SpaceManager, MenuManager }
 
 // ============================================================================
 // Runtime
 // ============================================================================
+// #region runtime
 
 export interface RuntimeContext {
   app: App<Element>
   router: Router
   head: VueHeadClient
   pinia: Pinia
-  hooks: Hook<RuntimeHooks>
-  modules: Ref<Module[]>
-  meta: Ref<ModuleMenuMeta[]>
+  hooks: RuntimeHooksInstance
+  spaces: SpaceManager
+  modules: ModuleManager
+  menus: MenuManager
+  meta: MetaManager
 }
 
+export type RuntimeHooksInstance = Hook<RuntimeHooks>
+
 export interface RuntimeHooks {
-  'module:ready': (mod: Module) => void
-  'module:mounted': (mod: Module) => void
-  'runtime:ready': (ctx: RuntimeContext) => void
+  // space
+  'space:ready': (space: Space, ctx: RuntimeContext) => MaybePromise<void>
+  'space:activate': (spaceId: string) => MaybePromise<void>
+
+  // module
+  'module:register': (
+    module: Module,
+    menus: UserModuleMenuOptions[],
+    ctx: RuntimeContext,
+  ) => MaybePromise<void>
+  'module:ready': (module: Module, menus: ModuleMenu[], ctx: RuntimeContext) => MaybePromise<void>
+
+  // runtime
+  'runtime:mount': (ctx: RuntimeContext) => MaybePromise<void>
+  'runtime:ready': (ctx: RuntimeContext) => MaybePromise<void>
 }
 
 export interface RuntimeCallback {
-  (ctx: RuntimeContext): void | Promise<void>
+  (ctx: RuntimeContext): MaybePromise<void>
 }
+
+// #endregion
+
+// ============================================================================
+// Space
+// ============================================================================
+// #region space
+
+export type SpaceType = 'internal' | 'user'
+
+export interface Space {
+  id: string
+  type: SpaceType
+  name: string
+  icon: string
+  color: string
+  sort: number
+  hidden?: boolean
+}
+
+export interface UserSpaceOptions {
+  id: string
+  name: string
+  icon: string
+  color?: string
+  sort?: number
+}
+
+// #endregion
 
 // ============================================================================
 // Module
 // ============================================================================
+// #region module
 
 export interface Module {
   id: string
+  space: string
   name: string
   description?: string
-  tooltip?: string
   icon: string
   activeIcon?: string
   path: string
   sort: number
-  hidden: boolean
-  menus?: ModuleMenu[]
+  hidden?: boolean
 }
 
-export type ModuleDefinition = Partial<Omit<Module, 'name' | 'menus'>> & {
-  name: string
-  menus?: ModuleMenuDefinition[]
-  setup?: (module: Module) => void
-}
+export type UserModuleOptions = Prettify<
+  Partial<Omit<Module, 'id' | 'name'>> & {
+    id: string
+    name: string
+    menus: UserModuleMenuOptions[]
+    setup?: () => MaybePromise<void>
+  }
+>
 
-export interface ModuleHandler {
-  (modules: Ref<Module[]>, metas: Ref<ModuleMenuMeta[]>, hooks: Hook<RuntimeHooks>): void
-}
+// #endregion
 
 // ============================================================================
 // Menu
 // ============================================================================
+// #region menu
 
 export type ModuleMenuType = 'group' | 'index' | 'page' | 'action'
 
-interface ModuleMenuFields {
-  type: ModuleMenuType
+export interface ModuleMenu {
+  id: string
   module: string
+  type: ModuleMenuType
+  label: string
   description?: string
-  tooltip?: string
   path?: string
   icon?: string
   activeIcon?: string
   sort: number
-  hidden: boolean
-}
-
-export interface ModuleMenu extends ModuleMenuFields {
-  id: string
-  label: string
+  hidden?: boolean
   children?: ModuleMenu[]
 }
 
-export type ModuleMenuDefinition = Partial<ModuleMenuFields> & {
-  id: string
-  label: string
-  children?: ModuleMenuDefinition[]
-}
+export type UserModuleMenuOptions = Prettify<
+  Partial<Omit<ModuleMenu, 'id' | 'module' | 'label' | 'children'>> & {
+    id: string
+    label: string
+    children?: UserModuleMenuOptions[]
+  }
+>
+
+// #endregion
 
 // ============================================================================
 // Meta
 // ============================================================================
+// #region meta
 
-export interface ModuleMenuMeta {
+export interface ModuleMeta {
   id: string
   module: string
   name: string
   description?: string
   icon?: string
 }
+
+// #endregion
+
+// ============================================================================
+// Utilities
+// ============================================================================
+// #region utilities
+
+export type MaybePromise<T> = T | Promise<T>
+
+export type Prettify<T> = { [K in keyof T]: T[K] } & {}
+
+// #endregion

@@ -1,21 +1,33 @@
 import type { RuntimeCallback, RuntimeContext } from './types'
 
-interface ExtensionHandler {
-  (ctx: RuntimeContext): void
-}
-
 /**
  * Define an extension
  *
  * @param handler - The extension handler
- * @returns The extension callback
+ * @returns The user callback
  */
-export function defineExtension(handler: ExtensionHandler): RuntimeCallback {
+export function defineExtension(handler: RuntimeCallback): RuntimeCallback {
   return (ctx) => {
     try {
       handler(ctx)
     } catch (error) {
-      console.error(error)
+      if (import.meta.env.DEV) {
+        console.error(error)
+      }
     }
   }
+}
+
+/**
+ * Load extensions
+ *
+ * @param ctx The runtime context
+ */
+export async function loadExtensions(ctx: RuntimeContext) {
+  const extensions = import.meta.glob<RuntimeCallback>('~/extensions/**/install.ts', {
+    eager: true,
+    import: 'default',
+  })
+
+  await Promise.all(Object.entries(extensions).map(async ([, extension]) => extension(ctx)))
 }

@@ -1,21 +1,14 @@
 import type { App } from 'vue'
-import type { RuntimeContext } from '../types'
+import type { RuntimeContext } from './types'
 import { setupDevtoolsPlugin } from '@vue/devtools-api'
-import packageJson from '../../../package.json' with { type: 'json' }
+import packageJson from '../../package.json' with { type: 'json' }
 
 const PLUGIN_ID = 'weme-ui-admin'
-const PLUGIN_NAME = 'Weme UI Admin'
+const PLUGIN_NAME = 'Weme UI Admin (Devtools)'
 const PLUGIN_LOGO =
   'https://raw.githubusercontent.com/moujinet/assets/refs/heads/main/weme-ui/svg/circle-48.svg'
 
-/**
- * Register the Vue DevTools plugin
- *
- * @param app - The Vue application instance
- */
 export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
-  const componentStateTypes: string[] = []
-
   setupDevtoolsPlugin(
     {
       id: PLUGIN_ID,
@@ -23,8 +16,8 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
       logo: PLUGIN_LOGO,
       packageName: packageJson.name,
       homepage: packageJson.homepage,
+      componentStateTypes: [],
       app,
-      componentStateTypes,
     },
     (api) => {
       if (typeof api.now !== 'function') {
@@ -34,19 +27,35 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
         )
       }
 
+      const modulesInspectorId = 'inspector-modules:' + PLUGIN_ID
+
       api.addInspector({
-        id: PLUGIN_ID,
+        id: modulesInspectorId,
         label: PLUGIN_NAME,
-        icon: 'storage',
         treeFilterPlaceholder: 'Search modules',
       })
 
       api.on.getInspectorTree((payload) => {
-        if (payload.app === app && payload.inspectorId === PLUGIN_ID) {
-          payload.rootNodes = ctx.modules.value.map((module) => ({
-            id: module.id,
-            label: module.name,
-          }))
+        if (payload.app === app && payload.inspectorId === modulesInspectorId) {
+          payload.rootNodes = ctx.modules
+            .getModules((m) => (payload.filter ? m.id.includes(payload.filter) : true))
+            .map((module) => ({
+              id: module.id,
+              label: module.name,
+            }))
+        }
+      })
+
+      api.on.getInspectorState((payload) => {
+        if (payload.app === app && payload.inspectorId === modulesInspectorId) {
+          payload.state = {
+            [payload.nodeId]: [
+              {
+                key: payload.nodeId,
+                value: '',
+              },
+            ],
+          }
         }
       })
     },

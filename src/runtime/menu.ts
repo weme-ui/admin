@@ -1,0 +1,167 @@
+import type { Ref } from 'vue'
+import type {
+  ModuleMenu,
+  ModuleMenuType,
+  RuntimeHooksInstance,
+  UserModuleMenuOptions,
+} from './types'
+import { resolveDottedPath } from './utils'
+
+const MODULE_MENU_TYPE_ORDER = {
+  index: 0,
+  page: 1,
+  group: 2,
+  action: 3,
+}
+
+export class MenuManager {
+  private hooks: RuntimeHooksInstance
+  private menusRef: Ref<ModuleMenu[]>
+
+  constructor(menusRef: Ref<ModuleMenu[]>, hooks: RuntimeHooksInstance) {
+    this.menusRef = menusRef
+    this.hooks = hooks
+
+    this.bindHooks()
+  }
+
+  /**
+   * Get the first child menu of a menu
+   *
+   * @param menu The menu
+   * @returns The first child menu
+   */
+  getMenuFirstChild(menu: ModuleMenu): ModuleMenu {
+    if (!menu.children || menu.children.length === 0) {
+      return menu
+    }
+
+    const available = (m: ModuleMenu) => !m.hidden && ['index', 'page'].includes(m.type)
+    const hasChildren = menu.children.some(available)
+
+    if (hasChildren) {
+      const children = menu.children.filter(available)
+
+      if (children.length > 0) {
+        return this.getMenuFirstChild(children[0])
+      }
+    }
+
+    return menu
+  }
+
+  /**
+   * Normalize a user module menu options to a module menu
+   *
+   * @param moduleId The module id
+   * @param menu The user module menu options
+   * @param parentId The parent menu id
+   * @returns The normalized menu
+   */
+  private normalizeMenu(
+    moduleId: string,
+    menu: UserModuleMenuOptions,
+    parentId?: string,
+  ): ModuleMenu {
+    const menuId = this.makeMenuId(menu.id, parentId)
+    const menuType = this.makeMenuType(menuId, menu.children)
+    const menuPath = ['index', 'page', 'group'].includes(menuType)
+      ? this.makeMenuPath(menuId)
+      : undefined
+
+    const normalized: ModuleMenu = {
+      id: menuId,
+      module: moduleId,
+      type: menuType,
+      label: menu.label,
+      description: menu.description,
+      icon: menu.icon,
+      activeIcon: menu.activeIcon || menu.icon,
+      path: menuPath,
+      sort: menu.sort || 0,
+      hidden: menu.hidden === undefined ? false : menu.hidden,
+    }
+
+    if (menu.children && menu.children.length > 0) {
+      menu.children.forEach((child) => {
+        normalized.children = normalized.children || []
+        normalized.children.push(this.normalizeMenu(moduleId, child, menuId))
+      })
+    }
+
+    return normalized
+  }
+
+  /**
+   * Make a menu id
+   *
+   * @param menuId The menu id
+   * @param parentId The parent menu id
+   * @returns The menu id
+   */
+  private makeMenuId(menuId: string, parentId?: string): string {
+    return (parentId ? `${parentId}.${menuId}` : menuId).replace(/#/, '')
+  }
+
+  /**
+   * Make a menu type
+   *
+   * @param menuId The menu id
+   * @param children The children menus
+   * @returns The menu type
+   */
+  private makeMenuType(menuId: string, children?: UserModuleMenuOptions[]): ModuleMenuType {
+    if (menuId === 'index') {
+      return 'index'
+    } else if (menuId.startsWith('#')) {
+      return 'action'
+    } else if (children && children.length > 0) {
+      if (
+        children.some((child) => child.id === 'index') ||
+        children.filter((child) => child.id.startsWith('#')).length === children.length
+      ) {
+        return 'page'
+      }
+
+      return 'group'
+    }
+
+    return 'page'
+  }
+
+  /**
+   * Make a menu path
+   *
+   * @param menuId The menu id
+   * @returns The menu path
+   */
+  private makeMenuPath(menuId: string): string {
+    return menuId.includes('.') ? resolveDottedPath(menuId) : ''
+  }
+
+  /**
+   * Bind hooks
+   */
+  private bindHooks() {
+    this.hooks.hook('module:register', (module, menus, ctx) => {
+      const normalized = menus
+        .map((menu) => this.normalizeMenu(module.id, menu))
+        .toSorted((a, b) => {
+          const orderByType = MODULE_MENU_TYPE_ORDER[a.type] - MODULE_MENU_TYPE_ORDER[b.type]
+          if (orderByType !== 0) return orderByType
+
+          const orderBySort = (a.sort || 0) - (b.sort || 0)
+          if (orderBySort !== 0) return orderBySort
+
+          return a.id.localeCompare(b.id)
+        })
+
+      this.menusRef.value.push(...normalized)
+
+      module.path = module.path || this.getMenuFirstChild(normalized[0])?.path || ''
+
+      // Call module ready hook
+      ctx.hooks.callHook('module:ready', module, normalized, ctx)
+    })
+  }
+}
