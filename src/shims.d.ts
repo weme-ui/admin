@@ -1,13 +1,9 @@
 import 'vue-router'
 
 declare module 'vue-router' {
-  interface RouteMeta {
-    id?: string
-    module?: string
-    name?: string
-    description?: string
-    icon?: string
-    activeIcon?: string
+  import type { ModuleMeta } from './runtime/types'
+
+  interface RouteMeta extends Partial<ModuleMeta> {
     isLayout?: boolean
   }
 }
