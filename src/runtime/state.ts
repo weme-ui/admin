@@ -3,7 +3,7 @@ import { useLocalStorage } from '@vueuse/core'
 export interface RuntimeStateHandler {
   isActive: (id: string) => boolean
   value: () => string
-  update: (id: string) => void
+  update: (id: string | undefined) => void
 }
 
 interface RuntimeStateContext {
@@ -35,19 +35,21 @@ export function useRuntimeState() {
      * @returns Whether the space is active.
      */
     isActive: (spaceId: string) => state.value.space === spaceId,
+
     /**
      * Get the value of the active space.
      *
      * @returns The ID of the active space.
      */
-    value: () => state.value.space,
+    value: () => state.value.space || 'main',
+
     /**
      * Update the active space.
      *
      * @param spaceId - The ID of the space to update.
      */
-    update: (spaceId: string) => {
-      if (state.value.space !== spaceId) {
+    update: (spaceId: string | undefined) => {
+      if (spaceId !== undefined && state.value.space !== spaceId) {
         state.value.space = spaceId
       }
     },
@@ -64,19 +66,21 @@ export function useRuntimeState() {
      * @returns Whether the module is active.
      */
     isActive: (moduleId: string) => state.value.module === moduleId,
+
     /**
      * Get the value of the active module.
      *
      * @returns The ID of the active module.
      */
     value: () => state.value.module,
+
     /**
      * Update the active module.
      *
      * @param moduleId - The ID of the module to update.
      */
-    update: (moduleId: string) => {
-      if (state.value.module !== moduleId) {
+    update: (moduleId: string | undefined) => {
+      if (moduleId !== undefined && state.value.module !== moduleId) {
         state.value.module = moduleId
       }
     },
@@ -93,19 +97,21 @@ export function useRuntimeState() {
      * @returns Whether the menu is active.
      */
     isActive: (menuId: string) => state.value.menu === menuId,
+
     /**
      * Get the value of the active menu.
      *
      * @returns The ID of the active menu.
      */
     value: () => state.value.menu,
+
     /**
      * Update the active menu.
      *
      * @param menuId - The ID of the menu to update.
      */
-    update: (menuId: string) => {
-      if (state.value.menu !== menuId) {
+    update: (menuId: string | undefined) => {
+      if (menuId !== undefined && state.value.menu !== menuId) {
         state.value.menu = menuId
       }
     },

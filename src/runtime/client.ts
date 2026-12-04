@@ -80,7 +80,6 @@ export function createRuntimeClient(
     app.config.globalProperties.$spaces = spaces
     app.config.globalProperties.$modules = modules
     app.config.globalProperties.$menus = menus
-    app.config.globalProperties.$meta = meta
 
     app.use(head)
     app.use(pinia)

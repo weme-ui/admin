@@ -1,4 +1,4 @@
-import type { ShallowRef } from 'vue'
+import type { ComputedRef, ShallowRef } from 'vue'
 import type { RuntimeStateHandler } from './state'
 import type {
   ModuleMenu,
@@ -22,13 +22,15 @@ const MODULE_MENU_TYPE_ORDER = {
 export class MenuManager {
   private hooks: RuntimeHooksInstance
   private stateHandler: RuntimeStateHandler
+  private moduleHandler: RuntimeStateHandler
   private menusRef: ShallowRef<ModuleMenu[]>
 
   constructor(menusRef: ShallowRef<ModuleMenu[]>, hooks: RuntimeHooksInstance) {
-    const { menu } = useRuntimeState()
+    const { menu, module } = useRuntimeState()
 
     this.hooks = hooks
     this.stateHandler = menu
+    this.moduleHandler = module
     this.menusRef = menusRef
 
     this.bindHooks()
@@ -41,6 +43,29 @@ export class MenuManager {
    */
   get state(): RuntimeStateHandler {
     return this.stateHandler
+  }
+
+  /**
+   * Get the menus list
+   *
+   * @returns The menus list
+   */
+  get list(): ComputedRef<ModuleMenu[]> {
+    return computed(() =>
+      this.getMenus((m) => {
+        if (m.hidden) return false
+        return m.space === this.moduleHandler.value()
+      }),
+    )
+  }
+
+  /**
+   * Get the active menu
+   *
+   * @returns The active menu
+   */
+  get active() {
+    return computed(() => this.state.value())
   }
 
   /**
@@ -58,8 +83,8 @@ export class MenuManager {
    *
    * @param menuId The menu id
    */
-  setActive(menuId: string) {
-    if (this.menusRef.value.some((m) => m.id === menuId)) {
+  setActive(menuId: string | undefined) {
+    if (menuId !== undefined && this.menusRef.value.some((m) => m.id === menuId)) {
       this.state.update(menuId)
       this.hooks.callHook('menu:activate', menuId)
     }
@@ -71,7 +96,7 @@ export class MenuManager {
    * @param id The menu id
    * @returns The menu
    */
-  getMenu(id: string): Readonly<ModuleMenu> | undefined {
+  getMenu(id: string): ModuleMenu | undefined {
     return this.menusRef.value.find((m) => m.id === id)
   }
 
@@ -81,7 +106,7 @@ export class MenuManager {
    * @param moduleId The module id
    * @returns The menus
    */
-  getMenus(fn?: (menu: ModuleMenu) => boolean): Readonly<ModuleMenu[]> {
+  getMenus(fn?: (menu: ModuleMenu) => boolean): ModuleMenu[] {
     return this.menusRef.value.filter((m) => !fn || fn(m))
   }
 
@@ -138,15 +163,15 @@ export class MenuManager {
       label: menu.label,
       description: menu.description,
       icon: menu.icon,
-      activeIcon: menu.activeIcon || menu.icon,
+      activeIcon: menu.activeIcon ?? menu.icon,
       path: menuPath,
-      sort: menu.sort || 0,
-      hidden: menu.hidden === undefined ? false : menu.hidden,
+      sort: menu.sort ?? 0,
+      hidden: menu.hidden ?? false,
     }
 
     if (menu.children && menu.children.length > 0) {
       menu.children.forEach((child) => {
-        normalized.children = normalized.children || []
+        normalized.children = normalized.children ?? []
         normalized.children.push(this.normalizeMenu(spaceId, moduleId, child, menuId))
       })
     }
@@ -220,10 +245,43 @@ export class MenuManager {
 
       this.menusRef.value.push(...normalized)
 
-      module.path = module.path || this.getMenuFirstChild(normalized[0])?.path || ''
+      module.path ||= this.getMenuFirstChild(normalized[0])?.path || ''
 
       // Call module ready hook
       ctx.hooks.callHook('module:ready', module, normalized, ctx)
     })
+  }
+}
+
+interface UseMenusReturn {
+  menus: ComputedRef<ModuleMenu[]>
+  activeMenu: ComputedRef<string>
+  isActiveMenu: (menuId: string) => boolean
+  setActiveMenu: (menuId: string | undefined) => void
+}
+
+/**
+ * Use the menus context
+ *
+ * @returns The menus context
+ * @throws If useMenus is not used within a component
+ * @throws If menus are not available
+ */
+export function useMenus(): UseMenusReturn {
+  const instance = getCurrentInstance()
+  if (!instance) {
+    throw new Error('useMenus must be used within a component')
+  }
+
+  const menus = instance.appContext.config.globalProperties.$menus
+  if (!menus) {
+    throw new Error('Menus are not available')
+  }
+
+  return {
+    menus: menus.list,
+    activeMenu: menus.active,
+    isActiveMenu: (menuId: string) => menus.isActive(menuId),
+    setActiveMenu: (menuId: string | undefined) => menus.setActive(menuId),
   }
 }

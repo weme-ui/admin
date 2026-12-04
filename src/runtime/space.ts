@@ -88,8 +88,8 @@ export class SpaceManager {
    *
    * @param spaceId The space ID
    */
-  setActive(spaceId: string) {
-    if (this.spacesRef.value.some((s) => s.id === spaceId)) {
+  setActive(spaceId: string | undefined) {
+    if (spaceId !== undefined && this.spacesRef.value.some((s) => s.id === spaceId)) {
       this.state.update(spaceId)
       this.hooks.callHook('space:activate', spaceId)
     }
@@ -112,8 +112,8 @@ export class SpaceManager {
       type: 'user',
       name: options.name,
       icon: options.icon,
-      color: options.color || 'var(--accent-9)',
-      sort: options.sort || 1,
+      color: options.color ?? 'var(--accent-9)',
+      sort: options.sort ?? 1,
     }
 
     this.spacesRef.value.push(newSpace)
@@ -156,11 +156,15 @@ interface UseSpacesReturn {
   spaces: ComputedRef<Space[]>
   activeSpace: ComputedRef<string>
   isActiveSpace: (spaceId: string) => boolean
-  setActiveSpace: (spaceId: string) => void
+  setActiveSpace: (spaceId: string | undefined) => void
 }
 
 /**
  * Use the spaces context
+ *
+ * @returns The spaces context
+ * @throws If useSpaces is not used within a component
+ * @throws If spaces are not available
  */
 export function useSpaces(): UseSpacesReturn {
   const instance = getCurrentInstance()
@@ -177,6 +181,6 @@ export function useSpaces(): UseSpacesReturn {
     spaces: spaces.list,
     activeSpace: spaces.active,
     isActiveSpace: (spaceId: string) => spaces.isActive(spaceId),
-    setActiveSpace: (spaceId: string) => spaces.setActive(spaceId),
+    setActiveSpace: (spaceId: string | undefined) => spaces.setActive(spaceId),
   }
 }

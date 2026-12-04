@@ -89,9 +89,12 @@ export interface UserSpaceOptions {
 // ============================================================================
 // #region module
 
+export type ModuleSlot = 'default' | 'bottom'
+
 export interface Module {
   id: string
   space: string
+  slot: ModuleSlot
   name: string
   description?: string
   icon: string

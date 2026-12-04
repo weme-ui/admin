@@ -1,6 +1,5 @@
 import type {
   RuntimeHooksInstance,
-  MetaManager,
   ModuleManager,
   SpaceManager,
   MenuManager,
@@ -19,6 +18,5 @@ declare module 'vue' {
     $spaces: SpaceManager
     $modules: ModuleManager
     $menus: MenuManager
-    $meta: MetaManager
   }
 }
