@@ -4,11 +4,11 @@ import { toBoolDataAttrValue } from '~/utils/props'
 import { useGlobalWorkspaceSwitchStyle } from './workspace-switch.style'
 
 const props = defineProps<{
-  spaces: Space[]
+  items: Space[]
 }>()
 
 const activeId = defineModel<string>('active', { required: true })
-const active = computed(() => props.spaces.find((s) => s.id === activeId.value))
+const active = computed(() => props.items.find((s) => s.id === activeId.value))
 
 if (!active.value) {
   throw new Error(`Space with id ${activeId.value} not found`)
@@ -37,19 +37,19 @@ function handleSelect(spaceId: string) {
 
     <template #content>
       <ul :class="ui.list()">
-        <li v-for="space in spaces" :key="space.id">
+        <li v-for="item in items" :key="item.id">
           <button
             type="button"
             :class="ui.item()"
-            :style="{ '--space-color': space.color }"
-            @click="handleSelect(space.id)"
+            :style="{ '--space-color': item.color }"
+            @click="handleSelect(item.id)"
           >
             <div :class="ui.itemIcon()">
-              <UiIcon :name="space.icon" />
+              <UiIcon :name="item.icon" />
             </div>
-            {{ space.name }}
+            {{ item.name }}
             <UiIcon
-              v-if="activeId === space.id"
+              v-if="activeId === item.id"
               name="mingcute:check-line"
               :class="ui.indicator()"
             />
