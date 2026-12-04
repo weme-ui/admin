@@ -26,13 +26,23 @@ export class MenuManager {
   }
 
   /**
+   * Get a menu by id
+   *
+   * @param id The menu id
+   * @returns The menu
+   */
+  getMenu(id: string): Readonly<ModuleMenu> | undefined {
+    return this.menusRef.value.find((m) => m.id === id)
+  }
+
+  /**
    * Get the menus by module id
    *
    * @param moduleId The module id
    * @returns The menus
    */
-  getMenus(moduleId: string): ModuleMenu[] {
-    return this.menusRef.value.filter((m) => m.module === moduleId)
+  getMenus(fn?: (menu: ModuleMenu) => boolean): Readonly<ModuleMenu[]> {
+    return this.menusRef.value.filter((m) => !fn || fn(m))
   }
 
   /**
@@ -157,7 +167,7 @@ export class MenuManager {
   private bindHooks() {
     this.hooks.hook('module:register', (module, menus, ctx) => {
       const normalized = menus
-        .map((menu) => this.normalizeMenu(module.space, module.id, menu))
+        .map((menu) => this.normalizeMenu(module.space, module.id, menu, module.id))
         .toSorted((a, b) => {
           const orderByType = MODULE_MENU_TYPE_ORDER[a.type] - MODULE_MENU_TYPE_ORDER[b.type]
           if (orderByType !== 0) return orderByType

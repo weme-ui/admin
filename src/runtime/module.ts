@@ -30,7 +30,7 @@ export class ModuleManager {
    * @param id The module ID
    * @returns The module
    */
-  getModule(id: string): Module | undefined {
+  getModule(id: string): Readonly<Module> | undefined {
     return this.modulesRef.value.find((m) => m.id === id)
   }
 
@@ -41,7 +41,7 @@ export class ModuleManager {
    * @returns The modules
    */
   getModules(fn?: (module: Module) => boolean): Readonly<Module[]> {
-    const modules = fn ? this.modulesRef.value.filter(fn) : this.modulesRef.value
+    const modules = this.modulesRef.value.filter((m) => !fn || fn(m))
 
     return modules.toSorted((a, b) => {
       const orderBySort = (a.sort || 0) - (b.sort || 0)

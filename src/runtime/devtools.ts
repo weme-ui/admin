@@ -40,7 +40,7 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
         if (payload.app === app && payload.inspectorId === modulesInspectorId) {
           const nodes: CustomInspectorNode[] = []
 
-          ctx.spaces.available.value.forEach((space) => {
+          ctx.spaces.list.value.forEach((space) => {
             nodes.push({
               id: space.id,
               label: space.name + ' (' + space.id + ')',
@@ -82,8 +82,6 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
 
           const module = parts.length > 1 ? ctx.modules.getModule(parts[1]) : undefined
           if (module) {
-            const menus = ctx.menus.getMenus(module.id)
-
             payload.state.module = [
               { key: 'id', value: module.id },
               { key: 'name', value: module.name },
@@ -95,10 +93,19 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
               { key: 'hidden', value: !!module.hidden },
             ]
 
-            payload.state.menus = menus.map((menu) => ({
-              key: menu.id,
-              value: menu,
-            }))
+            const menus = ctx.menus.getMenus((m) => m.module === module.id)
+            payload.state.menus = [
+              {
+                key: 'menus',
+                value: {
+                  _custom: {
+                    key: 'menus',
+                    display: menus.length,
+                    value: menus,
+                  },
+                },
+              },
+            ]
 
             const meta = ctx.meta.getMeta(module.id)
             if (meta) {
@@ -113,7 +120,7 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
             }
           }
 
-          const space = ctx.spaces.available.value.find((s) => s.id === parts[0])
+          const space = ctx.spaces.list.value.find((s) => s.id === parts[0])
           if (space) {
             payload.state.space = [
               { key: 'id', value: space.id },

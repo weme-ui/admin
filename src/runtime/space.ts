@@ -1,4 +1,4 @@
-import type { Ref } from 'vue'
+import type { ComputedRef, Ref } from 'vue'
 import type { RuntimeCallback, RuntimeHooksInstance, Space, UserSpaceOptions } from './types'
 import { computed, getCurrentInstance, ref } from 'vue'
 
@@ -45,7 +45,7 @@ export class SpaceManager {
    *
    * @returns The available spaces
    */
-  get available() {
+  get list(): ComputedRef<Space[]> {
     return computed(() => this.spacesRef.value.filter((s) => !s.hidden))
   }
 
@@ -162,7 +162,7 @@ export function useSpaces(): UseSpacesReturn {
   }
 
   return {
-    spaces: spaces.available,
+    spaces: spaces.list,
     activeSpace: spaces.active,
     isActiveSpace: (spaceId: string) => spaces.isActive(spaceId),
     setActiveSpace: (spaceId: string) => spaces.setActive(spaceId),
