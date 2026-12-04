@@ -117,6 +117,7 @@ export type ModuleMenuType = 'group' | 'index' | 'page' | 'action'
 
 export interface ModuleMenu {
   id: string
+  space: string
   module: string
   type: ModuleMenuType
   label: string
@@ -146,6 +147,7 @@ export type UserModuleMenuOptions = Prettify<
 
 export interface ModuleMeta {
   id: string
+  space: string
   module: string
   name: string
   description?: string

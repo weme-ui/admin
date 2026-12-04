@@ -19,12 +19,32 @@ export class MetaManager {
   }
 
   /**
+   * Get the meta by id
+   *
+   * @param id The meta id
+   * @returns The meta
+   */
+  getMeta(id: string): ModuleMeta | undefined {
+    return this.metaRef.value.find((m) => m.id === id)
+  }
+
+  /**
+   * Get the metas
+   *
+   * @param fn The filter function
+   * @returns The metas
+   */
+  getMetas(fn?: (meta: ModuleMeta) => boolean): ModuleMeta[] {
+    return this.metaRef.value.filter((m) => !fn || fn(m))
+  }
+
+  /**
    * Extend the routes meta
    *
    * @param routes The routes
    * @param routes The parent
    */
-  private extendRoutes(routes: RouteRecordRaw[], parent: string = '') {
+  private extendRoutes(routes: RouteRecordRaw[], parent: string = ''): RouteRecordRaw[] {
     const extendedRoutes: RouteRecordRaw[] = []
     const prev = parent
 
@@ -81,6 +101,7 @@ export class MetaManager {
       if (!this.metaRef.value.some((m) => m.id === menu.id)) {
         this.metaRef.value.push({
           id: menu.id,
+          space: menu.space,
           module: menu.module,
           name: menu.label,
           description: menu.description,
@@ -103,6 +124,7 @@ export class MetaManager {
       if (!this.metaRef.value.some((m) => m.id === module.id)) {
         const newMeta: ModuleMeta = {
           id: module.id,
+          space: module.space,
           module: module.id,
           name: module.name,
           description: module.description,

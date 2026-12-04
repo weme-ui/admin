@@ -26,6 +26,16 @@ export class MenuManager {
   }
 
   /**
+   * Get the menus by module id
+   *
+   * @param moduleId The module id
+   * @returns The menus
+   */
+  getMenus(moduleId: string): ModuleMenu[] {
+    return this.menusRef.value.filter((m) => m.module === moduleId)
+  }
+
+  /**
    * Get the first child menu of a menu
    *
    * @param menu The menu
@@ -59,6 +69,7 @@ export class MenuManager {
    * @returns The normalized menu
    */
   private normalizeMenu(
+    spaceId: string,
     moduleId: string,
     menu: UserModuleMenuOptions,
     parentId?: string,
@@ -71,6 +82,7 @@ export class MenuManager {
 
     const normalized: ModuleMenu = {
       id: menuId,
+      space: spaceId,
       module: moduleId,
       type: menuType,
       label: menu.label,
@@ -85,7 +97,7 @@ export class MenuManager {
     if (menu.children && menu.children.length > 0) {
       menu.children.forEach((child) => {
         normalized.children = normalized.children || []
-        normalized.children.push(this.normalizeMenu(moduleId, child, menuId))
+        normalized.children.push(this.normalizeMenu(spaceId, moduleId, child, menuId))
       })
     }
 
@@ -145,7 +157,7 @@ export class MenuManager {
   private bindHooks() {
     this.hooks.hook('module:register', (module, menus, ctx) => {
       const normalized = menus
-        .map((menu) => this.normalizeMenu(module.id, menu))
+        .map((menu) => this.normalizeMenu(module.space, module.id, menu))
         .toSorted((a, b) => {
           const orderByType = MODULE_MENU_TYPE_ORDER[a.type] - MODULE_MENU_TYPE_ORDER[b.type]
           if (orderByType !== 0) return orderByType

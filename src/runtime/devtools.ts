@@ -1,3 +1,4 @@
+import type { CustomInspectorNode } from '@vue/devtools-kit'
 import type { App } from 'vue'
 import type { RuntimeContext } from './types'
 import { setupDevtoolsPlugin } from '@vue/devtools-api'
@@ -37,24 +38,91 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
 
       api.on.getInspectorTree((payload) => {
         if (payload.app === app && payload.inspectorId === modulesInspectorId) {
-          payload.rootNodes = ctx.modules
-            .getModules((m) => (payload.filter ? m.id.includes(payload.filter) : true))
-            .map((module) => ({
-              id: module.id,
-              label: module.name,
-            }))
+          const nodes: CustomInspectorNode[] = []
+
+          ctx.spaces.available.value.forEach((space) => {
+            nodes.push({
+              id: space.id,
+              label: space.name + ' (' + space.id + ')',
+              tags: [
+                {
+                  label: space.type === 'internal' ? '内建' : '用户',
+                  textColor: 0,
+                  backgroundColor: space.type === 'internal' ? 0x3fc1aa : 0xec4899,
+                },
+              ],
+              children: ctx.modules
+                .getModules((m) => m.space === space.id)
+                .map((module) => ({
+                  id: space.id + ':' + module.id,
+                  label: module.name,
+                  tags:
+                    module.hidden === true
+                      ? [
+                          {
+                            label: '隐藏',
+                            textColor: 0,
+                            backgroundColor: 0xec4899,
+                          },
+                        ]
+                      : [],
+                })),
+            })
+          })
+
+          payload.rootNodes = nodes
         }
       })
 
       api.on.getInspectorState((payload) => {
         if (payload.app === app && payload.inspectorId === modulesInspectorId) {
-          payload.state = {
-            [payload.nodeId]: [
-              {
-                key: payload.nodeId,
-                value: '',
-              },
-            ],
+          payload.state = {}
+
+          const parts = payload.nodeId.split(':')
+
+          const module = parts.length > 1 ? ctx.modules.getModule(parts[1]) : undefined
+          if (module) {
+            const menus = ctx.menus.getMenus(module.id)
+
+            payload.state.module = [
+              { key: 'id', value: module.id },
+              { key: 'name', value: module.name },
+              { key: 'description', value: module.description },
+              { key: 'icon', value: module.icon },
+              { key: 'activeIcon', value: module.activeIcon },
+              { key: 'path', value: module.path },
+              { key: 'sort', value: module.sort },
+              { key: 'hidden', value: !!module.hidden },
+            ]
+
+            payload.state.menus = menus.map((menu) => ({
+              key: menu.id,
+              value: menu,
+            }))
+
+            const meta = ctx.meta.getMeta(module.id)
+            if (meta) {
+              payload.state.meta = [
+                { key: 'id', value: meta.id },
+                { key: 'space', value: meta.space },
+                { key: 'module', value: meta.module },
+                { key: 'name', value: meta.name },
+                { key: 'description', value: meta.description },
+                { key: 'icon', value: meta.icon },
+              ]
+            }
+          }
+
+          const space = ctx.spaces.available.value.find((s) => s.id === parts[0])
+          if (space) {
+            payload.state.space = [
+              { key: 'id', value: space.id },
+              { key: 'name', value: space.name },
+              { key: 'type', value: space.type },
+              { key: 'icon', value: space.icon },
+              { key: 'color', value: space.color },
+              { key: 'hidden', value: !!space.hidden },
+            ]
           }
         }
       })

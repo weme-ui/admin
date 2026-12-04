@@ -25,6 +25,16 @@ export class ModuleManager {
   }
 
   /**
+   * Get a module by ID
+   *
+   * @param id The module ID
+   * @returns The module
+   */
+  getModule(id: string): Module | undefined {
+    return this.modulesRef.value.find((m) => m.id === id)
+  }
+
+  /**
    * Get the modules
    *
    * @param fn The filter function
@@ -57,7 +67,7 @@ export class ModuleManager {
 
     const newModule: Module = {
       id: options.id,
-      space: options.space || 'internal',
+      space: options.space || 'main',
       name: options.name,
       icon: options.icon || DEFAULT_MODULE_ICON,
       activeIcon:
