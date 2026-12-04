@@ -2,8 +2,8 @@
 import type { ActivityBarEmits, ActivityBarItem, ActivityBarProps } from './activity-bar.props'
 import { createReusableTemplate, useVModel } from '@vueuse/core'
 import { Motion } from 'motion-v'
-import { Primitive, RovingFocusGroup, RovingFocusItem, useForwardExpose } from 'reka-ui'
-import { computed, toRef } from 'vue'
+import { Primitive, RovingFocusGroup, RovingFocusItem } from 'reka-ui'
+import { computed } from 'vue'
 import { toBoolAriaValue } from '~/utils/props'
 import { cn } from '~/utils/styles'
 import AnimatedToggleIcon from '../animated-toggle-icon/animated-toggle-icon.vue'
@@ -22,40 +22,37 @@ const active = useVModel<ActivityBarProps, 'active', 'update:active'>(props, 'ac
   defaultValue: props.defaultActive,
 })
 
-const ui = useActivityBarStyle()
-const groups = toRef(() => props.groups)
+const items = computed<ActivityBarItem[][]>(() => {
+  if (Array.isArray(props.items) && Array.isArray(props.items[0])) {
+    return props.items as ActivityBarItem[][]
+  }
+  return [props.items] as ActivityBarItem[][]
+})
 
-const startGroups = computed(() => groups.value?.filter((group) => group.slot === 'start'))
-const endGroups = computed(() => groups.value?.filter((group) => group.slot === 'end'))
+const ui = useActivityBarStyle()
+
+async function handleActiveChange(item: ActivityBarItem) {
+  if (item.disabled) return
+
+  await item.onActive?.(item)
+  active.value = item.id
+}
 
 const [DefineActivityBarItem, ReuseActivityBarItem] = createReusableTemplate<{
   item: ActivityBarItem
 }>()
-
-async function handleActiveChange(item: ActivityBarItem) {
-  if (item.disabled) {
-    return
-  }
-
-  await item.onActive?.(item)
-
-  active.value = item.id
-  emits('update:active', item.id)
-}
-
-useForwardExpose()
 </script>
 
 <template>
   <DefineActivityBarItem v-slot="{ item }">
     <Tooltip
-      :content="active === item.id ? item.label : item.tooltip || item.label"
+      :content="item.tooltip"
       :ui="{ trigger: cn(ui.item(), props.ui?.item, item.class) }"
       side="right"
       as-child
     >
       <RovingFocusItem
-        :aria-label="item.tooltip || item.label"
+        :aria-label="item.label"
         :aria-current="toBoolAriaValue(active === item.id)"
         :disabled="item.disabled"
         @click="handleActiveChange(item)"
@@ -98,9 +95,15 @@ useForwardExpose()
     <slot name="content-top" />
 
     <div :class="cn(ui.content(), props.ui?.content)">
-      <template v-for="(group, gIdx) in startGroups" :key="`g-${gIdx}`">
+      <template
+        v-for="(group, gIdx) in items.filter((group) => group.some((i) => i.slot === 'default'))"
+        :key="`g-${gIdx}`"
+      >
         <RovingFocusGroup orientation="vertical" :class="cn(ui.group(), props.ui?.group)">
-          <template v-for="(item, idx) in group.items" :key="`g-${gIdx}-${idx}`">
+          <template
+            v-for="(item, idx) in group.filter((i) => i.slot === 'default')"
+            :key="`g-${gIdx}-${idx}`"
+          >
             <ReuseActivityBarItem :item="item" />
           </template>
         </RovingFocusGroup>
@@ -109,10 +112,19 @@ useForwardExpose()
 
     <slot name="content-bottom" />
 
-    <footer v-if="endGroups && endGroups.length > 0" :class="cn(ui.footer(), props.ui?.footer)">
-      <template v-for="(group, gIdx) in endGroups" :key="`g-${gIdx}`">
+    <footer
+      v-if="items.some((group) => group.some((i) => i.slot === 'bottom'))"
+      :class="cn(ui.footer(), props.ui?.footer)"
+    >
+      <template
+        v-for="(group, gIdx) in items.filter((group) => group.some((i) => i.slot === 'bottom'))"
+        :key="`g-${gIdx}`"
+      >
         <RovingFocusGroup orientation="vertical" :class="cn(ui.group(), props.ui?.group)">
-          <template v-for="(item, idx) in group.items" :key="`g-${gIdx}-${idx}`">
+          <template
+            v-for="(item, idx) in group.filter((i) => i.slot === 'bottom')"
+            :key="`g-${gIdx}-${idx}`"
+          >
             <ReuseActivityBarItem :item="item" />
           </template>
         </RovingFocusGroup>

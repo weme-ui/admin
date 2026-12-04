@@ -1,9 +1,11 @@
 import type { IconifyIconProps } from '@iconify/vue'
 import type { PrimitiveProps } from 'reka-ui'
+import type { ModuleSlot } from '~/runtime/types'
 import type { ActivityBarStyleSlots } from './activity-bar.style'
 
 export interface ActivityBarItem {
   id?: string
+  slot?: ModuleSlot
   label?: string
   tooltip?: string
   icon?: IconifyIconProps['icon']
@@ -14,15 +16,10 @@ export interface ActivityBarItem {
   class?: any
 }
 
-export interface ActivityBarGroup {
-  slot: 'start' | 'end'
-  items: ActivityBarItem[]
-}
-
 export interface ActivityBarProps extends PrimitiveProps {
+  items: ActivityBarItem[] | ActivityBarItem[][]
   active?: string
   defaultActive?: string
-  groups?: ActivityBarGroup[]
   class?: any
   ui?: Partial<ActivityBarStyleSlots>
 }
