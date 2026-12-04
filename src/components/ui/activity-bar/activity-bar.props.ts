@@ -6,10 +6,10 @@ import type { ActivityBarStyleSlots } from './activity-bar.style'
 export interface ActivityBarItem {
   id?: string
   slot?: ModuleSlot
-  label?: string
-  tooltip?: string
   icon?: IconifyIconProps['icon']
   activeIcon?: IconifyIconProps['icon']
+  label?: string
+  tooltip?: string
   disabled?: boolean
   chipped?: boolean
   onActive?: (item: ActivityBarItem) => void | Promise<void>
@@ -17,7 +17,7 @@ export interface ActivityBarItem {
 }
 
 export interface ActivityBarProps extends PrimitiveProps {
-  items: ActivityBarItem[] | ActivityBarItem[][]
+  items: ActivityBarItem[]
   active?: string
   defaultActive?: string
   class?: any

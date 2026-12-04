@@ -3,7 +3,6 @@ import type { ActivityBarEmits, ActivityBarItem, ActivityBarProps } from './acti
 import { createReusableTemplate, useVModel } from '@vueuse/core'
 import { Motion } from 'motion-v'
 import { Primitive, RovingFocusGroup, RovingFocusItem } from 'reka-ui'
-import { computed } from 'vue'
 import { toBoolAriaValue } from '~/utils/props'
 import { cn } from '~/utils/styles'
 import AnimatedToggleIcon from '../animated-toggle-icon/animated-toggle-icon.vue'
@@ -20,13 +19,6 @@ const emits = defineEmits<ActivityBarEmits>()
 
 const active = useVModel<ActivityBarProps, 'active', 'update:active'>(props, 'active', emits, {
   defaultValue: props.defaultActive,
-})
-
-const items = computed<ActivityBarItem[][]>(() => {
-  if (Array.isArray(props.items) && Array.isArray(props.items[0])) {
-    return props.items as ActivityBarItem[][]
-  }
-  return [props.items] as ActivityBarItem[][]
 })
 
 const ui = useActivityBarStyle()
@@ -95,40 +87,27 @@ const [DefineActivityBarItem, ReuseActivityBarItem] = createReusableTemplate<{
     <slot name="content-top" />
 
     <div :class="cn(ui.content(), props.ui?.content)">
-      <template
-        v-for="(group, gIdx) in items.filter((group) => group.some((i) => i.slot === 'default'))"
-        :key="`g-${gIdx}`"
-      >
-        <RovingFocusGroup orientation="vertical" :class="cn(ui.group(), props.ui?.group)">
-          <template
-            v-for="(item, idx) in group.filter((i) => i.slot === 'default')"
-            :key="`g-${gIdx}-${idx}`"
-          >
-            <ReuseActivityBarItem :item="item" />
-          </template>
-        </RovingFocusGroup>
-      </template>
+      <RovingFocusGroup orientation="vertical" :class="cn(ui.group(), props.ui?.group)">
+        <template
+          v-for="(item, idx) in items.filter((i) => i.slot === 'default')"
+          :key="`g-${idx}`"
+        >
+          <ReuseActivityBarItem :item="item" />
+        </template>
+      </RovingFocusGroup>
     </div>
 
     <slot name="content-bottom" />
 
     <footer
-      v-if="items.some((group) => group.some((i) => i.slot === 'bottom'))"
+      v-if="items.some((i) => i.slot === 'bottom')"
       :class="cn(ui.footer(), props.ui?.footer)"
     >
-      <template
-        v-for="(group, gIdx) in items.filter((group) => group.some((i) => i.slot === 'bottom'))"
-        :key="`g-${gIdx}`"
-      >
-        <RovingFocusGroup orientation="vertical" :class="cn(ui.group(), props.ui?.group)">
-          <template
-            v-for="(item, idx) in group.filter((i) => i.slot === 'bottom')"
-            :key="`g-${gIdx}-${idx}`"
-          >
-            <ReuseActivityBarItem :item="item" />
-          </template>
-        </RovingFocusGroup>
-      </template>
+      <RovingFocusGroup orientation="vertical" :class="cn(ui.group(), props.ui?.group)">
+        <template v-for="(item, idx) in items.filter((i) => i.slot === 'bottom')" :key="`g-${idx}`">
+          <ReuseActivityBarItem :item="item" />
+        </template>
+      </RovingFocusGroup>
     </footer>
   </Primitive>
 </template>
