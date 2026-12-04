@@ -2,7 +2,7 @@ import { useLocalStorage } from '@vueuse/core'
 
 export interface RuntimeStateHandler {
   isActive: (id: string) => boolean
-  value: () => string
+  value: () => Readonly<string>
   update: (id: string | undefined) => void
 }
 
@@ -15,6 +15,7 @@ interface RuntimeStateContext {
 /**
  * The runtime state.
  *
+ * @internal
  * @returns The runtime state.
  */
 export function useRuntimeState() {

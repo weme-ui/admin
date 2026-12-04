@@ -50,7 +50,7 @@ export class MenuManager {
    *
    * @returns The menus list
    */
-  get list(): ComputedRef<ModuleMenu[]> {
+  get list(): Readonly<ComputedRef<ModuleMenu[]>> {
     return computed(() =>
       this.getMenus((m) => {
         if (m.hidden) return false
@@ -64,7 +64,7 @@ export class MenuManager {
    *
    * @returns The active menu
    */
-  get active() {
+  get active(): Readonly<ComputedRef<string>> {
     return computed(() => this.state.value())
   }
 
@@ -96,7 +96,7 @@ export class MenuManager {
    * @param id The menu id
    * @returns The menu
    */
-  getMenu(id: string): ModuleMenu | undefined {
+  getMenu(id: string): Readonly<ModuleMenu> | undefined {
     return this.menusRef.value.find((m) => m.id === id)
   }
 
@@ -254,8 +254,8 @@ export class MenuManager {
 }
 
 interface UseMenusReturn {
-  menus: ComputedRef<ModuleMenu[]>
-  activeMenu: ComputedRef<string>
+  menus: Readonly<ComputedRef<ModuleMenu[]>>
+  activeMenu: Readonly<ComputedRef<string>>
   isActiveMenu: (menuId: string) => boolean
   setActiveMenu: (menuId: string | undefined) => void
 }

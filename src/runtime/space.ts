@@ -16,14 +16,6 @@ const INTERNAL_SPACES: Space[] = [
     color: 'var(--accent-9)',
     sort: -100,
   },
-  {
-    id: 'app',
-    type: 'internal',
-    name: '应用设计',
-    icon: 'lucide-extended:pencil-sparkles-filled',
-    color: 'var(--clay-9)',
-    sort: -100,
-  },
 ]
 
 /**
@@ -58,7 +50,7 @@ export class SpaceManager {
    *
    * @returns The available spaces
    */
-  get list(): ComputedRef<Space[]> {
+  get list(): Readonly<ComputedRef<Space[]>> {
     return computed(() =>
       this.spacesRef.value.filter((s) => !s.hidden).toSorted((a, b) => a.sort - b.sort),
     )
@@ -69,7 +61,7 @@ export class SpaceManager {
    *
    * @returns The active space
    */
-  get active() {
+  get active(): Readonly<ComputedRef<string>> {
     return computed(() => this.state.value())
   }
 
@@ -153,8 +145,8 @@ export function defineSpace(options: UserSpaceOptions): RuntimeCallback {
 }
 
 interface UseSpacesReturn {
-  spaces: ComputedRef<Space[]>
-  activeSpace: ComputedRef<string>
+  spaces: Readonly<ComputedRef<Space[]>>
+  activeSpace: Readonly<ComputedRef<string>>
   isActiveSpace: (spaceId: string) => boolean
   setActiveSpace: (spaceId: string | undefined) => void
 }

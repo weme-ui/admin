@@ -47,7 +47,7 @@ export class ModuleManager {
    *
    * @returns The modules list
    */
-  get list(): ComputedRef<Module[]> {
+  get list(): Readonly<ComputedRef<Module[]>> {
     return computed(() =>
       this.getModules((m) => {
         if (m.hidden) return false
@@ -61,7 +61,7 @@ export class ModuleManager {
    *
    * @returns The active module
    */
-  get active() {
+  get active(): Readonly<ComputedRef<string>> {
     return computed(() => this.state.value())
   }
 
@@ -194,8 +194,8 @@ export function defineModule(options: UserModuleOptions): RuntimeCallback {
 }
 
 interface UseModulesReturn {
-  modules: ComputedRef<Module[]>
-  activeModule: ComputedRef<string>
+  modules: Readonly<ComputedRef<Module[]>>
+  activeModule: Readonly<ComputedRef<string>>
   isActiveModule: (moduleId: string) => boolean
   setActiveModule: (moduleId: string | undefined) => void
 }
