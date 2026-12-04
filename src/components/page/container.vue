@@ -1,27 +1,33 @@
 <script lang="ts" setup>
+import type { BreadcrumbItem } from '~/components/ui/breadcrumb/breadcrumb.props'
 import { usePageContainerStyle } from './container.style'
 
+const route = useRoute()
 const router = useRouter()
 
-const breadcrumbs = computed(() => {
-  return [
-    {
-      label: '内容管理',
-    },
-    {
-      label: '控制台',
-    },
-  ]
-})
-
-const canGoBack = computed(() => {
+const canBack = computed(() => {
   router.currentRoute.value
   return !!window.history.state?.back
 })
-
-const canGoForward = computed(() => {
+const canForward = computed(() => {
   router.currentRoute.value
   return !!window.history.state?.forward
+})
+
+const breadcrumbs = computed(() => {
+  const items: BreadcrumbItem[] = []
+
+  route.matched.forEach((matched) => {
+    if (matched.meta.name && items.some((item) => item.label === matched.meta.name) === false) {
+      items.push({
+        icon: matched.meta.icon,
+        label: matched.meta.name,
+        to: matched.path,
+      })
+    }
+  })
+
+  return items
 })
 
 const ui = usePageContainerStyle()
@@ -36,11 +42,15 @@ const ui = usePageContainerStyle()
         gap="none"
         class="[&>button]:w-6 [&>button>svg]:size-4"
       >
-        <UiButton icon="mingcute:left-line" :disabled="!canGoBack" @click="router.back()" />
-        <UiButton icon="mingcute:right-line" :disabled="!canGoForward" @click="router.forward()" />
+        <UiButton icon="mingcute:left-line" :disabled="!canBack" @click="router.back()" />
+        <UiButton icon="mingcute:right-line" :disabled="!canForward" @click="router.forward()" />
       </UiButtonGroup>
 
-      <UiBreadcrumb :items="breadcrumbs" :class="ui.breadcrumbs()" />
+      <UiBreadcrumb
+        :items="breadcrumbs"
+        :ui="{ icon: ui.breadcrumbIcon() }"
+        :class="ui.breadcrumbs()"
+      />
 
       <div :class="ui.headerActions()">
         <UiAvatar />
