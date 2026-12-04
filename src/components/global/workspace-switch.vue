@@ -1,21 +1,36 @@
 <script lang="ts" setup>
+import type { Space } from '~/runtime/types'
 import { toBoolDataAttrValue } from '~/utils/props'
-import { GlobalWorkspaceSwitchProps } from './workspace-switch.props'
 import { useGlobalWorkspaceSwitchStyle } from './workspace-switch.style'
 
-defineProps<GlobalWorkspaceSwitchProps>()
+const props = defineProps<{
+  spaces: Space[]
+}>()
 
-const active = defineModel<string>('active', { required: true })
+const activeId = defineModel<string>('active', { required: true })
+const active = computed(() => props.spaces.find((s) => s.id === activeId.value))
+
+if (!active.value) {
+  throw new Error(`Space with id ${activeId.value} not found`)
+}
 
 const ui = useGlobalWorkspaceSwitchStyle()
+
+function handleSelect(spaceId: string) {
+  activeId.value = spaceId
+}
 </script>
 
 <template>
   <UiPopover :content="{ side: 'right' }" :ui="{ content: ui.content() }">
     <template #default="{ open }">
       <UiTooltip content="切换工作区" side="right" as-child>
-        <button :data-active="toBoolDataAttrValue(open)" :class="ui.trigger()">
-          <UiIcon name="brand:weme" :class="ui.triggerIcon()" />
+        <button
+          :data-active="toBoolDataAttrValue(open)"
+          :class="ui.trigger()"
+          :style="{ '--space-color': active!.color }"
+        >
+          <UiIcon :name="active!.icon" :class="ui.triggerIcon()" />
         </button>
       </UiTooltip>
     </template>
@@ -23,14 +38,22 @@ const ui = useGlobalWorkspaceSwitchStyle()
     <template #content>
       <ul :class="ui.list()">
         <li v-for="space in spaces" :key="space.id">
-          <div :class="ui.item()" :style="{ '--space-color': space.color }">
-            <UiIcon name="mingcute:dots-line" :class="ui.drag()" />
+          <button
+            type="button"
+            :class="ui.item()"
+            :style="{ '--space-color': space.color }"
+            @click="handleSelect(space.id)"
+          >
             <div :class="ui.itemIcon()">
-              <UiIcon :name="space.icon" class="text-$space-color" />
+              <UiIcon :name="space.icon" />
             </div>
-            <span>{{ space.name }}</span>
-            <UiIcon v-if="active === space.id" name="mingcute:check-line" :class="ui.indicator()" />
-          </div>
+            {{ space.name }}
+            <UiIcon
+              v-if="activeId === space.id"
+              name="mingcute:check-line"
+              :class="ui.indicator()"
+            />
+          </button>
         </li>
       </ul>
 
