@@ -1,3 +1,4 @@
+import type { ShallowRef } from 'vue'
 import type { RouteRecordRaw } from 'vue-router'
 import type { ModuleMenu, ModuleMeta, RuntimeHooksInstance } from './types'
 import { setupLayouts } from 'virtual:generated-layouts'
@@ -9,9 +10,9 @@ import { resolveDottedPath } from './utils'
  */
 export class MetaManager {
   private hooks: RuntimeHooksInstance
-  private metaRef: Ref<ModuleMeta[]>
+  private metaRef: ShallowRef<ModuleMeta[]>
 
-  constructor(metaRef: Ref<ModuleMeta[]>, hooks: RuntimeHooksInstance) {
+  constructor(metaRef: ShallowRef<ModuleMeta[]>, hooks: RuntimeHooksInstance) {
     this.metaRef = metaRef
     this.hooks = hooks
 

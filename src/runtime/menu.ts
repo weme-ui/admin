@@ -1,10 +1,12 @@
-import type { Ref } from 'vue'
+import type { ShallowRef } from 'vue'
+import type { RuntimeStateHandler } from './state'
 import type {
   ModuleMenu,
   ModuleMenuType,
   RuntimeHooksInstance,
   UserModuleMenuOptions,
 } from './types'
+import { useRuntimeState } from './state'
 import { resolveDottedPath } from './utils'
 
 const MODULE_MENU_TYPE_ORDER = {
@@ -14,15 +16,53 @@ const MODULE_MENU_TYPE_ORDER = {
   action: 3,
 }
 
+/**
+ * The menu manager
+ */
 export class MenuManager {
   private hooks: RuntimeHooksInstance
-  private menusRef: Ref<ModuleMenu[]>
+  private stateHandler: RuntimeStateHandler
+  private menusRef: ShallowRef<ModuleMenu[]>
 
-  constructor(menusRef: Ref<ModuleMenu[]>, hooks: RuntimeHooksInstance) {
-    this.menusRef = menusRef
+  constructor(menusRef: ShallowRef<ModuleMenu[]>, hooks: RuntimeHooksInstance) {
+    const { menu } = useRuntimeState()
+
     this.hooks = hooks
+    this.stateHandler = menu
+    this.menusRef = menusRef
 
     this.bindHooks()
+  }
+
+  /**
+   * Get the state handler
+   *
+   * @returns The state handler
+   */
+  get state(): RuntimeStateHandler {
+    return this.stateHandler
+  }
+
+  /**
+   * Check if a menu is active
+   *
+   * @param menuId The menu id
+   * @returns Whether the menu is active
+   */
+  isActive(menuId: string) {
+    return this.state.isActive(menuId)
+  }
+
+  /**
+   * Set the active menu
+   *
+   * @param menuId The menu id
+   */
+  setActive(menuId: string) {
+    if (this.menusRef.value.some((m) => m.id === menuId)) {
+      this.state.update(menuId)
+      this.hooks.callHook('menu:activate', menuId)
+    }
   }
 
   /**

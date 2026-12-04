@@ -41,6 +41,10 @@ export interface RuntimeHooks {
     ctx: RuntimeContext,
   ) => MaybePromise<void>
   'module:ready': (module: Module, menus: ModuleMenu[], ctx: RuntimeContext) => MaybePromise<void>
+  'module:activate': (moduleId: string) => MaybePromise<void>
+
+  // menu
+  'menu:activate': (menuId: string) => MaybePromise<void>
 
   // runtime
   'runtime:mount': (ctx: RuntimeContext) => MaybePromise<void>

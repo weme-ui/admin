@@ -1,6 +1,8 @@
-import type { ComputedRef, Ref } from 'vue'
+import type { ComputedRef, ShallowRef } from 'vue'
+import type { RuntimeStateHandler } from './state'
 import type { RuntimeCallback, RuntimeHooksInstance, Space, UserSpaceOptions } from './types'
-import { computed, getCurrentInstance, ref } from 'vue'
+import { computed, getCurrentInstance } from 'vue'
+import { useRuntimeState } from './state'
 
 /**
  * Internal spaces
@@ -29,15 +31,26 @@ const INTERNAL_SPACES: Space[] = [
  */
 export class SpaceManager {
   private hooks: RuntimeHooksInstance
-  private spacesRef: Ref<Space[]>
-  private activeSpaceRef: Ref<string>
+  private stateHandler: RuntimeStateHandler
+  private spacesRef: ShallowRef<Space[]>
 
-  constructor(spacesRef: Ref<Space[]>, hooks: RuntimeHooksInstance) {
+  constructor(spacesRef: ShallowRef<Space[]>, hooks: RuntimeHooksInstance) {
+    const { space } = useRuntimeState()
+
     this.hooks = hooks
+    this.stateHandler = space
     this.spacesRef = spacesRef
-    this.activeSpaceRef = ref('main')
 
     this.bindHooks()
+  }
+
+  /**
+   * Get the state handler
+   *
+   * @returns The state handler
+   */
+  get state(): RuntimeStateHandler {
+    return this.stateHandler
   }
 
   /**
@@ -46,7 +59,9 @@ export class SpaceManager {
    * @returns The available spaces
    */
   get list(): ComputedRef<Space[]> {
-    return computed(() => this.spacesRef.value.filter((s) => !s.hidden))
+    return computed(() =>
+      this.spacesRef.value.filter((s) => !s.hidden).toSorted((a, b) => a.sort - b.sort),
+    )
   }
 
   /**
@@ -55,7 +70,7 @@ export class SpaceManager {
    * @returns The active space
    */
   get active() {
-    return computed(() => this.activeSpaceRef.value)
+    return computed(() => this.state.value())
   }
 
   /**
@@ -65,7 +80,7 @@ export class SpaceManager {
    * @returns Whether the space is active
    */
   isActive(spaceId: string) {
-    return this.activeSpaceRef.value === spaceId
+    return this.state.isActive(spaceId)
   }
 
   /**
@@ -74,11 +89,8 @@ export class SpaceManager {
    * @param spaceId The space ID
    */
   setActive(spaceId: string) {
-    if (
-      this.spacesRef.value.some((s) => s.id === spaceId) &&
-      this.activeSpaceRef.value !== spaceId
-    ) {
-      this.activeSpaceRef.value = spaceId
+    if (this.spacesRef.value.some((s) => s.id === spaceId)) {
+      this.state.update(spaceId)
       this.hooks.callHook('space:activate', spaceId)
     }
   }

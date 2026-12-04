@@ -9,7 +9,7 @@ import type {
 } from './types'
 import { createHead } from '@unhead/vue/client'
 import { createPinia } from 'pinia'
-import { createApp } from 'vue'
+import { createApp, shallowRef } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import { registerDevToolsPlugin } from './devtools'
 import { loadExtensions } from './extension'
@@ -37,10 +37,10 @@ export function createRuntimeClient(
    * @returns The runtime context
    */
   async function createRuntimeContext(): Promise<RuntimeContext> {
-    const spacesRef = ref<Space[]>([])
-    const modulesRef = ref<Module[]>([])
-    const menusRef = ref<ModuleMenu[]>([])
-    const metaRef = ref<ModuleMeta[]>([])
+    const spacesRef = shallowRef<Space[]>([])
+    const modulesRef = shallowRef<Module[]>([])
+    const menusRef = shallowRef<ModuleMenu[]>([])
+    const metaRef = shallowRef<ModuleMeta[]>([])
 
     const app = createApp(App)
     const head = createHead()

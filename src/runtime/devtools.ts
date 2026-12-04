@@ -1,7 +1,8 @@
-import type { CustomInspectorNode } from '@vue/devtools-kit'
+import type { CustomInspectorNode, InspectorNodeTag } from '@vue/devtools-kit'
 import type { App } from 'vue'
 import type { RuntimeContext } from './types'
 import { setupDevtoolsPlugin } from '@vue/devtools-api'
+import { watch } from 'vue'
 import packageJson from '../../package.json' with { type: 'json' }
 
 const PLUGIN_ID = 'weme-ui-admin'
@@ -30,6 +31,11 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
 
       const modulesInspectorId = 'inspector-modules:' + PLUGIN_ID
 
+      watch(ctx.spaces.active, () => {
+        api.sendInspectorTree(modulesInspectorId)
+        api.sendInspectorState(modulesInspectorId)
+      })
+
       api.addInspector({
         id: modulesInspectorId,
         label: PLUGIN_NAME,
@@ -41,16 +47,26 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
           const nodes: CustomInspectorNode[] = []
 
           ctx.spaces.list.value.forEach((space) => {
+            const tags: InspectorNodeTag[] = []
+
+            if (ctx.spaces.isActive(space.id)) {
+              tags.push({
+                label: '活跃',
+                textColor: 0,
+                backgroundColor: 0xd97757,
+              })
+            }
+
+            tags.push({
+              label: space.type === 'internal' ? '内建' : '用户',
+              textColor: 0,
+              backgroundColor: 0x3fc1aa,
+            })
+
             nodes.push({
               id: space.id,
               label: space.name + ' (' + space.id + ')',
-              tags: [
-                {
-                  label: space.type === 'internal' ? '内建' : '用户',
-                  textColor: 0,
-                  backgroundColor: space.type === 'internal' ? 0x3fc1aa : 0xec4899,
-                },
-              ],
+              tags,
               children: ctx.modules
                 .getModules((m) => m.space === space.id)
                 .map((module) => ({

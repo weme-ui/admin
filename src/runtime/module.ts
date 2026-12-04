@@ -1,4 +1,5 @@
-import type { Ref } from 'vue'
+import type { ShallowRef } from 'vue'
+import type { RuntimeStateHandler } from './state'
 import type {
   Module,
   RuntimeCallback,
@@ -6,6 +7,8 @@ import type {
   RuntimeHooksInstance,
   UserModuleOptions,
 } from './types'
+import { computed } from 'vue'
+import { useRuntimeState } from './state'
 
 const DEFAULT_MODULE_ICON = 'mingcute:classify-3-line'
 const DEFAULT_MODULE_ACTIVE_ICON = 'mingcute:classify-3-fill'
@@ -15,13 +18,57 @@ const DEFAULT_MODULE_ACTIVE_ICON = 'mingcute:classify-3-fill'
  */
 export class ModuleManager {
   private hooks: RuntimeHooksInstance
-  private modulesRef: Ref<Module[]>
+  private stateHandler: RuntimeStateHandler
+  private modulesRef: ShallowRef<Module[]>
 
-  constructor(modulesRef: Ref<Module[]>, hooks: RuntimeHooksInstance) {
-    this.modulesRef = modulesRef
+  constructor(modulesRef: ShallowRef<Module[]>, hooks: RuntimeHooksInstance) {
+    const { module } = useRuntimeState()
+
     this.hooks = hooks
+    this.stateHandler = module
+    this.modulesRef = modulesRef
 
     this.bindHooks()
+  }
+
+  /**
+   * Get the state handler
+   *
+   * @returns The state handler
+   */
+  get state(): RuntimeStateHandler {
+    return this.stateHandler
+  }
+
+  /**
+   * Get the active module
+   *
+   * @returns The active module
+   */
+  get active() {
+    return computed(() => this.state.value())
+  }
+
+  /**
+   * Check if the module is active
+   *
+   * @param moduleId The module ID
+   * @returns Whether the module is active
+   */
+  isActive(moduleId: string) {
+    return this.state.isActive(moduleId)
+  }
+
+  /**
+   * Set the active module
+   *
+   * @param moduleId The module ID
+   */
+  setActive(moduleId: string) {
+    if (this.modulesRef.value.some((m) => m.id === moduleId)) {
+      this.state.update(moduleId)
+      this.hooks.callHook('module:activate', moduleId)
+    }
   }
 
   /**
