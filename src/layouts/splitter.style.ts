@@ -5,7 +5,7 @@ export const useSplitterLayoutStyle = createVariants({
     root: 'relative',
     sidebarPanel: 'py-2',
     sidebarView: 'relative h-full b b-neutral-3 bg-neutral-2/80 rounded-lg',
-    contentPanel: 'flex flex-col py-2 gap-3',
+    contentPanel: 'flex flex-col gap-3',
     collapseButton:
       'flex flex-center b b-default bg-muted size-6 rounded-full z-raised transition-colors absolute cursor-pointer top-1/2 -translate-y-1/2 left-2 hover:(text-accent b-accent)',
     resizeHandle:
