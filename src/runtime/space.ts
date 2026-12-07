@@ -1,6 +1,6 @@
 import type { ComputedRef, ShallowRef } from 'vue'
 import type { RuntimeStateHandler } from './state'
-import type { RuntimeCallback, RuntimeHooksInstance, Space, UserSpaceOptions } from './types'
+import type { RuntimeCallback, RuntimeHooksInstance, Space, UserSpace } from './types'
 import { computed, getCurrentInstance } from 'vue'
 import { useRuntimeState } from './state'
 
@@ -94,7 +94,7 @@ export class SpaceManager {
    * @param options The space options
    * @returns The registered space
    */
-  async register(options: UserSpaceOptions): Promise<Space> {
+  async register(options: UserSpace): Promise<Space> {
     if (this.spacesRef.value.some((s) => s.id === options.id)) {
       throw new Error(`Space ${options.id} already registered`)
     }
@@ -129,7 +129,7 @@ export class SpaceManager {
  * @param options The space options
  * @returns The user callback
  */
-export function defineSpace(options: UserSpaceOptions): RuntimeCallback {
+export function defineSpace(options: UserSpace): RuntimeCallback {
   if (!options.id || options.id.trim() === '') {
     throw new Error('Space ID is required')
   }

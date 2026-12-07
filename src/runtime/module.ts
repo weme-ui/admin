@@ -5,7 +5,7 @@ import type {
   RuntimeCallback,
   RuntimeContext,
   RuntimeHooksInstance,
-  UserModuleOptions,
+  UserModule,
 } from './types'
 import { computed } from 'vue'
 import { useRuntimeState } from './state'
@@ -123,7 +123,7 @@ export class ModuleManager {
    * @param options The user module options
    * @returns The registered module
    */
-  async register(options: UserModuleOptions): Promise<Module> {
+  async register(options: UserModule): Promise<Module> {
     if (this.modulesRef.value.some((m) => m.id === options.id)) {
       throw new Error(`Module ${options.id} already registered`)
     }
@@ -142,6 +142,8 @@ export class ModuleManager {
       sort: options.sort ?? this.modulesRef.value.length + 1,
       hidden: options.hidden ?? false,
     }
+
+    await options.setup?.()
 
     return newModule
   }
@@ -178,7 +180,7 @@ export async function loadModules(ctx: RuntimeContext) {
  * @param options The user module options
  * @returns The user callback
  */
-export function defineModule(options: UserModuleOptions): RuntimeCallback {
+export function defineModule(options: UserModule): RuntimeCallback {
   if (!options.id || options.id.trim() === '') {
     throw new Error('Module ID is required')
   }

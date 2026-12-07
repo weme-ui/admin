@@ -37,7 +37,7 @@ export interface RuntimeHooks {
   // module
   'module:register': (
     module: Module,
-    menus: UserModuleMenuOptions[],
+    menus: UserModuleMenu[],
     ctx: RuntimeContext,
   ) => MaybePromise<void>
   'module:ready': (module: Module, menus: ModuleMenu[], ctx: RuntimeContext) => MaybePromise<void>
@@ -74,7 +74,7 @@ export interface Space {
   hidden?: boolean
 }
 
-export interface UserSpaceOptions {
+export interface UserSpace {
   id: string
   name: string
   icon: string
@@ -104,11 +104,11 @@ export interface Module {
   hidden?: boolean
 }
 
-export type UserModuleOptions = Prettify<
+export type UserModule = Prettify<
   Partial<Omit<Module, 'id' | 'name'>> & {
     id: string
     name: string
-    menus: UserModuleMenuOptions[]
+    menus: UserModuleMenu[]
     setup?: () => MaybePromise<void>
   }
 >
@@ -137,11 +137,11 @@ export interface ModuleMenu {
   children?: ModuleMenu[]
 }
 
-export type UserModuleMenuOptions = Prettify<
+export type UserModuleMenu = Prettify<
   Partial<Omit<ModuleMenu, 'id' | 'module' | 'label' | 'children'>> & {
     id: string
     label: string
-    children?: UserModuleMenuOptions[]
+    children?: UserModuleMenu[]
   }
 >
 

@@ -1,11 +1,6 @@
 import type { ComputedRef, ShallowRef } from 'vue'
 import type { RuntimeStateHandler } from './state'
-import type {
-  ModuleMenu,
-  ModuleMenuType,
-  RuntimeHooksInstance,
-  UserModuleMenuOptions,
-} from './types'
+import type { ModuleMenu, ModuleMenuType, RuntimeHooksInstance, UserModuleMenu } from './types'
 import { useRuntimeState } from './state'
 import { resolveDottedPath } from './utils'
 
@@ -146,7 +141,7 @@ export class MenuManager {
   private normalizeMenu(
     spaceId: string,
     moduleId: string,
-    menu: UserModuleMenuOptions,
+    menu: UserModuleMenu,
     parentId?: string,
   ): ModuleMenu {
     const menuId = this.makeMenuId(menu.id, parentId)
@@ -197,7 +192,7 @@ export class MenuManager {
    * @param children The children menus
    * @returns The menu type
    */
-  private makeMenuType(menuId: string, children?: UserModuleMenuOptions[]): ModuleMenuType {
+  private makeMenuType(menuId: string, children?: UserModuleMenu[]): ModuleMenuType {
     if (menuId === 'index') {
       return 'index'
     } else if (menuId.startsWith('#')) {
