@@ -1,20 +1,31 @@
 <script lang="ts" setup>
-import type { Space } from '~/runtime/types'
+import type { GlobalSpaceSwitchProps, GlobalSpaceSwitchEmits } from './space-switch.props'
+import { useVModel } from '@vueuse/core'
 import { toBoolDataAttrValue } from '~/utils/props'
-import { useGlobalWorkspaceSwitchStyle } from './workspace-switch.style'
+import { useGlobalSpaceSwitchStyle } from './space-switch.style'
 
-const props = defineProps<{
-  items: Space[]
-}>()
+defineOptions({
+  inheritAttrs: false,
+})
 
-const activeId = defineModel<string>('active', { required: true })
+const props = defineProps<GlobalSpaceSwitchProps>()
+const emits = defineEmits<GlobalSpaceSwitchEmits>()
+
+const activeId = useVModel<GlobalSpaceSwitchProps, 'active', 'update:active'>(
+  props,
+  'active',
+  emits,
+  {
+    defaultValue: props.defaultActive,
+  },
+)
 const active = computed(() => props.items.find((s) => s.id === activeId.value))
 
 if (!active.value) {
   throw new Error(`Space with id ${activeId.value} not found`)
 }
 
-const ui = useGlobalWorkspaceSwitchStyle()
+const ui = useGlobalSpaceSwitchStyle()
 
 function handleSelect(spaceId: string) {
   activeId.value = spaceId

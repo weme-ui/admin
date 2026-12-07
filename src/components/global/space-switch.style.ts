@@ -1,6 +1,6 @@
 import { createVariants } from '~/utils/styles'
 
-export const useGlobalWorkspaceSwitchStyle = createVariants({
+export const useGlobalSpaceSwitchStyle = createVariants({
   slots: {
     trigger:
       'relative flex flex-center size-7 rounded-3xl text-white-12 bg-$space-color b-transparent transition-[colors,shadow] hover:(ring-3 ring-$space-color/50) data-[active]:(ring-3 ring-$space-color/50)',
@@ -16,4 +16,4 @@ export const useGlobalWorkspaceSwitchStyle = createVariants({
   },
 })
 
-export type GlobalWorkspaceSwitchStyleSlots = (typeof useGlobalWorkspaceSwitchStyle)['slots']
+export type GlobalSpaceSwitchStyleSlots = (typeof useGlobalSpaceSwitchStyle)['slots']
