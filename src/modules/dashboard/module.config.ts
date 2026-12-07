@@ -1,6 +1,8 @@
 export default defineModule({
   id: 'dashboard',
-  name: 'Dashboard',
+  name: '控制台',
+  icon: 'mingcute:home-1-line',
+  activeIcon: 'mingcute:home-1-fill',
   menus: [
     {
       id: 'management',
