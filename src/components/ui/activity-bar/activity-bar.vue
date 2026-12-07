@@ -1,18 +1,11 @@
 <script lang="ts" setup>
-import type { ActivityBarEmits, ActivityBarItem, ActivityBarProps } from './activity-bar.props'
-import { createReusableTemplate, useVModel } from '@vueuse/core'
-import { Motion } from 'motion-v'
-import { Primitive, RovingFocusGroup, RovingFocusItem } from 'reka-ui'
-import { toBoolAriaValue } from '~/utils/props'
+import type { ActivityBarItem as ActivityBarItemProps } from './activity-bar-item.props'
+import type { ActivityBarEmits, ActivityBarProps } from './activity-bar.props'
+import { useVModel } from '@vueuse/core'
+import { Primitive, RovingFocusGroup } from 'reka-ui'
 import { cn } from '~/utils/styles'
-import AnimatedToggleIcon from '../animated-toggle-icon/animated-toggle-icon.vue'
-import Float from '../float/float.vue'
-import Tooltip from '../tooltip/tooltip.vue'
+import ActivityBarItem from './activity-bar-item.vue'
 import { useActivityBarStyle } from './activity-bar.style'
-
-defineOptions({
-  inheritAttrs: false,
-})
 
 const props = withDefaults(defineProps<ActivityBarProps>(), { as: 'aside' })
 const emits = defineEmits<ActivityBarEmits>()
@@ -23,57 +16,14 @@ const active = useVModel<ActivityBarProps, 'active', 'update:active'>(props, 'ac
 
 const ui = useActivityBarStyle()
 
-async function handleActiveChange(item: ActivityBarItem) {
-  if (item.disabled) return
-
-  await item.onActive?.(item)
+function handleActiveChange(item: ActivityBarItemProps) {
+  if (active.value === item.id) return
   active.value = item.id
+  emits('update:active', item.id)
 }
-
-const [DefineActivityBarItem, ReuseActivityBarItem] = createReusableTemplate<{
-  item: ActivityBarItem
-}>()
 </script>
 
 <template>
-  <DefineActivityBarItem v-slot="{ item }">
-    <Tooltip
-      :content="item.tooltip"
-      :ui="{ trigger: cn(ui.item(), props.ui?.item, item.class) }"
-      side="right"
-      as-child
-    >
-      <RovingFocusItem
-        :aria-label="item.label"
-        :aria-current="toBoolAriaValue(active === item.id)"
-        :disabled="item.disabled"
-        @click="handleActiveChange(item)"
-        as-child
-      >
-        <Motion
-          as="button"
-          :while-hover="
-            active !== item.id ? { scale: 1.2, transition: { duration: 0.2 } } : undefined
-          "
-          :while-press="
-            active !== item.id ? { scale: 0.9, transition: { duration: 0.2 } } : undefined
-          "
-        >
-          <Float v-if="item.chipped" placement="top-right" offset="1px">
-            <span :class="cn(ui.itemChip(), props.ui?.itemChip)" />
-          </Float>
-
-          <AnimatedToggleIcon
-            v-if="item.icon"
-            :active="active === item.id"
-            :icon="item.icon"
-            :active-icon="item.activeIcon"
-          />
-        </Motion>
-      </RovingFocusItem>
-    </Tooltip>
-  </DefineActivityBarItem>
-
   <Primitive
     :as="as"
     :as-child="asChild"
@@ -92,7 +42,11 @@ const [DefineActivityBarItem, ReuseActivityBarItem] = createReusableTemplate<{
           v-for="(item, idx) in items.filter((i) => i.slot === 'default')"
           :key="`g-${idx}`"
         >
-          <ReuseActivityBarItem :item="item" />
+          <ActivityBarItem
+            v-bind="item"
+            :active="active === item.id"
+            @click="handleActiveChange(item)"
+          />
         </template>
       </RovingFocusGroup>
     </div>
@@ -105,7 +59,11 @@ const [DefineActivityBarItem, ReuseActivityBarItem] = createReusableTemplate<{
     >
       <RovingFocusGroup orientation="vertical" :class="cn(ui.group(), props.ui?.group)">
         <template v-for="(item, idx) in items.filter((i) => i.slot === 'bottom')" :key="`g-${idx}`">
-          <ReuseActivityBarItem :item="item" />
+          <ActivityBarItem
+            v-bind="item"
+            :active="active === item.id"
+            @click="handleActiveChange(item)"
+          />
         </template>
       </RovingFocusGroup>
     </footer>
