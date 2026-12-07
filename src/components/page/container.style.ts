@@ -2,7 +2,7 @@ import { createVariants } from '~/utils/styles'
 
 export const usePageContainerStyle = createVariants({
   slots: {
-    root: 'relative w-full flex flex-col py-2',
+    root: 'relative flex-1 flex flex-col py-2',
     header: 'flex items-center h-10 px-4 gap-3 select-none',
     title: 'flex items-center text-(base highlighted) font-medium',
     breadcrumbs: 'text-sm',
