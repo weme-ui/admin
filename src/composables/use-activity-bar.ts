@@ -31,10 +31,8 @@ export const useActivityBar = createSharedComposable(() => {
 
   function toggleChipped(id: string, tooltip?: string): void {
     const item = writable.find((i) => i.id === id)
-    console.log('toggleChipped: [toggle] id:', id, 'found:', !!item, 'before:', item?.chipped) // ①
     if (item) {
       item.chipped = !item.chipped
-      console.log('[toggle] after:', item.chipped) // ②
       if (tooltip) {
         item.tooltip = tooltip
       }
