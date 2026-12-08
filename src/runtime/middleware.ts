@@ -26,7 +26,7 @@ export function defineMiddleware(handler: MiddlewareHandler): RuntimeCallback {
  * @param ctx The runtime context
  */
 export async function loadMiddlewares(ctx: RuntimeContext) {
-  const middlewares = import.meta.glob<RuntimeCallback>('~/middlewares/**/install.ts', {
+  const middlewares = import.meta.glob<RuntimeCallback>('~/middlewares/**/*.ts', {
     eager: true,
     import: 'default',
   })
