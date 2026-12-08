@@ -23,10 +23,16 @@ export class ModuleRegistry {
   private state: Ref<RuntimeState>
   private hooks: RuntimeHooksInstance
   private modulesRef: ShallowRef<Module[]>
+  private menusRef: ShallowRef<ModuleMenu[]>
 
-  constructor(modulesRef: ShallowRef<Module[]>, hooks: RuntimeHooksInstance) {
+  constructor(
+    modulesRef: ShallowRef<Module[]>,
+    menusRef: ShallowRef<ModuleMenu[]>,
+    hooks: RuntimeHooksInstance,
+  ) {
     this.hooks = hooks
     this.modulesRef = modulesRef
+    this.menusRef = menusRef
     this.state = useLocalStorage<RuntimeState>(RUNTIME_STATE_KEY, DEFAULT_RUNTIME_STATE)
 
     this.bindHooks()
@@ -47,6 +53,7 @@ export class ModuleRegistry {
       },
     }
   }
+
   /**
    * Get the modules list
    *
@@ -57,6 +64,20 @@ export class ModuleRegistry {
       this.getModules((m) => {
         if (m.hidden) return false
         return m.space === this.state.value.space
+      }),
+    )
+  }
+
+  /**
+   * Get the menus list
+   *
+   * @returns The menus list
+   */
+  get menus(): Readonly<ComputedRef<ModuleMenu[]>> {
+    return computed(() =>
+      this.getMenus((m) => {
+        if (m.hidden) return false
+        return m.module === this.state.value.module
       }),
     )
   }
@@ -120,6 +141,28 @@ export class ModuleRegistry {
 
       return a.id.localeCompare(b.id)
     })
+  }
+
+  /**
+   * Get a menu by id
+   *
+   * @param id The menu id
+   * @returns The menu
+   */
+  getMenu(id: string): Readonly<ModuleMenu> | undefined {
+    return this.menusRef.value.find((m) => m.id === id)
+  }
+
+  /**
+   * Get the menus by module id
+   *
+   * @param fn The filter function
+   * @returns The menus
+   */
+  getMenus(fn?: (menu: ModuleMenu) => boolean): ModuleMenu[] {
+    return this.menusRef.value
+      .filter((m) => !fn || fn(m))
+      .toSorted((a, b) => (a.sort || 0) - (b.sort || 0))
   }
 
   /**
@@ -196,38 +239,5 @@ export function defineModule(options: UserModule): RuntimeCallback {
       options.setup?.()
       ctx.hooks.callHook(HOOKS.MODULE_REGISTER, module, options.menus, ctx)
     })
-  }
-}
-
-interface UseModulesReturn {
-  modules: Readonly<ComputedRef<Module[]>>
-  activeModule: Readonly<ComputedRef<string>>
-  isActiveModule: (moduleId: string) => boolean
-  setActiveModule: (moduleId: string | undefined) => void
-}
-
-/**
- * Use the modules context
- *
- * @returns The modules context
- * @throws If useModules is not used within a component
- * @throws If modules are not available
- */
-export function useModules(): UseModulesReturn {
-  const instance = getCurrentInstance()
-  if (!instance) {
-    throw new Error('useModules must be used within a component')
-  }
-
-  const modules = instance.appContext.config.globalProperties.$modules
-  if (!modules) {
-    throw new Error('Modules are not available')
-  }
-
-  return {
-    modules: modules.list,
-    activeModule: modules.active,
-    isActiveModule: (moduleId: string) => modules.isActive(moduleId),
-    setActiveModule: (moduleId: string | undefined) => modules.setActive(moduleId),
   }
 }

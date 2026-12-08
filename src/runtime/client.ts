@@ -53,7 +53,7 @@ export function createRuntimeClient(
 
     const hooks = new Hook<RuntimeHooks>()
     const spaces = new SpaceRegistry(spacesRef, hooks)
-    const modules = new ModuleRegistry(modulesRef, hooks)
+    const modules = new ModuleRegistry(modulesRef, menusRef, hooks)
     const menus = new MenuRegistry(menusRef, hooks)
     const meta = new MetaRegistry(metaRef, hooks)
 
@@ -78,7 +78,6 @@ export function createRuntimeClient(
 
     app.config.globalProperties.$spaces = spaces
     app.config.globalProperties.$modules = modules
-    app.config.globalProperties.$menus = menus
 
     app.use(head)
     app.use(pinia)

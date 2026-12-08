@@ -1,13 +1,6 @@
-import type { ComputedRef, Ref, ShallowRef } from 'vue'
-import type {
-  ModuleMenu,
-  ModuleMenuType,
-  RuntimeHooksInstance,
-  RuntimeState,
-  UserModuleMenu,
-} from './types'
-import { useLocalStorage } from '@vueuse/core'
-import { DEFAULT_RUNTIME_STATE, HOOKS, RUNTIME_STATE_KEY } from './constants'
+import type { ShallowRef } from 'vue'
+import type { ModuleMenu, ModuleMenuType, RuntimeHooksInstance, UserModuleMenu } from './types'
+import { HOOKS } from './constants'
 import { resolveDottedPath } from './utils'
 
 const MODULE_MENU_TYPE_ORDER = {
@@ -21,52 +14,15 @@ const MODULE_MENU_TYPE_ORDER = {
  * The menu registry
  */
 export class MenuRegistry {
-  private state: Ref<RuntimeState>
   private hooks: RuntimeHooksInstance
   private menusRef: ShallowRef<ModuleMenu[]>
 
   constructor(menusRef: ShallowRef<ModuleMenu[]>, hooks: RuntimeHooksInstance) {
     this.hooks = hooks
     this.menusRef = menusRef
-    this.state = useLocalStorage<RuntimeState>(RUNTIME_STATE_KEY, DEFAULT_RUNTIME_STATE)
 
     this.bindHooks()
   }
-
-  /**
-   * Get the menus list
-   *
-   * @returns The menus list
-   */
-  get list(): Readonly<ComputedRef<ModuleMenu[]>> {
-    return computed(() =>
-      this.getMenus((m) => {
-        if (m.hidden) return false
-        return m.space === this.state.value.space
-      }),
-    )
-  }
-
-  /**
-   * Get a menu by id
-   *
-   * @param id The menu id
-   * @returns The menu
-   */
-  getMenu(id: string): Readonly<ModuleMenu> | undefined {
-    return this.menusRef.value.find((m) => m.id === id)
-  }
-
-  /**
-   * Get the menus by module id
-   *
-   * @param moduleId The module id
-   * @returns The menus
-   */
-  getMenus(fn?: (menu: ModuleMenu) => boolean): ModuleMenu[] {
-    return this.menusRef.value.filter((m) => !fn || fn(m))
-  }
-
   /**
    * Get the first child menu of a menu
    *
@@ -82,7 +38,15 @@ export class MenuRegistry {
     const hasChildren = menu.children.some(available)
 
     if (hasChildren) {
-      const children = menu.children.filter(available)
+      const children = menu.children.filter(available).toSorted((a, b) => {
+        const orderByType = MODULE_MENU_TYPE_ORDER[a.type] - MODULE_MENU_TYPE_ORDER[b.type]
+        if (orderByType !== 0) return orderByType
+
+        const orderBySort = (a.sort || 0) - (b.sort || 0)
+        if (orderBySort !== 0) return orderBySort
+
+        return a.id.localeCompare(b.id)
+      })
 
       if (children.length > 0) {
         return this.getMenuFirstChild(children[0])
@@ -122,7 +86,7 @@ export class MenuRegistry {
       icon: menu.icon,
       activeIcon: menu.activeIcon ?? menu.icon,
       path: menuPath,
-      sort: menu.sort ?? 0,
+      sort: menu.sort ?? 1,
       hidden: menu.hidden ?? false,
     }
 
@@ -190,17 +154,9 @@ export class MenuRegistry {
    */
   private bindHooks() {
     this.hooks.hook(HOOKS.MODULE_REGISTER, (module, menus, ctx) => {
-      const normalized = menus
-        .map((menu) => this.normalizeMenu(module.space, module.id, menu, module.id))
-        .toSorted((a, b) => {
-          const orderByType = MODULE_MENU_TYPE_ORDER[a.type] - MODULE_MENU_TYPE_ORDER[b.type]
-          if (orderByType !== 0) return orderByType
-
-          const orderBySort = (a.sort || 0) - (b.sort || 0)
-          if (orderBySort !== 0) return orderBySort
-
-          return a.id.localeCompare(b.id)
-        })
+      const normalized = menus.map((menu) =>
+        this.normalizeMenu(module.space, module.id, menu, module.id),
+      )
 
       this.menusRef.value.push(...normalized)
 

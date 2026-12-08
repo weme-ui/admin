@@ -1,8 +1,7 @@
 <script lang="ts" setup>
 import { useDefaultLayoutStyle } from './default.style'
 
-const { spaces, activeSpace, setActiveSpace } = useSpaces()
-const { modules, activeModule, setActiveModule } = useModules()
+const { spaces, activeSpace, setActiveSpace, modules, activeModule, setActiveModule } = useRuntime()
 const { items, setItems } = useActivityBar()
 
 setItems(modules.value)

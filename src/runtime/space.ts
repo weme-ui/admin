@@ -9,7 +9,7 @@ import type {
   UserSpace,
 } from './types'
 import { useLocalStorage } from '@vueuse/core'
-import { computed, getCurrentInstance } from 'vue'
+import { computed } from 'vue'
 import { DEFAULT_RUNTIME_STATE, HOOKS, INTERNAL_SPACES, RUNTIME_STATE_KEY } from './constants'
 
 /**
@@ -138,38 +138,5 @@ export function defineSpace(options: UserSpace): RuntimeCallback {
     ctx.spaces.register(options).then((space) => {
       ctx.hooks.callHook(HOOKS.SPACE_READY, space, ctx)
     })
-  }
-}
-
-interface UseSpacesReturn {
-  spaces: Readonly<ComputedRef<Space[]>>
-  activeSpace: Readonly<ComputedRef<string>>
-  isActiveSpace: (spaceId: string) => boolean
-  setActiveSpace: (spaceId: string | undefined) => void
-}
-
-/**
- * Use the spaces context
- *
- * @returns The spaces context
- * @throws If useSpaces is not used within a component
- * @throws If spaces are not available
- */
-export function useSpaces(): UseSpacesReturn {
-  const instance = getCurrentInstance()
-  if (!instance) {
-    throw new Error('useSpaces must be used within a component')
-  }
-
-  const spaces = instance.appContext.config.globalProperties.$spaces
-  if (!spaces) {
-    throw new Error('Spaces are not available')
-  }
-
-  return {
-    spaces: spaces.list,
-    activeSpace: spaces.active,
-    isActiveSpace: (spaceId: string) => spaces.isActive(spaceId),
-    setActiveSpace: (spaceId: string | undefined) => spaces.setActive(spaceId),
   }
 }
