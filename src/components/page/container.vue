@@ -17,11 +17,11 @@ const canForward = computed(() => {
 const breadcrumbs = computed(() => {
   const items: BreadcrumbItem[] = []
 
-  route.matched.forEach((matched) => {
+  route.matched.forEach((matched, index) => {
     if (matched.meta.name && items.some((item) => item.label === matched.meta.name) === false) {
       items.push({
-        icon: matched.meta.icon,
         label: matched.meta.name,
+        icon: index === 0 ? matched.meta.icon : undefined,
       })
     }
   })
