@@ -71,6 +71,7 @@ export class MetaRegistry {
         route.meta = {
           ...route.meta,
           id: matched.id,
+          space: matched.space,
           module: matched.module,
           name: matched.name,
           description: matched.description,
