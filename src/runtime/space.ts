@@ -1,48 +1,45 @@
-import type { ComputedRef, ShallowRef } from 'vue'
-import type { RuntimeStateHandler } from './state'
-import type { RuntimeCallback, RuntimeHooksInstance, Space, UserSpace } from './types'
+import type { ComputedRef, Ref, ShallowRef } from 'vue'
+import type {
+  MaybePromise,
+  RuntimeCallback,
+  RuntimeContext,
+  RuntimeHooksInstance,
+  RuntimeState,
+  Space,
+  UserSpace,
+} from './types'
+import { useLocalStorage } from '@vueuse/core'
 import { computed, getCurrentInstance } from 'vue'
-import { useRuntimeState } from './state'
+import { DEFAULT_RUNTIME_STATE, HOOKS, INTERNAL_SPACES, RUNTIME_STATE_KEY } from './constants'
 
 /**
- * Internal spaces
+ * The space registry
  */
-const INTERNAL_SPACES: Space[] = [
-  {
-    id: 'main',
-    type: 'internal',
-    name: '默认空间',
-    icon: 'brand:weme',
-    color: 'var(--accent-9)',
-    sort: -100,
-  },
-]
-
-/**
- * The space manager
- */
-export class SpaceManager {
+export class SpaceRegistry {
+  private state: Ref<RuntimeState>
   private hooks: RuntimeHooksInstance
-  private stateHandler: RuntimeStateHandler
   private spacesRef: ShallowRef<Space[]>
 
   constructor(spacesRef: ShallowRef<Space[]>, hooks: RuntimeHooksInstance) {
-    const { space } = useRuntimeState()
-
     this.hooks = hooks
-    this.stateHandler = space
     this.spacesRef = spacesRef
+    this.state = useLocalStorage<RuntimeState>(RUNTIME_STATE_KEY, DEFAULT_RUNTIME_STATE)
 
     this.bindHooks()
   }
 
   /**
-   * Get the state handler
-   *
-   * @returns The state handler
+   * The space event listeners
    */
-  get state(): RuntimeStateHandler {
-    return this.stateHandler
+  get on() {
+    return {
+      ready: (handler: (space: Space, ctx: RuntimeContext) => MaybePromise<void>) => {
+        this.hooks.hook(HOOKS.SPACE_READY, handler)
+      },
+      activate: (handler: (spaceId: string) => MaybePromise<void>) => {
+        this.hooks.hook(HOOKS.SPACE_ACTIVATE, handler)
+      },
+    }
   }
 
   /**
@@ -62,7 +59,7 @@ export class SpaceManager {
    * @returns The active space
    */
   get active(): Readonly<ComputedRef<string>> {
-    return computed(() => this.state.value())
+    return computed(() => this.state.value.space)
   }
 
   /**
@@ -72,7 +69,7 @@ export class SpaceManager {
    * @returns Whether the space is active
    */
   isActive(spaceId: string) {
-    return this.state.isActive(spaceId)
+    return this.state.value.space === spaceId
   }
 
   /**
@@ -82,8 +79,8 @@ export class SpaceManager {
    */
   setActive(spaceId: string | undefined) {
     if (spaceId !== undefined && this.spacesRef.value.some((s) => s.id === spaceId)) {
-      this.state.update(spaceId)
-      this.hooks.callHook('space:activate', spaceId)
+      this.state.value.space = spaceId
+      this.hooks.callHook(HOOKS.SPACE_ACTIVATE, spaceId)
     }
   }
 
@@ -117,7 +114,7 @@ export class SpaceManager {
    * Bind the hooks
    */
   private bindHooks() {
-    this.hooks.hook('runtime:mount', () => {
+    this.hooks.hook(HOOKS.RUNTIME_MOUNT, () => {
       this.spacesRef.value = [...INTERNAL_SPACES]
     })
   }
@@ -139,7 +136,7 @@ export function defineSpace(options: UserSpace): RuntimeCallback {
 
   return (ctx) => {
     ctx.spaces.register(options).then((space) => {
-      ctx.hooks.callHook('space:ready', space, ctx)
+      ctx.hooks.callHook(HOOKS.SPACE_READY, space, ctx)
     })
   }
 }

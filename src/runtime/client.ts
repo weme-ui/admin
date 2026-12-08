@@ -14,11 +14,11 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { registerDevToolsPlugin } from './devtools'
 import { loadExtensions } from './extension'
 import { Hook } from './hook'
-import { MenuManager } from './menu'
-import { MetaManager } from './meta'
+import { MenuRegistry } from './menu'
+import { MetaRegistry } from './meta'
 import { loadMiddlewares } from './middleware'
-import { loadModules, ModuleManager } from './module'
-import { SpaceManager } from './space'
+import { loadModules, ModuleRegistry } from './module'
+import { SpaceRegistry } from './space'
 
 interface RuntimeClientOptions {
   rootContainer?: string | Element
@@ -52,10 +52,10 @@ export function createRuntimeClient(
     })
 
     const hooks = new Hook<RuntimeHooks>()
-    const spaces = new SpaceManager(spacesRef, hooks)
-    const modules = new ModuleManager(modulesRef, hooks)
-    const menus = new MenuManager(menusRef, hooks)
-    const meta = new MetaManager(metaRef, hooks)
+    const spaces = new SpaceRegistry(spacesRef, hooks)
+    const modules = new ModuleRegistry(modulesRef, hooks)
+    const menus = new MenuRegistry(menusRef, hooks)
+    const meta = new MetaRegistry(metaRef, hooks)
 
     const context = {
       app,
@@ -76,7 +76,6 @@ export function createRuntimeClient(
     await hooks.callHook('runtime:mount', context)
     await fn?.(context)
 
-    app.config.globalProperties.$hooks = hooks
     app.config.globalProperties.$spaces = spaces
     app.config.globalProperties.$modules = modules
     app.config.globalProperties.$menus = menus

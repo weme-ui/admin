@@ -1,47 +1,52 @@
-import type { ComputedRef, ShallowRef } from 'vue'
-import type { RuntimeStateHandler } from './state'
+import type { ComputedRef, Ref, ShallowRef } from 'vue'
 import type {
+  MaybePromise,
   Module,
+  ModuleMenu,
   RuntimeCallback,
   RuntimeContext,
   RuntimeHooksInstance,
+  RuntimeState,
   UserModule,
 } from './types'
+import { useLocalStorage } from '@vueuse/core'
 import { computed } from 'vue'
-import { useRuntimeState } from './state'
+import { DEFAULT_RUNTIME_STATE, HOOKS, RUNTIME_STATE_KEY } from './constants'
 
 const DEFAULT_MODULE_ICON = 'mingcute:classify-3-line'
 const DEFAULT_MODULE_ACTIVE_ICON = 'mingcute:classify-3-fill'
 
 /**
- * The module manager
+ * The module registry
  */
-export class ModuleManager {
+export class ModuleRegistry {
+  private state: Ref<RuntimeState>
   private hooks: RuntimeHooksInstance
-  private stateHandler: RuntimeStateHandler
-  private spaceHandler: RuntimeStateHandler
   private modulesRef: ShallowRef<Module[]>
 
   constructor(modulesRef: ShallowRef<Module[]>, hooks: RuntimeHooksInstance) {
-    const { module, space } = useRuntimeState()
-
     this.hooks = hooks
-    this.spaceHandler = space
-    this.stateHandler = module
     this.modulesRef = modulesRef
+    this.state = useLocalStorage<RuntimeState>(RUNTIME_STATE_KEY, DEFAULT_RUNTIME_STATE)
 
     this.bindHooks()
   }
 
   /**
-   * Get the state handler
-   *
-   * @returns The state handler
+   * The module event listeners
    */
-  get state(): RuntimeStateHandler {
-    return this.stateHandler
+  get on() {
+    return {
+      ready: (
+        handler: (module: Module, menus: ModuleMenu[], ctx: RuntimeContext) => MaybePromise<void>,
+      ) => {
+        this.hooks.hook(HOOKS.MODULE_READY, handler)
+      },
+      activate: (handler: (moduleId: string) => MaybePromise<void>) => {
+        this.hooks.hook(HOOKS.MODULE_ACTIVATE, handler)
+      },
+    }
   }
-
   /**
    * Get the modules list
    *
@@ -51,7 +56,7 @@ export class ModuleManager {
     return computed(() =>
       this.getModules((m) => {
         if (m.hidden) return false
-        return m.space === this.spaceHandler.value()
+        return m.space === this.state.value.space
       }),
     )
   }
@@ -62,7 +67,7 @@ export class ModuleManager {
    * @returns The active module
    */
   get active(): Readonly<ComputedRef<string>> {
-    return computed(() => this.state.value())
+    return computed(() => this.state.value.module)
   }
 
   /**
@@ -72,7 +77,7 @@ export class ModuleManager {
    * @returns Whether the module is active
    */
   isActive(moduleId: string) {
-    return this.state.isActive(moduleId)
+    return this.state.value.module === moduleId
   }
 
   /**
@@ -82,7 +87,7 @@ export class ModuleManager {
    */
   setActive(moduleId: string | undefined) {
     if (moduleId !== undefined && this.modulesRef.value.some((m) => m.id === moduleId)) {
-      this.state.update(moduleId)
+      this.state.value.module = moduleId
       this.hooks.callHook('module:activate', moduleId)
     }
   }
@@ -143,8 +148,6 @@ export class ModuleManager {
       hidden: options.hidden ?? false,
     }
 
-    await options.setup?.()
-
     return newModule
   }
 
@@ -152,7 +155,7 @@ export class ModuleManager {
    * Bind hooks
    */
   private bindHooks() {
-    this.hooks.hook('module:ready', (module) => {
+    this.hooks.hook(HOOKS.MODULE_READY, (module) => {
       if (!this.modulesRef.value.some((m) => m.id === module.id)) {
         this.modulesRef.value.push(module)
       }
@@ -190,7 +193,8 @@ export function defineModule(options: UserModule): RuntimeCallback {
 
   return (ctx) => {
     ctx.modules.register(options).then((module) => {
-      ctx.hooks.callHook('module:register', module, options.menus, ctx)
+      options.setup?.()
+      ctx.hooks.callHook(HOOKS.MODULE_REGISTER, module, options.menus, ctx)
     })
   }
 }

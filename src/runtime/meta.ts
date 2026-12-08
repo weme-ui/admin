@@ -3,12 +3,13 @@ import type { RouteRecordRaw } from 'vue-router'
 import type { ModuleMenu, ModuleMeta, RuntimeHooksInstance } from './types'
 import { setupLayouts } from 'virtual:generated-layouts'
 import { routes } from 'vue-router/auto-routes'
+import { HOOKS } from './constants'
 import { resolveDottedPath } from './utils'
 
 /**
- * The meta manager
+ * The meta registry
  */
-export class MetaManager {
+export class MetaRegistry {
   private hooks: RuntimeHooksInstance
   private metaRef: ShallowRef<ModuleMeta[]>
 
@@ -120,8 +121,18 @@ export class MetaManager {
    * Bind hooks
    */
   private bindHooks() {
+    // Setup routes meta
+    this.hooks.hook(HOOKS.RUNTIME_MOUNT, ({ router }) => {
+      const layoutRoutes = setupLayouts(routes)
+      const extendedRoutes = this.extendRoutes(layoutRoutes)
+
+      extendedRoutes.forEach((route) => {
+        router.addRoute(route)
+      })
+    })
+
     // Set modules meta
-    this.hooks.hook('module:ready', (module, menus) => {
+    this.hooks.hook(HOOKS.MODULE_READY, (module, menus) => {
       if (!this.metaRef.value.some((m) => m.id === module.id)) {
         const newMeta: ModuleMeta = {
           id: module.id,
@@ -138,16 +149,6 @@ export class MetaManager {
           this.makeMenusMeta(menus)
         }
       }
-    })
-
-    // Setup routes meta
-    this.hooks.hook('runtime:mount', ({ router }) => {
-      const layoutRoutes = setupLayouts(routes)
-      const extendedRoutes = this.extendRoutes(layoutRoutes)
-
-      extendedRoutes.forEach((route) => {
-        router.addRoute(route)
-      })
     })
   }
 }

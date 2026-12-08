@@ -3,12 +3,13 @@ import type { Pinia } from 'pinia'
 import type { App } from 'vue'
 import type { Router } from 'vue-router'
 import type { Hook } from './hook'
-import type { MenuManager } from './menu'
-import type { MetaManager } from './meta'
-import type { ModuleManager } from './module'
-import type { SpaceManager } from './space'
+import type { MenuRegistry } from './menu'
+import type { MetaRegistry } from './meta'
+import type { ModuleRegistry } from './module'
+import type { SpaceRegistry } from './space'
+import { HOOKS } from './constants'
 
-export type { MetaManager, ModuleManager, SpaceManager, MenuManager }
+export type { MetaRegistry, ModuleRegistry, SpaceRegistry, MenuRegistry }
 
 // ============================================================================
 // Runtime
@@ -21,34 +22,40 @@ export interface RuntimeContext {
   head: VueHeadClient
   pinia: Pinia
   hooks: RuntimeHooksInstance
-  spaces: SpaceManager
-  modules: ModuleManager
-  menus: MenuManager
-  meta: MetaManager
+  spaces: SpaceRegistry
+  modules: ModuleRegistry
+  menus: MenuRegistry
+  meta: MetaRegistry
+}
+
+export interface RuntimeState {
+  space: string
+  module: string
 }
 
 export type RuntimeHooksInstance = Hook<RuntimeHooks>
 
 export interface RuntimeHooks {
   // space
-  'space:ready': (space: Space, ctx: RuntimeContext) => MaybePromise<void>
-  'space:activate': (spaceId: string) => MaybePromise<void>
+  [HOOKS.SPACE_READY]: (space: Space, ctx: RuntimeContext) => MaybePromise<void>
+  [HOOKS.SPACE_ACTIVATE]: (spaceId: string) => MaybePromise<void>
 
   // module
-  'module:register': (
+  [HOOKS.MODULE_REGISTER]: (
     module: Module,
     menus: UserModuleMenu[],
     ctx: RuntimeContext,
   ) => MaybePromise<void>
-  'module:ready': (module: Module, menus: ModuleMenu[], ctx: RuntimeContext) => MaybePromise<void>
-  'module:activate': (moduleId: string) => MaybePromise<void>
-
-  // menu
-  'menu:activate': (menuId: string) => MaybePromise<void>
+  [HOOKS.MODULE_READY]: (
+    module: Module,
+    menus: ModuleMenu[],
+    ctx: RuntimeContext,
+  ) => MaybePromise<void>
+  [HOOKS.MODULE_ACTIVATE]: (moduleId: string) => MaybePromise<void>
 
   // runtime
-  'runtime:mount': (ctx: RuntimeContext) => MaybePromise<void>
-  'runtime:ready': (ctx: RuntimeContext) => MaybePromise<void>
+  [HOOKS.RUNTIME_MOUNT]: (ctx: RuntimeContext) => MaybePromise<void>
+  [HOOKS.RUNTIME_READY]: (ctx: RuntimeContext) => MaybePromise<void>
 }
 
 export interface RuntimeCallback {
