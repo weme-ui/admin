@@ -22,7 +22,6 @@ const breadcrumbs = computed(() => {
       items.push({
         icon: matched.meta.icon,
         label: matched.meta.name,
-        to: matched.path,
       })
     }
   })
