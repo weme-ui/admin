@@ -11,7 +11,9 @@ defineOptions({
         <IconEmptyNotFound class="size-50 mx-auto" />
       </template>
       <template #content>
-        <UiButton variant="outline" label="返 回" @click="$router.back()" />
+        <div class="py-4">
+          <UiButton variant="outline" label="返 回" @click="$router.back()" />
+        </div>
       </template>
     </UiEmpty>
   </div>
