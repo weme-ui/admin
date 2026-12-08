@@ -4,9 +4,15 @@ import { useDefaultLayoutStyle } from './default.style'
 const { items, setActivityItems } = useActivityBar()
 const { spaces, activeSpace, setActiveSpace, modules, activeModule, setActiveModule } = useRuntime()
 
-setActivityItems(modules.value)
-
+const route = useRoute()
 const ui = useDefaultLayoutStyle()
+
+watchEffect(() => {
+  if (route.meta.space) setActiveSpace(route.meta.space)
+  if (route.meta.module) setActiveModule(route.meta.module)
+
+  setActivityItems(modules.value)
+})
 </script>
 
 <template>
@@ -16,10 +22,9 @@ const ui = useDefaultLayoutStyle()
       :active="activeModule"
       :class="ui.activitybar()"
       :ui="{ header: ui.activitybarHeader() }"
-      @update:active="setActiveModule"
     >
       <template #header>
-        <GlobalSpaceSwitch :active="activeSpace" :items="spaces" @update:active="setActiveSpace" />
+        <GlobalSpaceSwitch :active="activeSpace" :items="spaces" />
       </template>
     </UiActivityBar>
 
