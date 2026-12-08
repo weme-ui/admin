@@ -8,7 +8,7 @@ import MagicString from 'magic-string'
 import path from 'node:path'
 import UnoCSS from 'unocss/vite'
 import AutoImport from 'unplugin-auto-import/vite'
-import { ExternalPackageIconLoader } from 'unplugin-icons/loaders'
+import { ExternalPackageIconLoader, FileSystemIconLoader } from 'unplugin-icons/loaders'
 import IconsResolver from 'unplugin-icons/resolver'
 import Icons from 'unplugin-icons/vite'
 import Components from 'unplugin-vue-components/vite'
@@ -99,7 +99,7 @@ const plugins = vitePlugins(
     resolvers: [
       IconsResolver({
         componentPrefix: 'icon',
-        customCollections: ['@iconify-json/mingcute'],
+        customCollections: ['@iconify-json/mingcute', 'empty'],
       }),
     ],
   }),
@@ -110,6 +110,7 @@ const plugins = vitePlugins(
     compiler: 'vue3',
     customCollections: {
       ...ExternalPackageIconLoader('@iconify-json/mingcute'),
+      empty: FileSystemIconLoader('./src/assets/empty'),
     },
   }),
 

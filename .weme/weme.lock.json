@@ -261,6 +261,34 @@
       "prefix": "ui"
     },
     {
+      "name": "empty",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "prefix": "ui",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/empty/empty.vue",
+          "dest": "src/components/ui/empty/empty.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/empty/empty.props.ts",
+          "dest": "src/components/ui/empty/empty.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/empty/empty.style.ts",
+          "dest": "src/components/ui/empty/empty.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/empty/README.md",
+          "dest": "src/components/ui/empty/README.md"
+        }
+      ]
+    },
+    {
       "name": "float",
       "type": "component",
       "registry": "weme-ui/slim",
@@ -292,6 +320,7 @@
       "name": "icon",
       "type": "component",
       "registry": "weme-ui/slim",
+      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -308,8 +337,35 @@
           "source": "src/components/icon/README.md",
           "dest": "src/components/ui/icon/README.md"
         }
-      ],
-      "prefix": "ui"
+      ]
+    },
+    {
+      "name": "icon-tile",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "prefix": "ui",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/icon-tile/icon-tile.vue",
+          "dest": "src/components/ui/icon-tile/icon-tile.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/icon-tile/icon-tile.props.ts",
+          "dest": "src/components/ui/icon-tile/icon-tile.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/icon-tile/icon-tile.style.ts",
+          "dest": "src/components/ui/icon-tile/icon-tile.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/icon-tile/README.md",
+          "dest": "src/components/ui/icon-tile/README.md"
+        }
+      ]
     },
     {
       "name": "link",

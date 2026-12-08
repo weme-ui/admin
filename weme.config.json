@@ -51,8 +51,8 @@
         "thumb-hover-color": "neutral.9"
       },
       "tooltip": {
-        "background": "neutral.12",
-        "color": "neutral.1"
+        "background": "neutral.5",
+        "color": "neutral.12"
       }
     }
   }
