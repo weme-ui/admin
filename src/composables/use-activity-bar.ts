@@ -13,7 +13,7 @@ export const useActivityBar = createSharedComposable(() => {
     import.meta.hot.accept()
   }
 
-  function setItems(modules: Module[]): void {
+  function setActivityItems(modules: Module[]): void {
     writable.splice(
       0,
       writable.length,
@@ -41,7 +41,7 @@ export const useActivityBar = createSharedComposable(() => {
 
   return {
     items,
-    setItems,
+    setActivityItems,
     toggleChipped,
   }
 })

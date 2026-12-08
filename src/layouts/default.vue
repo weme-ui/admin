@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import { useDefaultLayoutStyle } from './default.style'
 
+const { items, setActivityItems } = useActivityBar()
 const { spaces, activeSpace, setActiveSpace, modules, activeModule, setActiveModule } = useRuntime()
-const { items, setItems } = useActivityBar()
 
-setItems(modules.value)
+setActivityItems(modules.value)
 
 const ui = useDefaultLayoutStyle()
 </script>
