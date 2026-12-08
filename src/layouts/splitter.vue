@@ -17,78 +17,23 @@ const ui = computed(() =>
   }),
 )
 
-const menus = computed(
-  () =>
-    [
-      [
-        {
-          id: 'manage',
-          type: 'label',
-          label: 'Manage',
-          icon: 'mingcute:tool-line',
-          children: [
-            {
-              id: 'users',
-              type: 'link',
-              label: 'Users',
-              icon: 'mingcute:user-3-line',
-              to: '/users',
-            },
-            {
-              id: 'roles',
-              type: 'link',
-              label: 'Roles',
-              icon: 'mingcute:safe-lock-line',
-              to: '/roles',
-            },
-          ],
-        },
-      ],
-      [
-        {
-          id: 'manage',
-          type: 'label',
-          label: 'Manage',
-          icon: 'mingcute:tool-line',
-          children: [
-            {
-              id: 'users',
-              type: 'link',
-              label: 'Users',
-              icon: 'mingcute:user-3-line',
-              to: '/users',
-            },
-            {
-              id: 'roles',
-              type: 'link',
-              label: 'Roles',
-              icon: 'mingcute:safe-lock-line',
-              to: '/roles',
-            },
-          ],
-        },
+const route = useRoute()
+const { menus } = useRuntime()
 
-        {
-          type: 'separator',
-          label: 'Separator',
-        },
-
-        {
-          id: 'users',
-          type: 'link',
-          label: 'Users',
-          icon: 'mingcute:user-3-line',
-          to: '/users',
-        },
-        {
-          id: 'roles',
-          type: 'link',
-          label: 'Roles',
-          icon: 'mingcute:safe-lock-line',
-          to: '/roles',
-        },
-      ],
-    ] satisfies NavigationMenuItem[][],
+const items = computed<NavigationMenuItem[]>(() =>
+  menus.value.map((menu) => ({
+    id: menu.id,
+    type: 'label',
+    label: menu.label,
+    icon: menu.icon,
+    children: menu.children?.map((child) => ({
+      id: child.id,
+      label: child.label,
+      icon: child.icon,
+      activeIcon: child.activeIcon,
+      to: child.path,
+    })),
+  })),
 )
 
 function toggleSidebar() {
@@ -117,7 +62,12 @@ function toggleSidebar() {
       >
         <div :class="ui.sidebarView()">
           <UiScrollArea class="size-full">
-            <UiNavigationMenu :items="menus" :ui="{ separator: 'b-neutral-3' }" class="px-3 py-2" />
+            <UiNavigationMenu
+              :active="route.path"
+              :items="items"
+              :ui="{ separator: 'b-neutral-3' }"
+              class="px-3 py-2"
+            />
           </UiScrollArea>
         </div>
       </SplitterPanel>
