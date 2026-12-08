@@ -16,6 +16,11 @@ import { DEFAULT_RUNTIME_STATE, HOOKS, RUNTIME_STATE_KEY } from './constants'
 const DEFAULT_MODULE_ICON = 'mingcute:classify-3-line'
 const DEFAULT_MODULE_ACTIVE_ICON = 'mingcute:classify-3-fill'
 
+const MODULE_SLOT_ORDER = {
+  default: 1,
+  bottom: 2,
+}
+
 /**
  * The module registry
  */
@@ -133,11 +138,16 @@ export class ModuleRegistry {
     const modules = this.modulesRef.value.filter((m) => !fn || fn(m))
 
     return modules.toSorted((a, b) => {
+      const orderBySlot = MODULE_SLOT_ORDER[a.slot] - MODULE_SLOT_ORDER[b.slot]
+      if (orderBySlot !== 0) return orderBySlot
+
       const orderBySort = (a.sort || 0) - (b.sort || 0)
       if (orderBySort !== 0) return orderBySort
 
       const orderBySpace = a.space.localeCompare(b.space)
       if (orderBySpace !== 0) return orderBySpace
+
+      if (b.hidden) return -1
 
       return a.id.localeCompare(b.id)
     })
