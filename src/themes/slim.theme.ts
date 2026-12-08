@@ -5,6 +5,12 @@ export default defineTheme({
   radius: 'xs',
   aliases: {
     accent: 'puerto',
-    neutral: 'iron',
+  },
+  tokens: {
+    border: {
+      base: 'neutral.3',
+      elevated: 'neutral.4',
+      inverted: 'neutral.10',
+    },
   },
 })
