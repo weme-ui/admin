@@ -4,8 +4,8 @@ import { SplitterGroup, SplitterPanel, SplitterResizeHandle } from 'reka-ui'
 import DefaultLayout from './default.vue'
 import { useSplitterLayoutStyle } from './splitter.style'
 
-const DEFAULT_SIDEBAR_SIZE = 280
-const MIN_SIDEBAR_SIZE = 240
+const DEFAULT_SIDEBAR_SIZE = 240
+const MIN_SIDEBAR_SIZE = 200
 const MAX_SIDEBAR_SIZE = 400
 
 const isCollapsed = ref(false)
@@ -65,7 +65,7 @@ function toggleSidebar() {
             <UiNavigationMenu
               :active="route.path"
               :items="items"
-              :ui="{ separator: 'b-neutral-3' }"
+              :ui="{ separator: 'b-default' }"
               class="px-3 py-2"
             />
           </UiScrollArea>
