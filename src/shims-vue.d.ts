@@ -1,9 +1,4 @@
-import type {
-  RuntimeHooksInstance,
-  ModuleManager,
-  SpaceManager,
-  MenuManager,
-} from './runtime/types'
+import type { SpaceRegistry, ModuleRegistry, MenuRegistry } from './runtime/types'
 
 declare module '*.vue' {
   import type { DefineComponent } from 'vue'
@@ -14,9 +9,8 @@ declare module '*.vue' {
 
 declare module 'vue' {
   interface ComponentCustomProperties {
-    $hooks: RuntimeHooksInstance
-    $spaces: SpaceManager
-    $modules: ModuleManager
-    $menus: MenuManager
+    $spaces: SpaceRegistry
+    $modules: ModuleRegistry
+    $menus: MenuRegistry
   }
 }
