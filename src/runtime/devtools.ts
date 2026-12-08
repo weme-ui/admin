@@ -69,20 +69,37 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
               tags,
               children: ctx.modules
                 .getModules((m) => m.space === space.id)
-                .map((module) => ({
-                  id: space.id + ':' + module.id,
-                  label: module.name,
-                  tags:
-                    module.hidden === true
-                      ? [
-                          {
-                            label: '隐藏',
-                            textColor: 0,
-                            backgroundColor: 0xec4899,
-                          },
-                        ]
-                      : [],
-                })),
+                .map((module) => {
+                  const tags: InspectorNodeTag[] = []
+
+                  if (module.hidden) {
+                    tags.push({
+                      label: '隐藏',
+                      textColor: 0,
+                      backgroundColor: 0xec4899,
+                    })
+                  }
+
+                  if (ctx.modules.isActive(module.id)) {
+                    tags.push({
+                      label: '活跃',
+                      textColor: 0,
+                      backgroundColor: 0xd97757,
+                    })
+                  }
+
+                  tags.push({
+                    label: module.slot,
+                    textColor: 0,
+                    backgroundColor: 0x666666,
+                  })
+
+                  return {
+                    id: space.id + ':' + module.id,
+                    label: module.name + ' (' + module.id + ')',
+                    tags,
+                  }
+                }),
             })
           })
 
@@ -109,7 +126,7 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
               { key: 'hidden', value: !!module.hidden },
             ]
 
-            const menus = ctx.menus.getMenus((m) => m.module === module.id)
+            const menus = ctx.modules.getMenus((m) => m.module === module.id)
             payload.state.menus = [
               {
                 key: 'menus',
