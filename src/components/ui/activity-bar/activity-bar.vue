@@ -14,12 +14,17 @@ const active = useVModel<ActivityBarProps, 'active', 'update:active'>(props, 'ac
   defaultValue: props.defaultActive,
 })
 
+const router = useRouter()
 const ui = useActivityBarStyle()
 
 function handleActiveChange(item: ActivityBarItemProps) {
   if (active.value === item.id) return
   active.value = item.id
   emits('update:active', item.id)
+
+  if (item.path) {
+    router.push(item.path)
+  }
 }
 </script>
 
