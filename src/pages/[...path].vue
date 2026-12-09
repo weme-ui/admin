@@ -12,7 +12,7 @@ defineOptions({
       </template>
       <template #content>
         <div class="py-4">
-          <UiButton variant="outline" label="返 回" @click="$router.back()" />
+          <UiButton label="返 回" @click="$router.back()" />
         </div>
       </template>
     </UiEmpty>
