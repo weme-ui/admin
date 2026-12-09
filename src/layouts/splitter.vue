@@ -42,7 +42,7 @@ function toggleSidebar() {
 </script>
 
 <template>
-  <DefaultLayout>
+  <DefaultLayout :container="false">
     <SplitterGroup id="layout-splitter" direction="horizontal" :class="ui.root()">
       <button v-if="isCollapsed" :class="ui.collapseButton()" @click="toggleSidebar()">
         <UiIcon name="mingcute:right-line" />
@@ -75,7 +75,9 @@ function toggleSidebar() {
       <SplitterResizeHandle id="sidebar-resize-handle" :class="ui.resizeHandle()" />
 
       <SplitterPanel id="content-panel" :class="ui.contentPanel()">
-        <RouterView />
+        <GlobalContainer>
+          <RouterView />
+        </GlobalContainer>
       </SplitterPanel>
     </SplitterGroup>
   </DefaultLayout>

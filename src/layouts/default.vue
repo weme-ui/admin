@@ -1,11 +1,20 @@
 <script lang="ts" setup>
 import { useDefaultLayoutStyle } from './default.style'
 
+withDefaults(
+  defineProps<{
+    container?: boolean
+  }>(),
+  {
+    container: true,
+  },
+)
+
 const { items, setActivityItems } = useActivityBar()
 const { spaces, activeSpace, setActiveSpace, modules, activeModule, setActiveModule } = useRuntime()
 
-const route = useRoute()
 const ui = useDefaultLayoutStyle()
+const route = useRoute()
 
 watchEffect(() => {
   if (route.meta.space) setActiveSpace(route.meta.space)
@@ -24,13 +33,23 @@ watchEffect(() => {
       :ui="{ header: ui.activitybarHeader() }"
     >
       <template #header>
-        <GlobalSpaceSwitch :active="activeSpace" :items="spaces" />
+        <GlobalSpace :active="activeSpace" :items="spaces" />
       </template>
     </UiActivityBar>
 
-    <slot>
-      <RouterView />
-    </slot>
+    <template v-if="container">
+      <GlobalContainer class="b-l b-l-border">
+        <slot>
+          <RouterView />
+        </slot>
+      </GlobalContainer>
+    </template>
+
+    <template v-else>
+      <slot>
+        <RouterView />
+      </slot>
+    </template>
   </div>
 </template>
 
