@@ -1,6 +1,6 @@
 import { createVariants } from '~/utils/styles'
 
-export const useGlobalSpaceStyle = createVariants({
+export const useSpaceStyle = createVariants({
   slots: {
     trigger:
       'relative flex flex-center size-7 rounded-3xl text-white-12 bg-$space-color b-transparent transition-[colors,shadow] hover:(ring-3 ring-$space-color/50) data-[active]:(ring-3 ring-$space-color/50)',
@@ -11,9 +11,6 @@ export const useGlobalSpaceStyle = createVariants({
     itemIcon:
       'flex flex-center size-7 text-$space-color rounded-xl transition-colors bg-linear-to-br from-muted to-muted/50 [&_svg]:size-4 group-hover:(from-elevated to-elevated/50)',
     indicator: 'text-accent ml-auto size-3 mr-sm',
-    drag: 'size-4 text-muted transition-colors group-hover:text-highlighted',
     footer: 'flex justify-between pt-md',
   },
 })
-
-export type GlobalSpaceSwitchSlots = (typeof useGlobalSpaceStyle)['slots']

@@ -1,12 +1,12 @@
 import type { Space } from '~/runtime/types'
 
-export interface GlobalSpaceProps {
+export interface SpaceProps {
   items: Space[]
   active?: string
   defaultActive?: string
   class?: any
 }
 
-export interface GlobalSpaceEmits {
+export interface SpaceEmits {
   'update:active': [value: string | undefined]
 }

@@ -1,17 +1,17 @@
 <script lang="ts" setup>
-import type { GlobalSpaceProps, GlobalSpaceEmits } from './space.props'
+import type { SpaceProps, SpaceEmits } from './space.props'
 import { useVModel } from '@vueuse/core'
 import { toBoolDataAttrValue } from '~/utils/props'
-import { useGlobalSpaceStyle } from './space.style'
+import { useSpaceStyle } from './space.style'
 
 defineOptions({
   inheritAttrs: false,
 })
 
-const props = defineProps<GlobalSpaceProps>()
-const emits = defineEmits<GlobalSpaceEmits>()
+const props = defineProps<SpaceProps>()
+const emits = defineEmits<SpaceEmits>()
 
-const activeId = useVModel<GlobalSpaceProps, 'active', 'update:active'>(props, 'active', emits, {
+const activeId = useVModel<SpaceProps, 'active', 'update:active'>(props, 'active', emits, {
   defaultValue: props.defaultActive,
 })
 const active = computed(() => props.items.find((s) => s.id === activeId.value))
@@ -20,7 +20,7 @@ if (!active.value) {
   throw new Error(`Space with id ${activeId.value} not found`)
 }
 
-const ui = useGlobalSpaceStyle()
+const ui = useSpaceStyle()
 
 function handleSelect(spaceId: string) {
   activeId.value = spaceId
