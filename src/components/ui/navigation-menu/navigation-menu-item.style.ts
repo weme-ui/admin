@@ -23,7 +23,7 @@ export const useNavigationMenuItemStyle = createVariants({
       label: {},
       link: {
         base: 'text-xs px-3 py-2 rounded-md transition-colors data-[active]:(text-highlighted font-medium bg-muted) not-[data-active]:text-default hover:not-[data-active]:(text-highlighted bg-muted/50)',
-        icon: 'size-4 group-data-[active]:text-highlighted group-not-[[data-active]]:text-subtle group-not-[[data-active]]:group-hover:text-default',
+        icon: 'size-4 transition-colors group-data-[active]:text-highlighted group-not-[[data-active]]:text-subtle group-not-[[data-active]]:group-hover:text-default',
       },
       separator: {
         root: 'my-2 b-b b-default h-px',

@@ -73,7 +73,7 @@ const ui = computed(() =>
     <TooltipTrigger
       v-bind="triggerProps"
       :as-child="asChild"
-      :class="cn(ui.trigger(), props.ui?.trigger)"
+      :class="cn(ui.trigger(), props.ui?.trigger, props.class)"
     >
       <slot :open="open" />
     </TooltipTrigger>
@@ -84,7 +84,7 @@ const ui = computed(() =>
         data-slot="tooltip-content"
         :side="side"
         :align="align"
-        :class="cn(ui.content(), props.ui?.content, props.class)"
+        :class="cn(ui.content(), props.ui?.content)"
       >
         <Icon v-if="loading" :name="loadingIcon" :class="cn(ui.icon(), props.ui?.icon)" />
         <Icon v-else-if="icon" :name="icon" :class="cn(ui.icon(), props.ui?.icon)" />
