@@ -139,18 +139,6 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
                 },
               },
             ]
-
-            const meta = ctx.meta.getMeta(module.id)
-            if (meta) {
-              payload.state.meta = [
-                { key: 'id', value: meta.id },
-                { key: 'space', value: meta.space },
-                { key: 'module', value: meta.module },
-                { key: 'name', value: meta.name },
-                { key: 'description', value: meta.description },
-                { key: 'icon', value: meta.icon },
-              ]
-            }
           }
 
           const space = ctx.spaces.list.value.find((s) => s.id === parts[0])

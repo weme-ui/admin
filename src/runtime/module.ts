@@ -21,6 +21,11 @@ const MODULE_SLOT_ORDER = {
   bottom: 2,
 }
 
+type ModuleInstaller = RuntimeCallback & {
+  id?: string
+  sort?: number
+}
+
 /**
  * The module registry
  */
@@ -222,12 +227,16 @@ export class ModuleRegistry {
  * @param ctx The runtime context
  */
 export async function loadModules(ctx: RuntimeContext) {
-  const installers = import.meta.glob<RuntimeCallback>('~/modules/**/module.config.ts', {
+  const installers = import.meta.glob<ModuleInstaller>('~/modules/**/module.config.ts', {
     eager: true,
     import: 'default',
   })
 
-  await Promise.all(Object.entries(installers).map(async ([, installer]) => installer(ctx)))
+  const sorted = Object.values(installers).toSorted((a, b) => (a.sort || 0) - (b.sort || 0))
+
+  for (const installer of sorted) {
+    installer(ctx)
+  }
 }
 
 /**
@@ -236,7 +245,7 @@ export async function loadModules(ctx: RuntimeContext) {
  * @param options The user module options
  * @returns The user callback
  */
-export function defineModule(options: UserModule): RuntimeCallback {
+export function defineModule(options: UserModule): ModuleInstaller {
   if (!options.id || options.id.trim() === '') {
     throw new Error('Module ID is required')
   }
@@ -244,10 +253,17 @@ export function defineModule(options: UserModule): RuntimeCallback {
     throw new Error('Module name is required')
   }
 
-  return (ctx) => {
+  const installer: ModuleInstaller = (ctx) => {
     ctx.modules.register(options).then((module) => {
+      // TODO: Add setup hook parameters
       options.setup?.()
-      ctx.hooks.callHook(HOOKS.MODULE_REGISTER, module, options.menus, ctx)
+
+      ctx.hooks.callHook(HOOKS.MODULE_REGISTER, module, options.menus, options.settings, ctx)
     })
   }
+
+  installer.id = options.id
+  installer.sort = options.sort
+
+  return installer
 }

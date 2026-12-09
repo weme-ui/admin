@@ -1,15 +1,14 @@
 import type { VueHeadClient } from '@unhead/vue/types'
 import type { Pinia } from 'pinia'
 import type { App } from 'vue'
-import type { Router } from 'vue-router'
+import type { Router, RouteRecordRaw } from 'vue-router'
 import type { Hook } from './hook'
 import type { MenuRegistry } from './menu'
-import type { MetaRegistry } from './meta'
 import type { ModuleRegistry } from './module'
 import type { SpaceRegistry } from './space'
 import { HOOKS } from './constants'
 
-export type { MetaRegistry, ModuleRegistry, SpaceRegistry, MenuRegistry }
+export type { ModuleRegistry, SpaceRegistry, MenuRegistry }
 
 // ============================================================================
 // Runtime
@@ -25,7 +24,6 @@ export interface RuntimeContext {
   spaces: SpaceRegistry
   modules: ModuleRegistry
   menus: MenuRegistry
-  meta: MetaRegistry
 }
 
 export interface RuntimeState {
@@ -44,6 +42,7 @@ export interface RuntimeHooks {
   [HOOKS.MODULE_REGISTER]: (
     module: Module,
     menus: UserModuleMenu[],
+    settings: UserModuleSettings[] | undefined,
     ctx: RuntimeContext,
   ) => MaybePromise<void>
   [HOOKS.MODULE_READY]: (
@@ -116,6 +115,7 @@ export type UserModule = Prettify<
     id: string
     name: string
     menus: UserModuleMenu[]
+    settings?: UserModuleSettings[]
     setup?: () => MaybePromise<void>
   }
 >
@@ -145,10 +145,25 @@ export interface ModuleMenu {
 }
 
 export type UserModuleMenu = Prettify<
-  Partial<Omit<ModuleMenu, 'id' | 'module' | 'label' | 'children'>> & {
+  Partial<Omit<ModuleMenu, 'id' | 'type' | 'space' | 'module' | 'label' | 'children'>> & {
     id: string
     label: string
     children?: UserModuleMenu[]
+  }
+>
+
+// #endregion
+
+// ============================================================================
+// Module Settings
+// ============================================================================
+// #region module settings
+
+export type UserModuleSettings = Prettify<
+  Partial<Pick<ModuleMenu, 'icon' | 'activeIcon' | 'sort'>> & {
+    id: string
+    label: string
+    view: RouteRecordRaw['component']
   }
 >
 

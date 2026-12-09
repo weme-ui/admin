@@ -1,7 +1,6 @@
 import type {
   Module,
   ModuleMenu,
-  ModuleMeta,
   RuntimeCallback,
   RuntimeContext,
   RuntimeHooks,
@@ -15,7 +14,6 @@ import { registerDevToolsPlugin } from './devtools'
 import { loadExtensions } from './extension'
 import { Hook } from './hook'
 import { MenuRegistry } from './menu'
-import { MetaRegistry } from './meta'
 import { loadMiddlewares } from './middleware'
 import { loadModules, ModuleRegistry } from './module'
 import { SpaceRegistry } from './space'
@@ -40,7 +38,6 @@ export function createRuntimeClient(
     const spacesRef = shallowRef<Space[]>([])
     const modulesRef = shallowRef<Module[]>([])
     const menusRef = shallowRef<ModuleMenu[]>([])
-    const metaRef = shallowRef<ModuleMeta[]>([])
 
     const app = createApp(App)
     const head = createHead()
@@ -55,7 +52,6 @@ export function createRuntimeClient(
     const spaces = new SpaceRegistry(spacesRef, hooks)
     const modules = new ModuleRegistry(modulesRef, menusRef, hooks)
     const menus = new MenuRegistry(menusRef, hooks)
-    const meta = new MetaRegistry(metaRef, hooks)
 
     const context = {
       app,
@@ -66,7 +62,6 @@ export function createRuntimeClient(
       spaces,
       modules,
       menus,
-      meta,
     }
 
     await loadModules(context)
