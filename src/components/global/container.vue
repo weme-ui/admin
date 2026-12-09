@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { BreadcrumbItem } from '~/components/ui/breadcrumb/breadcrumb.props'
-import { useGlobalContainerStyle } from './container.style'
+import { useContainerStyle } from './container.style'
 
 const route = useRoute()
 const router = useRouter()
@@ -29,7 +29,7 @@ const breadcrumbs = computed(() => {
   return items
 })
 
-const ui = useGlobalContainerStyle()
+const ui = useContainerStyle()
 </script>
 
 <template>
@@ -57,9 +57,11 @@ const ui = useGlobalContainerStyle()
     </header>
 
     <UiScrollArea :class="ui.content()">
-      <Transition name="page" mode="out-in">
-        <slot />
-      </Transition>
+      <RouterView v-slot="{ Component, route }">
+        <Transition name="page" mode="out-in">
+          <component :is="Component" :key="route.path" />
+        </Transition>
+      </RouterView>
     </UiScrollArea>
   </main>
 </template>
