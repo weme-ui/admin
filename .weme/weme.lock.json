@@ -152,6 +152,7 @@
       "name": "button",
       "type": "component",
       "registry": "weme-ui/slim",
+      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -178,8 +179,7 @@
           "source": "src/components/button/README.md",
           "dest": "src/components/ui/button/README.md"
         }
-      ],
-      "prefix": "ui"
+      ]
     },
     {
       "name": "button-group",
@@ -264,7 +264,6 @@
       "name": "empty",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -286,7 +285,8 @@
           "source": "src/components/empty/README.md",
           "dest": "src/components/ui/empty/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "float",
@@ -343,7 +343,6 @@
       "name": "icon-tile",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -365,7 +364,8 @@
           "source": "src/components/icon-tile/README.md",
           "dest": "src/components/ui/icon-tile/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "link",
@@ -572,6 +572,64 @@
         }
       ],
       "prefix": "ui"
+    },
+    {
+      "name": "toast",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "prefix": "ui",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/toast/toast.vue",
+          "dest": "src/components/ui/toast/toast.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/toast/toast-provider.vue",
+          "dest": "src/components/ui/toast/toast-provider.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/toast/toaster.vue",
+          "dest": "src/components/ui/toast/toaster.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/toast/toast.props.ts",
+          "dest": "src/components/ui/toast/toast.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/toast/toast.style.ts",
+          "dest": "src/components/ui/toast/toast.style.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/toast/toast-provider.props.ts",
+          "dest": "src/components/ui/toast/toast-provider.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/toast/toast-provider.style.ts",
+          "dest": "src/components/ui/toast/toast-provider.style.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/toast/toaster.props.ts",
+          "dest": "src/components/ui/toast/toaster.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/toast/toast.uno.ts",
+          "dest": "src/components/ui/toast/toast.uno.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/toast/README.md",
+          "dest": "src/components/ui/toast/README.md"
+        }
+      ]
     },
     {
       "name": "tooltip",

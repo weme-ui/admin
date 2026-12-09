@@ -32,6 +32,9 @@
   },
   "unocss": {
     "cssVars": {
+      "toast": {
+        "width": "20rem"
+      },
       "modal": {
         "width": "30rem",
         "bg": "neutral.1",
