@@ -5,6 +5,7 @@ export default defineMiddleware((to) => {
     .map((match) => match.meta.name)
     .toReversed()
     .filter((name) => !seeds.has(name) && seeds.add(name))
+    .filter(Boolean)
     .join(' - ')
   const title = moduleNames ? `${moduleNames} / ${appDisplayName}` : appDisplayName
 
