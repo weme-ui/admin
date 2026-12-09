@@ -1,7 +1,9 @@
 <template>
   <UiConfigProvider locale="zh-CN">
-    <UiThemeProvider>
-      <RouterView />
-    </UiThemeProvider>
+    <UiToastProvider>
+      <UiThemeProvider>
+        <RouterView />
+      </UiThemeProvider>
+    </UiToastProvider>
   </UiConfigProvider>
 </template>
