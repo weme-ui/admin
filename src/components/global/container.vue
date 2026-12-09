@@ -52,7 +52,7 @@ const ui = useGlobalContainerStyle()
       />
 
       <div :class="ui.headerActions()">
-        <UiAvatar />
+        <slot name="actions" />
       </div>
     </header>
 
