@@ -1,31 +1,26 @@
 <script lang="ts" setup>
-import type { GlobalSpaceSwitchProps, GlobalSpaceSwitchEmits } from './space-switch.props'
+import type { GlobalSpaceProps, GlobalSpaceEmits } from './space.props'
 import { useVModel } from '@vueuse/core'
 import { toBoolDataAttrValue } from '~/utils/props'
-import { useGlobalSpaceSwitchStyle } from './space-switch.style'
+import { useGlobalSpaceStyle } from './space.style'
 
 defineOptions({
   inheritAttrs: false,
 })
 
-const props = defineProps<GlobalSpaceSwitchProps>()
-const emits = defineEmits<GlobalSpaceSwitchEmits>()
+const props = defineProps<GlobalSpaceProps>()
+const emits = defineEmits<GlobalSpaceEmits>()
 
-const activeId = useVModel<GlobalSpaceSwitchProps, 'active', 'update:active'>(
-  props,
-  'active',
-  emits,
-  {
-    defaultValue: props.defaultActive,
-  },
-)
+const activeId = useVModel<GlobalSpaceProps, 'active', 'update:active'>(props, 'active', emits, {
+  defaultValue: props.defaultActive,
+})
 const active = computed(() => props.items.find((s) => s.id === activeId.value))
 
 if (!active.value) {
   throw new Error(`Space with id ${activeId.value} not found`)
 }
 
-const ui = useGlobalSpaceSwitchStyle()
+const ui = useGlobalSpaceStyle()
 
 function handleSelect(spaceId: string) {
   activeId.value = spaceId
@@ -47,7 +42,7 @@ function handleSelect(spaceId: string) {
     </template>
 
     <template #content>
-      <ul :class="ui.list()">
+      <ul data-slot="global-space" :class="ui.list()">
         <li v-for="item in items" :key="item.id">
           <button
             type="button"
