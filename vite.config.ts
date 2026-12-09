@@ -99,7 +99,7 @@ const plugins = vitePlugins(
     resolvers: [
       IconsResolver({
         componentPrefix: 'icon',
-        customCollections: ['@iconify-json/mingcute', 'empty'],
+        customCollections: ['@iconify-json/mingcute', 'state'],
       }),
     ],
   }),
@@ -109,8 +109,8 @@ const plugins = vitePlugins(
     autoInstall: true,
     compiler: 'vue3',
     customCollections: {
+      state: FileSystemIconLoader('./src/assets/state'),
       ...ExternalPackageIconLoader('@iconify-json/mingcute'),
-      empty: FileSystemIconLoader('./src/assets/empty'),
     },
   }),
 
