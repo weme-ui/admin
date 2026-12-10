@@ -6,10 +6,14 @@ export interface AuthUser {
 }
 
 export function useAuthUser() {
-  return computed(() => ({
+  const user = computed<AuthUser>(() => ({
     id: '1234567890',
     username: '乐窝罗',
     avatar: 'https://avatars.githubusercontent.com/u/83773025?s=64&v=4',
     role: '管理员',
   }))
+
+  return {
+    user,
+  }
 }
