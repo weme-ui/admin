@@ -8,7 +8,7 @@ defineOptions({
 })
 
 const props = defineProps<ThemeProviderProps>()
-const { preferences } = useTheme()
+const { preferences, appearance } = useTheme()
 
 watch(
   () => ({ ...props }),
@@ -17,7 +17,7 @@ watch(
       preferences.value.theme = updated.name ?? 'default'
     }
     if (updated.appearance !== val?.appearance) {
-      preferences.value.appearance = updated.appearance ?? 'auto'
+      appearance.value = updated.appearance ?? 'auto'
     }
     if (updated.radius !== val?.radius) {
       preferences.value.radius = updated.radius ?? 'default'
@@ -37,8 +37,8 @@ watch(
 const html = document.documentElement
 
 watchEffect(() => {
-  if (preferences.value.appearance !== 'auto') {
-    html.classList.toggle('dark', preferences.value.appearance === 'dark')
+  if (appearance.value !== 'auto') {
+    html.classList.toggle('dark', appearance.value === 'dark')
   }
 
   html.setAttribute('data-theme', preferences.value.theme)
