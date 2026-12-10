@@ -3,7 +3,6 @@ import type { ScrollAreaStyleProps, ScrollAreaStyleSlots } from './scroll-area.s
 
 export interface ScrollAreaProps extends Omit<ScrollAreaRootProps, 'asChild'> {
   orientation?: ScrollAreaStyleProps['orientation']
-  disabled?: boolean
   class?: any
   ui?: Partial<ScrollAreaStyleSlots>
 }

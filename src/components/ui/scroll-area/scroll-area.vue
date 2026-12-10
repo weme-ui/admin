@@ -10,7 +10,7 @@ const props = withDefaults(defineProps<ScrollAreaProps>(), { type: 'hover' })
 const delegated = reactivePick(props, 'as', 'dir', 'type')
 
 const scrollHideDelay = computed(() =>
-  props.type !== 'scroll' ? props.scrollHideDelay || 0 : props.scrollHideDelay || undefined,
+  props.type !== 'scroll' ? props.scrollHideDelay || 10 : props.scrollHideDelay || undefined,
 )
 
 const ui = useScrollAreaStyle()
@@ -28,7 +28,7 @@ const ui = useScrollAreaStyle()
     </ScrollAreaViewport>
 
     <ScrollAreaScrollbar
-      v-if="orientation !== 'vertical' && !disabled"
+      v-if="orientation !== 'vertical'"
       orientation="horizontal"
       :class="cn(ui.scrollbar({ orientation: 'horizontal' }), props.ui?.scrollbar)"
     >
@@ -36,7 +36,7 @@ const ui = useScrollAreaStyle()
     </ScrollAreaScrollbar>
 
     <ScrollAreaScrollbar
-      v-if="orientation !== 'horizontal' && !disabled"
+      v-if="orientation !== 'horizontal'"
       orientation="vertical"
       :class="cn(ui.scrollbar({ orientation: 'vertical' }), props.ui?.scrollbar)"
     >
