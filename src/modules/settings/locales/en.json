@@ -1,0 +1,16 @@
+{
+  "settings": {
+    "name": "Settings",
+    "description": "System settings",
+    "system": {
+      "label": "System",
+      "info": "System information",
+      "update": "System update"
+    },
+    "integration": {
+      "label": "Integration",
+      "services": "Service integrations",
+      "logs": "Call logs"
+    }
+  }
+}

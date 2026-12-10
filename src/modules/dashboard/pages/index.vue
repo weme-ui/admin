@@ -1,12 +1,9 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import Container from '../components/container.vue'
+</script>
 
 <template>
-  <PageContainer>
+  <Container>
     <div>Dashboard</div>
-  </PageContainer>
+  </Container>
 </template>
-
-<route lang="yaml">
-meta:
-  layout: default
-</route>

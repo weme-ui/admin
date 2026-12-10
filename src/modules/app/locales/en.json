@@ -1,0 +1,9 @@
+{
+  "app": {
+    "name": "App",
+    "description": "App management",
+    "workspace": {
+      "label": "Workspace"
+    }
+  }
+}

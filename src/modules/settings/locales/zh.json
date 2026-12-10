@@ -1,0 +1,16 @@
+{
+  "settings": {
+    "name": "设置",
+    "description": "系统设置",
+    "system": {
+      "label": "系统设置",
+      "info": "系统信息",
+      "update": "系统更新"
+    },
+    "integration": {
+      "label": "第三方集成",
+      "services": "服务集成",
+      "logs": "调用日志"
+    }
+  }
+}

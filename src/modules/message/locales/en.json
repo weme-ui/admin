@@ -1,0 +1,20 @@
+{
+  "message": {
+    "name": "Message",
+    "description": "Message management",
+    "inbox": {
+      "label": "Inbox",
+      "list": "Message list",
+      "logs": "Message logs",
+      "stats": "Message stats"
+    },
+    "settings": {
+      "templates": {
+        "label": "Templates"
+      },
+      "channels": {
+        "label": "Channels"
+      }
+    }
+  }
+}

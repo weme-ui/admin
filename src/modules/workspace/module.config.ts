@@ -1,11 +1,12 @@
 export default defineModule({
   id: 'workspace',
-  name: '工作区',
+  name: 'workspace.name',
+  description: 'workspace.description',
   hidden: true,
   menus: [
     {
       id: 'workspace',
-      label: 'Workspace',
+      label: 'workspace.workspace.label',
     },
   ],
 })

@@ -1,0 +1,20 @@
+{
+  "message": {
+    "name": "消息通知",
+    "description": "消息中心",
+    "inbox": {
+      "label": "消息中心",
+      "list": "消息列表",
+      "logs": "发送记录",
+      "stats": "统计分析"
+    },
+    "settings": {
+      "templates": {
+        "label": "消息模板"
+      },
+      "channels": {
+        "label": "发送通道"
+      }
+    }
+  }
+}

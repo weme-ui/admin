@@ -1,0 +1,9 @@
+{
+  "dashboard": {
+    "name": "控制台",
+    "description": "前往控制台",
+    "overview": "运营概览",
+    "integration": "应用管理",
+    "service": "服务监控"
+  }
+}

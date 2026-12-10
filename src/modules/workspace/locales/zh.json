@@ -1,0 +1,9 @@
+{
+  "workspace": {
+    "name": "工作区",
+    "description": "工作区管理",
+    "workspace": {
+      "label": "工作区"
+    }
+  }
+}

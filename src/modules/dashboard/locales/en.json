@@ -1,0 +1,9 @@
+{
+  "dashboard": {
+    "name": "Dashboard",
+    "description": "Dashboard management",
+    "overview": "Overview",
+    "integration": "Integration",
+    "service": "Service"
+  }
+}

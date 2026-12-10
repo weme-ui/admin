@@ -1,0 +1,9 @@
+{
+  "app": {
+    "name": "应用",
+    "description": "应用管理",
+    "workspace": {
+      "label": "工作区"
+    }
+  }
+}
