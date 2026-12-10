@@ -23,15 +23,12 @@ const ui = useScrollAreaStyle()
     :scroll-hide-delay="scrollHideDelay"
     :class="cn(ui.root(), props.ui?.root, props.class)"
   >
-    <ScrollAreaViewport
-      data-slot="scroll-area-viewport"
-      :class="cn(ui.viewport(), props.ui?.viewport)"
-    >
+    <ScrollAreaViewport :class="cn(ui.viewport(), props.ui?.viewport)">
       <slot />
     </ScrollAreaViewport>
 
     <ScrollAreaScrollbar
-      v-if="orientation !== 'vertical'"
+      v-if="orientation !== 'vertical' && !disabled"
       orientation="horizontal"
       :class="cn(ui.scrollbar({ orientation: 'horizontal' }), props.ui?.scrollbar)"
     >
@@ -39,7 +36,7 @@ const ui = useScrollAreaStyle()
     </ScrollAreaScrollbar>
 
     <ScrollAreaScrollbar
-      v-if="orientation !== 'horizontal'"
+      v-if="orientation !== 'horizontal' && !disabled"
       orientation="vertical"
       :class="cn(ui.scrollbar({ orientation: 'vertical' }), props.ui?.scrollbar)"
     >
