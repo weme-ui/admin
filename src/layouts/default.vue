@@ -9,8 +9,8 @@ const { user } = useAuthUser()
 const { items, setActivityItems } = useActivityBar()
 const { spaces, activeSpace, setActiveSpace, modules, activeModule, setActiveModule } = useRuntime()
 
-const ui = useDefaultLayoutStyle()
 const route = useRoute()
+const ui = useDefaultLayoutStyle()
 
 watchEffect(() => {
   if (route.meta.space) setActiveSpace(route.meta.space)
