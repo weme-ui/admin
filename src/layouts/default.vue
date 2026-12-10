@@ -1,14 +1,9 @@
 <script lang="ts" setup>
 import { useDefaultLayoutStyle } from './default.style'
 
-withDefaults(
-  defineProps<{
-    container?: boolean
-  }>(),
-  {
-    container: true,
-  },
-)
+withDefaults(defineProps<{ container?: boolean }>(), {
+  container: true,
+})
 
 const { user } = useAuthUser()
 const { items, setActivityItems } = useActivityBar()
