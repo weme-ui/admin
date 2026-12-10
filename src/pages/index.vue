@@ -6,5 +6,5 @@
 
 <route lang="yaml">
 meta:
-  layout: splitter
+  layout: default
 </route>
