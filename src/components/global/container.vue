@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { BreadcrumbItem } from '~/components/ui/breadcrumb/breadcrumb.props'
+import { onRouteRendered } from 'vue-router/experimental'
 import { useContainerStyle } from './container.style'
 
 const route = useRoute()
@@ -30,6 +31,16 @@ const breadcrumbs = computed(() => {
 })
 
 const ui = useContainerStyle()
+
+const disableScrollArea = ref(false)
+
+onBeforeRouteLeave(() => {
+  disableScrollArea.value = true
+})
+
+onRouteRendered(() => {
+  disableScrollArea.value = false
+})
 </script>
 
 <template>
@@ -56,7 +67,7 @@ const ui = useContainerStyle()
       </div>
     </header>
 
-    <UiScrollArea :class="ui.content()">
+    <UiScrollArea :disabled="disableScrollArea" :class="ui.content()">
       <RouterView v-slot="{ Component, route }">
         <Transition name="page" mode="out-in">
           <component :is="Component" :key="route.path" />
