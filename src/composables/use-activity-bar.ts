@@ -13,6 +13,8 @@ export const useActivityBar = createSharedComposable(() => {
     import.meta.hot.accept()
   }
 
+  const { t } = useI18n()
+
   function setActivityItems(modules: Module[]): void {
     writable.splice(
       0,
@@ -20,8 +22,8 @@ export const useActivityBar = createSharedComposable(() => {
       ...modules.map((m) => ({
         id: m.id,
         slot: m.slot,
-        label: m.name,
-        tooltip: m.description,
+        label: t(m.name as string),
+        tooltip: t(m.description as string),
         icon: m.icon,
         activeIcon: m.activeIcon,
         path: m.path,
