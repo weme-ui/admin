@@ -32,7 +32,7 @@ export const INTERNAL_SPACES: Space[] = [
   {
     id: 'main',
     type: 'internal',
-    name: '默认空间',
+    name: 'common.space.internal.main',
     icon: 'brand:weme',
     color: 'var(--accent-9)',
     sort: -100,

@@ -20,6 +20,8 @@ if (!active.value) {
   throw new Error(`Space with id ${activeId.value} not found`)
 }
 
+const { t } = useI18n()
+
 const ui = useSpaceStyle()
 
 function handleSelect(spaceId: string) {
@@ -30,7 +32,7 @@ function handleSelect(spaceId: string) {
 <template>
   <UiPopover :content="{ side: 'right' }" :ui="{ content: ui.content() }">
     <template #default="{ open }">
-      <UiTooltip content="切换工作区" side="right" as-child>
+      <UiTooltip :content="t('common.space.tooltip')" side="right" as-child>
         <button
           :data-active="toBoolDataAttrValue(open)"
           :class="ui.trigger()"
@@ -53,7 +55,7 @@ function handleSelect(spaceId: string) {
             <div :class="ui.itemIcon()">
               <UiIcon :name="item.icon" />
             </div>
-            {{ item.name }}
+            {{ t(item.name) }}
             <UiIcon
               v-if="activeId === item.id"
               name="mingcute:check-line"

@@ -11,20 +11,21 @@ const MAX_SIDEBAR_SIZE = 400
 const isCollapsed = ref(false)
 const sidebarRef = ref<InstanceType<typeof SplitterPanel>>()
 
+const route = useRoute()
+
 const { user } = useAuthUser()
 const { menus } = useRuntime()
-
-const route = useRoute()
+const { t } = useI18n()
 
 const items = computed<NavigationMenuItem[]>(() =>
   menus.value.map((menu) => ({
     id: menu.id,
     type: 'label',
-    label: menu.label,
+    label: t(menu.label as string),
     icon: menu.icon,
     children: menu.children?.map((child) => ({
       id: child.id,
-      label: child.label,
+      label: t(child.label as string),
       icon: child.icon,
       activeIcon: child.activeIcon,
       to: child.path,

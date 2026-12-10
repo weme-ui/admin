@@ -18,7 +18,8 @@
       "vite/client",
       "@weme-ui/config/client",
       "unplugin-icons/types/vue",
-      "vite-plugin-vue-layouts/client"
+      "vite-plugin-vue-layouts/client",
+      "@intlify/unplugin-vue-i18n/messages"
     ],
     "allowJs": true,
     "strict": true,

@@ -1,11 +1,14 @@
 // oxlint-disable typescript/consistent-return
 import type { PluginOption } from 'vite'
+import I18n from '@intlify/unplugin-vue-i18n/vite'
 import { unheadVueComposablesImports } from '@unhead/vue'
 import Vue from '@vitejs/plugin-vue'
 import VueJsx from '@vitejs/plugin-vue-jsx'
 import WemeUIConfig from '@weme-ui/config'
 import MagicString from 'magic-string'
-import path from 'node:path'
+import path, { resolve } from 'node:path'
+import { dirname } from 'node:path/posix'
+import { fileURLToPath } from 'node:url'
 import UnoCSS from 'unocss/vite'
 import AutoImport from 'unplugin-auto-import/vite'
 import { ExternalPackageIconLoader, FileSystemIconLoader } from 'unplugin-icons/loaders'
@@ -71,6 +74,9 @@ const plugins = vitePlugins(
       {
         'vue-router': ['useLink', 'useRoute', 'useRouter'],
       },
+      {
+        'petite-vue-i18n': ['useI18n'],
+      },
     ],
     dirs: [
       'src/composables',
@@ -102,6 +108,16 @@ const plugins = vitePlugins(
         customCollections: ['@iconify-json/mingcute', 'state'],
       }),
     ],
+  }),
+
+  // https://github.com/intlify/vue-i18n
+  I18n({
+    include: [
+      resolve(dirname(fileURLToPath(import.meta.url)), 'src/locales/**'),
+      resolve(dirname(fileURLToPath(import.meta.url)), 'src/modules/**/locales/**'),
+    ],
+    module: 'petite-vue-i18n',
+    treeShaking: true,
   }),
 
   // https://github.com/unplugin/unplugin-icons

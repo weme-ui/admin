@@ -40,5 +40,9 @@
   },
 
   // For Tailwind CSS, we can ignore unknown at-rules like @tailwind and @apply.
-  "css.lint.unknownAtRules": "ignore"
+  "css.lint.unknownAtRules": "ignore",
+
+  // For i18n-ally
+  "i18n-ally.localesPaths": ["src/locales", "src/modules/**/locales"],
+  "i18n-ally.sourceLanguage": "zh"
 }

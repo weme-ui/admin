@@ -6,7 +6,10 @@ import type {
   RuntimeHooks,
   Space,
 } from './types'
+import { resolveValue, fallbackWithLocaleChain } from '@intlify/core-base'
+import messages from '@intlify/unplugin-vue-i18n/messages'
 import { createHead } from '@unhead/vue/client'
+import { createI18n, registerMessageResolver, registerLocaleFallbacker } from 'petite-vue-i18n'
 import { createPinia } from 'pinia'
 import { createApp, shallowRef } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
@@ -48,6 +51,16 @@ export function createRuntimeClient(
       routes: [],
     })
 
+    registerMessageResolver(resolveValue)
+    registerLocaleFallbacker(fallbackWithLocaleChain)
+
+    const i18n = createI18n({
+      locale: 'zh',
+      fallbackLocale: 'en',
+      legacy: false,
+      messages,
+    })
+
     const hooks = new Hook<RuntimeHooks>()
     const spaces = new SpaceRegistry(spacesRef, hooks)
     const modules = new ModuleRegistry(modulesRef, menusRef, hooks)
@@ -77,6 +90,7 @@ export function createRuntimeClient(
     app.use(head)
     app.use(pinia)
     app.use(router)
+    app.use(i18n)
 
     if (import.meta.env.DEV) {
       registerDevToolsPlugin(app, context)

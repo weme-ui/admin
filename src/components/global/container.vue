@@ -5,6 +5,8 @@ import { useContainerStyle } from './container.style'
 const route = useRoute()
 const router = useRouter()
 
+const { t } = useI18n()
+
 const canBack = computed(() => {
   router.currentRoute.value
   return !!window.history.state?.back
@@ -20,7 +22,7 @@ const breadcrumbs = computed(() => {
   route.matched.forEach((matched, index) => {
     if (matched.meta.name && items.some((item) => item.label === matched.meta.name) === false) {
       items.push({
-        label: matched.meta.name,
+        label: t(matched.meta.name as string),
         icon: index === 0 ? matched.meta.icon : undefined,
       })
     }
@@ -41,8 +43,17 @@ const ui = useContainerStyle()
         gap="none"
         class="[&>button]:w-6 [&>button>svg]:size-4"
       >
-        <UiButton icon="mingcute:left-line" :disabled="!canBack" @click="router.back()" />
-        <UiButton icon="mingcute:right-line" :disabled="!canForward" @click="router.forward()" />
+        <UiButton :disabled="!canBack" @click="router.back()">
+          <template #icon="{ pressed }">
+            <UiAnimatedToggleIcon icon="mingcute:left-line" variant="backward" :active="pressed" />
+          </template>
+        </UiButton>
+
+        <UiButton :disabled="!canForward" @click="router.forward()">
+          <template #icon="{ pressed }">
+            <UiAnimatedToggleIcon icon="mingcute:right-line" variant="forward" :active="pressed" />
+          </template>
+        </UiButton>
       </UiButtonGroup>
 
       <UiBreadcrumb
