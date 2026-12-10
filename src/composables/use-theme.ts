@@ -12,7 +12,6 @@ export type ThemeNeutralValue = 'default' | (string & {})
 
 export interface ThemePreferences {
   theme: ThemeValue
-  appearance: ThemeAppearanceValue
   radius: ThemeRadiusValue
   scaling: ThemeScalingValue
   accent: ThemeAccentValue
@@ -22,12 +21,13 @@ export interface ThemePreferences {
 export function useTheme() {
   const preferences = useLocalStorage<ThemePreferences>('weme-theme-preferences', {
     theme: 'default',
-    appearance: 'auto',
     radius: 'default',
     scaling: 'default',
     accent: 'default',
     neutral: 'default',
   })
+
+  const appearance = useLocalStorage<ThemeAppearanceValue>('weme-theme-appearance', 'auto')
 
   const getThemeColors = (type: 'accent' | 'neutral' = 'accent') => {
     return ['default', ...(type === 'accent' ? accentColors : neutralColors)]
@@ -43,6 +43,7 @@ export function useTheme() {
 
   return {
     preferences,
+    appearance,
     getThemeColors,
     getThemeColorValue,
   }
