@@ -76,7 +76,7 @@ async function handleClick(event: MouseEvent) {
       </template>
     </template>
     <template v-else>
-      <slot name="icon" :icon="icon">
+      <slot name="icon" :icon="icon" :pressed="pressed">
         <Icon v-if="icon" :name="icon" :class="cn(ui.icon(), props.ui?.icon)" />
       </slot>
       <slot :label="label" name="label">
