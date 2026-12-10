@@ -10,6 +10,7 @@ withDefaults(
   },
 )
 
+const { user } = useAuthUser()
 const { items, setActivityItems } = useActivityBar()
 const { spaces, activeSpace, setActiveSpace, modules, activeModule, setActiveModule } = useRuntime()
 
@@ -39,16 +40,14 @@ watchEffect(() => {
 
     <template v-if="container">
       <GlobalContainer class="b-l b-l-border">
-        <slot>
-          <RouterView />
-        </slot>
+        <template #actions>
+          <AccountMenu v-bind="user" />
+        </template>
       </GlobalContainer>
     </template>
 
     <template v-else>
-      <slot>
-        <RouterView />
-      </slot>
+      <slot />
     </template>
   </div>
 </template>

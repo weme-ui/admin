@@ -11,14 +11,10 @@ const MAX_SIDEBAR_SIZE = 400
 const isCollapsed = ref(false)
 const sidebarRef = ref<InstanceType<typeof SplitterPanel>>()
 
-const ui = computed(() =>
-  useSplitterLayoutStyle({
-    collapsed: isCollapsed.value,
-  }),
-)
+const { user } = useAuthUser()
+const { menus } = useRuntime()
 
 const route = useRoute()
-const { menus } = useRuntime()
 
 const items = computed<NavigationMenuItem[]>(() =>
   menus.value.map((menu) => ({
@@ -34,6 +30,12 @@ const items = computed<NavigationMenuItem[]>(() =>
       to: child.path,
     })),
   })),
+)
+
+const ui = computed(() =>
+  useSplitterLayoutStyle({
+    collapsed: isCollapsed.value,
+  }),
 )
 
 function toggleSidebar() {
@@ -76,7 +78,9 @@ function toggleSidebar() {
 
       <SplitterPanel id="content-panel" :class="ui.contentPanel()">
         <GlobalContainer>
-          <RouterView />
+          <template #actions>
+            <AccountMenu v-bind="user" />
+          </template>
         </GlobalContainer>
       </SplitterPanel>
     </SplitterGroup>
