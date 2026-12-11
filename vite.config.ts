@@ -61,7 +61,9 @@ const plugins = vitePlugins(
   DefineOptions(),
 
   // https://github.com/JohnCampionJr/vite-plugin-vue-layouts
-  Layouts(),
+  Layouts({
+    pagesDirs: ['src/pages', 'src/modules/**/pages'],
+  }),
 
   // https://github.com/antfu/unplugin-auto-import
   AutoImport({
@@ -187,6 +189,7 @@ export default defineConfig(({ mode }) => {
       include: [
         '@iconify/vue',
         '@vueuse/core',
+        '@weme-ui/utilities',
         'clsx',
         'defu',
         'motion-v',
