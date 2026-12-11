@@ -9,7 +9,7 @@ import type {
   UserModuleMenu,
   UserModuleSettings,
 } from './types'
-import { setupLayouts } from 'layouts-generated'
+import { setupLayouts } from 'virtual:generated-layouts'
 import { shallowRef } from 'vue'
 import { routes as baseRoutes } from 'vue-router/auto-routes'
 import { HOOKS } from './constants'
@@ -61,10 +61,7 @@ export class MenuRegistry {
         const orderByType = MODULE_MENU_TYPE_ORDER[a.type] - MODULE_MENU_TYPE_ORDER[b.type]
         if (orderByType !== 0) return orderByType
 
-        const orderBySort = (a.sort || 0) - (b.sort || 0)
-        if (orderBySort !== 0) return orderBySort
-
-        return a.id.localeCompare(b.id)
+        return (a.sort || 0) - (b.sort || 0)
       })
 
       if (children.length > 0) {
@@ -83,9 +80,7 @@ export class MenuRegistry {
    * @returns The prepared menus
    */
   private prepareMenus(module: Module, menus: UserModuleMenu[]): ModuleMenu[] {
-    const normalized = menus.map((menu) =>
-      this.normalizeMenu(module.space, module.id, menu, module.id),
-    )
+    const normalized = menus.map((menu) => this.normalizeMenu(module, menu, module.id))
     this.menusRef.value.push(...normalized)
 
     module.path ||= this.getMenuFirstChild(normalized[0])?.path || ''
@@ -127,8 +122,7 @@ export class MenuRegistry {
   private prepareSettings(module: Module, settings: UserModuleSettings[]) {
     const menus = settings.map((setting) => {
       const menu = this.normalizeMenu(
-        module.space,
-        'settings',
+        module,
         {
           id: setting.id,
           label: setting.label,
@@ -137,6 +131,7 @@ export class MenuRegistry {
           sort: setting.sort ?? 1,
         },
         'settings.' + module.id,
+        'settings',
       )
 
       this.settingsViewMap.set(menu.id, setting.view)
@@ -176,7 +171,6 @@ export class MenuRegistry {
           name: setting.label,
           description: setting.description,
           icon: setting.icon,
-          layout: 'splitter',
         },
         children: [],
       }
@@ -266,16 +260,17 @@ export class MenuRegistry {
   /**
    * Normalize a user module menu options to a module menu
    *
-   * @param moduleId The module id
+   * @param module The module
    * @param menu The user module menu options
+   * @param moduleId The module id
    * @param parentId The parent menu id
    * @returns The normalized menu
    */
   private normalizeMenu(
-    spaceId: string,
-    moduleId: string,
+    module: Module,
     menu: UserModuleMenu,
     parentId?: string,
+    moduleId?: string,
   ): ModuleMenu {
     const menuId = this.makeMenuId(menu.id, parentId)
     const menuType = this.makeMenuType(menuId, menu.children)
@@ -285,8 +280,8 @@ export class MenuRegistry {
 
     const normalized: ModuleMenu = {
       id: menuId,
-      space: spaceId,
-      module: moduleId,
+      space: module.space,
+      module: moduleId || module.id,
       type: menuType,
       label: menu.label,
       description: menu.description,
@@ -300,7 +295,7 @@ export class MenuRegistry {
     if (menu.children && menu.children.length > 0) {
       menu.children.forEach((child) => {
         normalized.children = normalized.children ?? []
-        normalized.children.push(this.normalizeMenu(spaceId, moduleId, child, menuId))
+        normalized.children.push(this.normalizeMenu(module, child, menuId))
       })
 
       normalized.path = this.getMenuFirstChild(normalized).path
@@ -410,7 +405,9 @@ export class MenuRegistry {
       const extendedRoutes = this.extendRoutes(layoutRoutes)
 
       extendedRoutes.forEach((route) => {
-        router.addRoute(route)
+        if (!router.hasRoute(route.name as string)) {
+          router.addRoute(route)
+        }
       })
     })
   }

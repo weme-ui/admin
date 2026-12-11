@@ -143,6 +143,8 @@ export class ModuleRegistry {
     const modules = this.modulesRef.value.filter((m) => !fn || fn(m))
 
     return modules.toSorted((a, b) => {
+      if (b.hidden) return -1
+
       const orderBySlot = MODULE_SLOT_ORDER[a.slot] - MODULE_SLOT_ORDER[b.slot]
       if (orderBySlot !== 0) return orderBySlot
 
@@ -151,8 +153,6 @@ export class ModuleRegistry {
 
       const orderBySpace = a.space.localeCompare(b.space)
       if (orderBySpace !== 0) return orderBySpace
-
-      if (b.hidden) return -1
 
       return a.id.localeCompare(b.id)
     })
