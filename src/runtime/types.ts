@@ -1,4 +1,5 @@
 import type { VueHeadClient } from '@unhead/vue/types'
+import type { Composer } from 'petite-vue-i18n'
 import type { Pinia } from 'pinia'
 import type { App } from 'vue'
 import type { Router, RouteRecordRaw } from 'vue-router'
@@ -24,6 +25,7 @@ export interface RuntimeContext {
   spaces: SpaceRegistry
   modules: ModuleRegistry
   menus: MenuRegistry
+  i18n: Composer
 }
 
 export interface RuntimeState {

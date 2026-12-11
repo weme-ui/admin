@@ -54,10 +54,9 @@ export function createRuntimeClient(
     registerMessageResolver(resolveValue)
     registerLocaleFallbacker(fallbackWithLocaleChain)
 
-    const i18n = createI18n({
+    const i18n = createI18n<false>({
       locale: 'zh',
       fallbackLocale: 'en',
-      legacy: false,
       messages,
     })
 
@@ -75,6 +74,7 @@ export function createRuntimeClient(
       spaces,
       modules,
       menus,
+      i18n: i18n.global,
     }
 
     await loadModules(context)

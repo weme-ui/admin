@@ -2,7 +2,11 @@ import type { NavigationGuard, RouteLocationNormalized } from 'vue-router'
 import type { RuntimeCallback, RuntimeContext } from './types'
 
 interface MiddlewareHandler {
-  (to: RouteLocationNormalized, from: RouteLocationNormalized): ReturnType<NavigationGuard>
+  (options: {
+    to: RouteLocationNormalized
+    from: RouteLocationNormalized
+    ctx: RuntimeContext
+  }): ReturnType<NavigationGuard>
 }
 /**
  * Define a middleware
@@ -13,7 +17,7 @@ interface MiddlewareHandler {
 export function defineMiddleware(handler: MiddlewareHandler): RuntimeCallback {
   return (ctx) => {
     ctx.router.beforeEach((to, from) => {
-      if (handler(to, from) === false) {
+      if (handler({ to, from, ctx }) === false) {
         return false
       }
     })
