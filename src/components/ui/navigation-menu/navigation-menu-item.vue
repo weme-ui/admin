@@ -7,7 +7,6 @@ import { Primitive } from 'reka-ui'
 import { computed, toRef } from 'vue'
 import { toBoolDataAttrValue, toBoolValue } from '~/utils/props'
 import { cn } from '~/utils/styles'
-import AnimatedToggleIcon from '../animated-toggle-icon/animated-toggle-icon.vue'
 import Badge from '../badge/badge.vue'
 import Chip from '../chip/chip.vue'
 import Icon from '../icon/icon.vue'
@@ -102,14 +101,8 @@ function isExternalLink(): boolean {
         :class="cn(ui.base(), props.ui?.base, props.class)"
       >
         <slot v-if="!!$slots.icon || !!icon" name="icon" :item="item" :active="active">
-          <AnimatedToggleIcon
-            v-if="type === 'link' && !!icon && !!activeIcon"
-            :icon="icon"
-            :active-icon="activeIcon"
-            :active="active"
-            :class="cn(ui.icon(), props.ui?.icon)"
-          />
-          <Icon v-else-if="icon" :name="icon" :class="cn(ui.icon(), props.ui?.icon)" />
+          <Icon v-if="icon" :name="icon" :class="cn(ui.icon(), props.ui?.icon)" />
+          <Icon v-else-if="activeIcon" :name="activeIcon" :class="cn(ui.icon(), props.ui?.icon)" />
         </slot>
 
         <span v-if="!!$slots.label || !!label" :class="cn(ui.label(), props.ui?.label)">
