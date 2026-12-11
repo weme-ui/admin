@@ -1,13 +1,15 @@
-export default defineMiddleware((to) => {
-  const appDisplayName = `${import.meta.env.VITE_APP_NAME} (${import.meta.env.VITE_APP_STATE})`
+export default defineMiddleware(({ to, ctx }) => {
   const seeds = new Set()
-  const moduleNames = to.matched
+  const appDisplayName = `${import.meta.env.VITE_APP_NAME} (${import.meta.env.VITE_APP_STATE})`
+
+  const names = to.matched
     .map((match) => match.meta.name)
     .toReversed()
     .filter((name) => !seeds.has(name) && seeds.add(name))
     .filter(Boolean)
-    .join(' - ')
-  const title = moduleNames ? `${moduleNames} / ${appDisplayName}` : appDisplayName
+    .map((name) => ctx.i18n.t(name as string))
 
-  useHeadSafe({ title })
+  seeds.clear()
+
+  useHeadSafe({ title: names ? `${names.join(' - ')} / ${appDisplayName}` : appDisplayName })
 })
