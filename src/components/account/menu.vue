@@ -35,16 +35,16 @@ const ui = useAccountMenuStyle()
       <ul :class="ui.group()">
         <li :class="ui.item()">
           <UiIcon name="mingcute:user-1-line" :class="ui.itemIcon()" />
-          个人信息
+          <span :class="ui.itemLabel()">个人信息</span>
         </li>
         <li :class="ui.item()">
           <UiIcon name="mingcute:message-2-line" :class="ui.itemIcon()" />
-          消息通知
-          <UiBadge label="9" size="sm" class="ml-auto rounded-full min-w-6" />
+          <span :class="ui.itemLabel()">消息通知</span>
+          <UiChip variant="accent" size="sm" />
         </li>
         <li :class="ui.item()">
           <UiIcon name="mingcute:paint-brush-line" :class="ui.itemIcon()" />
-          偏好设置
+          <span :class="ui.itemLabel()">偏好设置</span>
         </li>
       </ul>
 
@@ -53,7 +53,7 @@ const ui = useAccountMenuStyle()
       <ul :class="ui.group()">
         <li :class="ui.item()">
           <UiIcon name="mingcute:exit-line" :class="ui.itemIcon()" />
-          退出登录
+          <span :class="ui.itemLabel()">退出登录</span>
         </li>
       </ul>
     </template>
