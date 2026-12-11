@@ -65,7 +65,7 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
 
             nodes.push({
               id: space.id,
-              label: space.name + ' (' + space.id + ')',
+              label: ctx.i18n.t(space.name) + ' (' + space.id + ')',
               tags,
               children: ctx.modules
                 .getModules((m) => m.space === space.id)
@@ -96,7 +96,7 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
 
                   return {
                     id: space.id + ':' + module.id,
-                    label: module.name + ' (' + module.id + ')',
+                    label: ctx.i18n.t(module.name) + ' (' + module.id + ')',
                     tags,
                   }
                 }),
@@ -117,8 +117,11 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
           if (module) {
             payload.state.module = [
               { key: 'id', value: module.id },
-              { key: 'name', value: module.name },
-              { key: 'description', value: module.description },
+              { key: 'name', value: ctx.i18n.t(module.name) },
+              {
+                key: 'description',
+                value: module.description ? ctx.i18n.t(module.description) : undefined,
+              },
               { key: 'icon', value: module.icon },
               { key: 'activeIcon', value: module.activeIcon },
               { key: 'path', value: module.path },
@@ -134,7 +137,9 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
                   _custom: {
                     key: 'menus',
                     display: menus.length,
-                    value: menus,
+                    value: menus.map((menu) =>
+                      Object.assign(menu, { label: ctx.i18n.t(menu.label) }),
+                    ),
                   },
                 },
               },
@@ -145,7 +150,7 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
           if (space) {
             payload.state.space = [
               { key: 'id', value: space.id },
-              { key: 'name', value: space.name },
+              { key: 'name', value: ctx.i18n.t(space.name) },
               { key: 'type', value: space.type },
               { key: 'icon', value: space.icon },
               { key: 'color', value: space.color },
