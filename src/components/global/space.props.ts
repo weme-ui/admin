@@ -1,7 +1,7 @@
-import type { Space } from '~/runtime/types'
+import type { SpaceDescriptor } from '~/runtime/space'
 
 export interface SpaceProps {
-  items: Space[]
+  items: SpaceDescriptor[]
   active?: string
   defaultActive?: string
   class?: any

@@ -1,6 +1,6 @@
 import type { CustomInspectorNode, InspectorNodeTag } from '@vue/devtools-kit'
 import type { App } from 'vue'
-import type { RuntimeContext } from './types'
+import type { RuntimeAPI } from './api'
 import { setupDevtoolsPlugin } from '@vue/devtools-api'
 import { watch } from 'vue'
 import packageJson from '../../package.json' with { type: 'json' }
@@ -10,7 +10,7 @@ const PLUGIN_NAME = 'Weme UI Admin (Devtools)'
 const PLUGIN_LOGO =
   'https://raw.githubusercontent.com/moujinet/assets/refs/heads/main/weme-ui/svg/circle-48.svg'
 
-export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
+export function registerDevToolsPlugin(app: App, runtime: RuntimeAPI) {
   setupDevtoolsPlugin(
     {
       id: PLUGIN_ID,
@@ -31,7 +31,7 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
 
       const modulesInspectorId = 'inspector-modules:' + PLUGIN_ID
 
-      watch(ctx.spaces.active, () => {
+      watch(runtime.space.active, () => {
         api.sendInspectorTree(modulesInspectorId)
         api.sendInspectorState(modulesInspectorId)
       })
@@ -46,10 +46,10 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
         if (payload.app === app && payload.inspectorId === modulesInspectorId) {
           const nodes: CustomInspectorNode[] = []
 
-          ctx.spaces.list.value.forEach((space) => {
+          runtime.space.list.value.forEach((space) => {
             const tags: InspectorNodeTag[] = []
 
-            if (ctx.spaces.isActive(space.id)) {
+            if (runtime.space.isActive(space.id)) {
               tags.push({
                 label: '活跃',
                 textColor: 0,
@@ -58,16 +58,16 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
             }
 
             tags.push({
-              label: space.type === 'internal' ? '内建' : '用户',
+              label: space.scope === 'internal' ? '内建' : '用户',
               textColor: 0,
               backgroundColor: 0x3fc1aa,
             })
 
             nodes.push({
               id: space.id,
-              label: ctx.i18n.t(space.name) + ' (' + space.id + ')',
+              label: runtime.i18n.t(space.name) + ' (' + space.id + ')',
               tags,
-              children: ctx.modules
+              children: runtime.module
                 .getModules((m) => m.space === space.id)
                 .map((module) => {
                   const tags: InspectorNodeTag[] = []
@@ -80,7 +80,7 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
                     })
                   }
 
-                  if (ctx.modules.isActive(module.id)) {
+                  if (runtime.module.isActive(module.id)) {
                     tags.push({
                       label: '活跃',
                       textColor: 0,
@@ -89,14 +89,14 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
                   }
 
                   tags.push({
-                    label: module.slot,
+                    label: module.activity,
                     textColor: 0,
                     backgroundColor: 0x666666,
                   })
 
                   return {
                     id: space.id + ':' + module.id,
-                    label: ctx.i18n.t(module.name) + ' (' + module.id + ')',
+                    label: runtime.i18n.t(module.name) + ' (' + module.id + ')',
                     tags,
                   }
                 }),
@@ -113,14 +113,14 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
 
           const parts = payload.nodeId.split(':')
 
-          const module = parts.length > 1 ? ctx.modules.getModule(parts[1]) : undefined
+          const module = parts.length > 1 ? runtime.module.getModule(parts[1]) : undefined
           if (module) {
             payload.state.module = [
               { key: 'id', value: module.id },
-              { key: 'name', value: ctx.i18n.t(module.name) },
+              { key: 'name', value: runtime.i18n.t(module.name) },
               {
                 key: 'description',
-                value: module.description ? ctx.i18n.t(module.description) : undefined,
+                value: module.description ? runtime.i18n.t(module.description) : undefined,
               },
               { key: 'icon', value: module.icon },
               { key: 'activeIcon', value: module.activeIcon },
@@ -129,7 +129,7 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
               { key: 'hidden', value: !!module.hidden },
             ]
 
-            const menus = ctx.modules.getMenus((m) => m.module === module.id)
+            const menus = runtime.module.getMenus((m) => m.module === module.id)
             payload.state.menus = [
               {
                 key: 'menus',
@@ -138,7 +138,7 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
                     key: 'menus',
                     display: menus.length,
                     value: menus.map((menu) =>
-                      Object.assign(menu, { label: ctx.i18n.t(menu.label) }),
+                      Object.assign(menu, { label: runtime.i18n.t(menu.label) }),
                     ),
                   },
                 },
@@ -146,15 +146,14 @@ export function registerDevToolsPlugin(app: App, ctx: RuntimeContext) {
             ]
           }
 
-          const space = ctx.spaces.list.value.find((s) => s.id === parts[0])
+          const space = runtime.space.list.value.find((s) => s.id === parts[0])
           if (space) {
             payload.state.space = [
               { key: 'id', value: space.id },
-              { key: 'name', value: ctx.i18n.t(space.name) },
-              { key: 'type', value: space.type },
+              { key: 'name', value: runtime.i18n.t(space.name) },
+              { key: 'scope', value: space.scope },
               { key: 'icon', value: space.icon },
               { key: 'color', value: space.color },
-              { key: 'hidden', value: !!space.hidden },
             ]
           }
         }

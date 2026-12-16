@@ -1,6 +1,6 @@
 import type { DeepReadonly } from 'vue'
 import type { ActivityBarItem } from '~/components/ui/activity-bar/activity-bar-item.props'
-import type { Module } from '~/runtime/types'
+import type { ModuleDescriptor } from '~/runtime/types'
 import { createSharedComposable } from '@vueuse/core'
 import { reactive } from 'vue'
 
@@ -15,15 +15,15 @@ export const useActivityBar = createSharedComposable(() => {
 
   const { t } = useI18n()
 
-  function setActivityItems(modules: Module[]): void {
+  function setActivityItems(modules: ModuleDescriptor[]): void {
     writable.splice(
       0,
       writable.length,
       ...modules.map((m) => ({
         id: m.id,
-        slot: m.slot,
-        label: t(m.name as string),
-        tooltip: t(m.description as string),
+        activity: m.activity,
+        name: t(m.name as string),
+        description: t(m.description as string),
         icon: m.icon,
         activeIcon: m.activeIcon,
         path: m.path,
@@ -36,7 +36,7 @@ export const useActivityBar = createSharedComposable(() => {
     if (item) {
       item.chipped = !item.chipped
       if (tooltip) {
-        item.tooltip = tooltip
+        item.description = tooltip
       }
     }
   }

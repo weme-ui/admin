@@ -1,14 +1,11 @@
 import type { RovingFocusItemProps } from 'reka-ui'
+import type { ModuleDescriptor } from '~/runtime/types'
 import type { ActivityBarItemStyleSlots } from './activity-bar-item.style'
 
-export interface ActivityBarItem {
-  id: string
-  slot?: 'default' | 'bottom'
-  label?: string
-  tooltip?: string
-  icon: string
-  activeIcon?: string
-  path: string
+export interface ActivityBarItem extends Omit<
+  ModuleDescriptor,
+  'space' | 'module' | 'sort' | 'hidden'
+> {
   disabled?: boolean
   chipped?: boolean
 }

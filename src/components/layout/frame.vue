@@ -6,14 +6,13 @@ import { useLayoutFrameStyle } from './frame.style'
 const props = defineProps<LayoutFrameProps>()
 const ui = useLayoutFrameStyle()
 
-const { items, setActivityItems } = useActivityBar()
-const { spaces, activeSpace, setActiveSpace, modules, activeModule, setActiveModule } = useRuntime()
-
 const route = useRoute()
+const { items, setActivityItems } = useActivityBar()
+const { state, spaces, modules, api } = useRuntimeAPI()
 
 watchEffect(() => {
-  if (route.meta.space) setActiveSpace(route.meta.space)
-  if (route.meta.module) setActiveModule(route.meta.module)
+  if (route.meta.space) api.space.setActive(route.meta.space)
+  if (route.meta.module) api.module.setActive(route.meta.module)
 
   setActivityItems(modules.value)
 })
@@ -23,12 +22,12 @@ watchEffect(() => {
   <div :class="cn(ui.root(), props.class)">
     <UiActivityBar
       :items="items"
-      :active="activeModule"
+      :active="state.module.value"
       :class="ui.activitybar()"
       :ui="{ header: ui.activitybarHeader() }"
     >
       <template #header>
-        <GlobalSpace :active="activeSpace" :items="spaces" />
+        <GlobalSpace :active="state.space.value" :items="spaces" />
       </template>
     </UiActivityBar>
 

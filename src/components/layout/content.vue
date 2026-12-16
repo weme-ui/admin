@@ -19,14 +19,16 @@ const { t } = useI18n()
 const breadcrumbs = computed(() => {
   const items: BreadcrumbItem[] = []
 
-  route.matched.forEach((matched, index) => {
-    if (matched.meta.name && items.some((item) => item.label === matched.meta.name) === false) {
-      items.push({
-        label: t(matched.meta.name as string),
-        icon: index === 0 ? matched.meta.icon : undefined,
-      })
-    }
-  })
+  route.matched
+    .filter((matched) => matched.meta.isLayout !== true)
+    .forEach((matched, index) => {
+      if (matched.meta.label && items.some((item) => item.label === matched.meta.label) === false) {
+        items.push({
+          icon: index === 0 ? matched.meta.icon : undefined,
+          label: t(matched.meta.label as string),
+        })
+      }
+    })
 
   return items
 })

@@ -1,4 +1,4 @@
-import type { SpaceRegistry, ModuleRegistry } from './runtime/types'
+import type { RuntimeAPI } from './runtime/types'
 
 declare module '*.vue' {
   import type { DefineComponent } from 'vue'
@@ -9,7 +9,6 @@ declare module '*.vue' {
 
 declare module 'vue' {
   interface ComponentCustomProperties {
-    $spaces: SpaceRegistry
-    $modules: ModuleRegistry
+    $api: RuntimeAPI
   }
 }

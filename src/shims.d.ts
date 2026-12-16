@@ -1,8 +1,8 @@
-import type { ModuleMeta } from './runtime/types'
+import type { MetaDescriptor } from './runtime/types'
 import 'vue-router'
 
 declare module 'vue-router' {
-  interface RouteMeta extends Partial<ModuleMeta> {
+  interface RouteMeta extends Partial<MetaDescriptor> {
     isLayout?: boolean
   }
 }

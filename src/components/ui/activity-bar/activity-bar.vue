@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { ActivityBarItem as ActivityBarItemProps } from './activity-bar-item.props'
+import type { ActivityBarItemProps } from './activity-bar-item.props'
 import type { ActivityBarEmits, ActivityBarProps } from './activity-bar.props'
 import { useVModel } from '@vueuse/core'
 import { Primitive, RovingFocusGroup } from 'reka-ui'
@@ -44,7 +44,7 @@ function handleActiveChange(item: ActivityBarItemProps) {
     <div :class="cn(ui.content(), props.ui?.content)">
       <RovingFocusGroup orientation="vertical" :class="cn(ui.group(), props.ui?.group)">
         <template
-          v-for="(item, idx) in items.filter((i) => i.slot === 'default')"
+          v-for="(item, idx) in items.filter((i) => i.activity === 'default')"
           :key="`g-${idx}`"
         >
           <ActivityBarItem
@@ -59,11 +59,14 @@ function handleActiveChange(item: ActivityBarItemProps) {
     <slot name="content-bottom" />
 
     <footer
-      v-if="items.some((i) => i.slot === 'bottom')"
+      v-if="items.some((i) => i.activity === 'bottom')"
       :class="cn(ui.footer(), props.ui?.footer)"
     >
       <RovingFocusGroup orientation="vertical" :class="cn(ui.group(), props.ui?.group)">
-        <template v-for="(item, idx) in items.filter((i) => i.slot === 'bottom')" :key="`g-${idx}`">
+        <template
+          v-for="(item, idx) in items.filter((i) => i.activity === 'bottom')"
+          :key="`g-${idx}`"
+        >
           <ActivityBarItem
             v-bind="item"
             :active="active === item.id"

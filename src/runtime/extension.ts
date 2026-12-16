@@ -1,33 +1,19 @@
-import type { RuntimeCallback, RuntimeContext } from './types'
+import type { RuntimeAPIHandler } from './api'
 
 /**
- * Define an extension
+ * 定义扩展
  *
- * @param handler - The extension handler
- * @returns The user callback
+ * @param handler 扩展处理函数
+ * @returns 扩展处理函数
  */
-export function defineExtension(handler: RuntimeCallback): RuntimeCallback {
-  return (ctx) => {
+export function defineExtension(handler: RuntimeAPIHandler): RuntimeAPIHandler {
+  return (api) => {
     try {
-      handler(ctx)
+      handler(api)
     } catch (error) {
       if (import.meta.env.DEV) {
         console.error(error)
       }
     }
   }
-}
-
-/**
- * Load extensions
- *
- * @param ctx The runtime context
- */
-export async function loadExtensions(ctx: RuntimeContext) {
-  const extensions = import.meta.glob<RuntimeCallback>('~/extensions/**/install.ts', {
-    eager: true,
-    import: 'default',
-  })
-
-  await Promise.all(Object.entries(extensions).map(async ([, extension]) => extension(ctx)))
 }

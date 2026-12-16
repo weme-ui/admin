@@ -22,14 +22,14 @@ const ui = useActivityBarItemStyle()
 
 <template>
   <Tooltip
-    :content="tooltip || label"
+    :content="description || name"
     :ui="{ trigger: cn(ui.root(), props.ui?.root, props.class) }"
     side="right"
     as-child
   >
     <RovingFocusItem
       v-bind="delegated"
-      :aria-label="label"
+      :aria-label="name"
       :aria-current="toBoolAriaValue(active)"
       :disabled="disabled"
       as-child

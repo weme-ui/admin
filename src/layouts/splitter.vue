@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { NavigationMenuItem } from '~/components/ui/navigation-menu/navigation-menu-item.props'
 import { SplitterGroup, SplitterPanel, SplitterResizeHandle } from 'reka-ui'
-import DefaultLayout from './default.vue'
+import UserMenu from '~/modules/account/components/user-menu.vue'
 import { useSplitterLayoutStyle } from './splitter.style'
 
 const DEFAULT_SIDEBAR_SIZE = 240
@@ -14,7 +14,7 @@ const sidebarRef = ref<InstanceType<typeof SplitterPanel>>()
 const route = useRoute()
 
 const { user } = useAuthUser()
-const { menus } = useRuntime()
+const { menus } = useRuntimeAPI()
 const { t } = useI18n()
 
 const items = computed<NavigationMenuItem[]>(() =>
@@ -45,7 +45,7 @@ function toggleSidebar() {
 </script>
 
 <template>
-  <DefaultLayout :container="false">
+  <LayoutFrame>
     <SplitterGroup id="layout-splitter" direction="horizontal" :class="ui.root()">
       <button v-if="isCollapsed" :class="ui.collapseButton()" @click="toggleSidebar()">
         <UiIcon name="mingcute:right-line" />
@@ -78,12 +78,18 @@ function toggleSidebar() {
       <SplitterResizeHandle id="sidebar-resize-handle" :class="ui.resizeHandle()" />
 
       <SplitterPanel id="content-panel" :class="ui.contentPanel()">
-        <GlobalContainer>
-          <template #actions>
-            <AccountMenu v-bind="user" />
+        <LayoutContent>
+          <template #header>
+            <UserMenu v-bind="user" />
           </template>
-        </GlobalContainer>
+
+          <RouterView v-slot="{ Component, route }">
+            <Transition name="content" mode="out-in">
+              <Component :is="Component" :key="route.path" />
+            </Transition>
+          </RouterView>
+        </LayoutContent>
       </SplitterPanel>
     </SplitterGroup>
-  </DefaultLayout>
+  </LayoutFrame>
 </template>

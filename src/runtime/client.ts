@@ -1,58 +1,59 @@
-import type {
-  Module,
-  ModuleMenu,
-  RuntimeCallback,
-  RuntimeContext,
-  RuntimeHooks,
-  Space,
-} from './types'
-import { resolveValue, fallbackWithLocaleChain } from '@intlify/core-base'
+import type { Component } from 'vue'
+import type { RuntimeAPI, RuntimeAPIHooks, RuntimeAPIHandler } from './api'
+import { fallbackWithLocaleChain, resolveValue } from '@intlify/core-base'
 import messages from '@intlify/unplugin-vue-i18n/messages'
 import { createHead } from '@unhead/vue/client'
-import { createI18n, registerMessageResolver, registerLocaleFallbacker } from 'petite-vue-i18n'
+import { createI18n, registerLocaleFallbacker, registerMessageResolver } from 'petite-vue-i18n'
 import { createPinia } from 'pinia'
-import { createApp, shallowRef } from 'vue'
+import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
+import { createRuntimeAPIListener, RUNTIME_API_HOOKS } from './api'
 import { registerDevToolsPlugin } from './devtools'
-import { loadExtensions } from './extension'
 import { Hook } from './hook'
-import { MenuRegistry } from './menu'
-import { loadMiddlewares } from './middleware'
-import { loadModules, ModuleRegistry } from './module'
+import { loadExtensions, loadMiddlewares, loadModules } from './loader'
+import { ModuleRegistry } from './module'
 import { SpaceRegistry } from './space'
+import { createRegistryStore } from './store'
 
 interface RuntimeClientOptions {
   rootContainer?: string | Element
 }
 
+/**
+ * 注册消息解析器和本地化回退器
+ */
+registerMessageResolver(resolveValue)
+registerLocaleFallbacker(fallbackWithLocaleChain)
+
+/**
+ * 创建运行时客户端
+ *
+ * @param options 运行时客户端选项
+ */
 export function createRuntimeClient(
   App: Component,
-  fn?: RuntimeCallback,
+  fn?: RuntimeAPIHandler,
   options?: RuntimeClientOptions,
 ) {
   const { rootContainer = '#app' } = options || {}
 
   /**
-   * Create the runtime context
-   *
-   * @returns The runtime context
+   * 创建运行时 API
    */
-  async function createRuntimeContext(): Promise<RuntimeContext> {
-    const spacesRef = shallowRef<Space[]>([])
-    const modulesRef = shallowRef<Module[]>([])
-    const menusRef = shallowRef<ModuleMenu[]>([])
+  async function createRuntimeAPI(): Promise<RuntimeAPI> {
+    const hooks = new Hook<RuntimeAPIHooks>()
 
     const app = createApp(App)
     const head = createHead()
     const pinia = createPinia()
+    const store = createRegistryStore()
+    const listener = createRuntimeAPIListener(hooks)
+
     const router = createRouter({
       history: createWebHistory(import.meta.env.BASE_URL),
       scrollBehavior: () => ({ left: 0, top: 0, behavior: 'smooth' }),
       routes: [],
     })
-
-    registerMessageResolver(resolveValue)
-    registerLocaleFallbacker(fallbackWithLocaleChain)
 
     const i18n = createI18n<false>({
       locale: 'zh',
@@ -60,51 +61,46 @@ export function createRuntimeClient(
       messages,
     })
 
-    const hooks = new Hook<RuntimeHooks>()
-    const spaces = new SpaceRegistry(spacesRef, hooks)
-    const modules = new ModuleRegistry(modulesRef, menusRef, hooks)
-    const menus = new MenuRegistry(menusRef, hooks)
+    const space = new SpaceRegistry(store, hooks)
+    const module = new ModuleRegistry(store, hooks)
 
-    const context = {
+    const api: RuntimeAPI = {
       app,
       router,
-      head,
-      pinia,
-      hooks,
-      spaces,
-      modules,
-      menus,
       i18n: i18n.global,
+      hooks,
+      space,
+      module,
+      on: listener,
     }
 
-    await loadModules(context)
-    await loadMiddlewares(context)
-    await loadExtensions(context)
+    await loadModules(api)
+    await loadExtensions(api)
+    await loadMiddlewares(api)
 
-    await hooks.callHook('runtime:mount', context)
-    await fn?.(context)
-
-    app.config.globalProperties.$spaces = spaces
-    app.config.globalProperties.$modules = modules
+    await fn?.(api)
+    await hooks.callHook(RUNTIME_API_HOOKS.RUNTIME_MOUNT, api)
 
     app.use(head)
     app.use(pinia)
     app.use(router)
     app.use(i18n)
 
+    app.config.globalProperties.$api = api
+
     if (import.meta.env.DEV) {
-      registerDevToolsPlugin(app, context)
+      registerDevToolsPlugin(app, api)
     }
 
-    return context
+    return api
   }
 
   ;(async () => {
-    const ctx = await createRuntimeContext()
+    const api = await createRuntimeAPI()
 
-    ctx.app.mount(rootContainer)
+    api.app.mount(rootContainer)
 
-    await ctx.router.isReady()
-    await ctx.hooks.callHook('runtime:ready', ctx)
+    await api.router.isReady()
+    await api.hooks.callHook(RUNTIME_API_HOOKS.RUNTIME_READY, api)
   })()
 }

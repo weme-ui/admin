@@ -1,13 +1,13 @@
-export default defineMiddleware(({ to, ctx }) => {
+export default defineMiddleware(({ to, api }) => {
   const seeds = new Set()
   const appDisplayName = `${import.meta.env.VITE_APP_NAME} (${import.meta.env.VITE_APP_STATE})`
 
   const names = to.matched
-    .map((match) => match.meta.name)
+    .map((match) => match.meta.label)
     .toReversed()
-    .filter((name) => !seeds.has(name) && seeds.add(name))
+    .filter((label) => !seeds.has(label) && seeds.add(label))
     .filter(Boolean)
-    .map((name) => ctx.i18n.t(name as string))
+    .map((label) => api.i18n.t(label as string))
 
   seeds.clear()
 

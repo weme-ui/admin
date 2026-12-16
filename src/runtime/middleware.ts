@@ -1,39 +1,26 @@
 import type { NavigationGuard, RouteLocationNormalized } from 'vue-router'
-import type { RuntimeCallback, RuntimeContext } from './types'
+import type { RuntimeAPI, RuntimeAPIHandler } from './api'
 
 interface MiddlewareHandler {
   (options: {
     to: RouteLocationNormalized
     from: RouteLocationNormalized
-    ctx: RuntimeContext
+    api: RuntimeAPI
   }): ReturnType<NavigationGuard>
 }
+
 /**
- * Define a middleware
+ * 定义中间件
  *
- * @param handler - The middleware handler
- * @returns The user callback
+ * @param handler 中间件处理函数
+ * @returns 中间件处理函数
  */
-export function defineMiddleware(handler: MiddlewareHandler): RuntimeCallback {
-  return (ctx) => {
-    ctx.router.beforeEach((to, from) => {
-      if (handler({ to, from, ctx }) === false) {
+export function defineMiddleware(handler: MiddlewareHandler): RuntimeAPIHandler {
+  return (api) => {
+    api.router.beforeEach((to, from) => {
+      if (handler({ to, from, api }) === false) {
         return false
       }
     })
   }
-}
-
-/**
- * Load middlewares
- *
- * @param ctx The runtime context
- */
-export async function loadMiddlewares(ctx: RuntimeContext) {
-  const middlewares = import.meta.glob<RuntimeCallback>('~/middlewares/**/*.ts', {
-    eager: true,
-    import: 'default',
-  })
-
-  await Promise.all(Object.entries(middlewares).map(async ([, middleware]) => middleware(ctx)))
 }
