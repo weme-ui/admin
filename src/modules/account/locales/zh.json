@@ -3,13 +3,13 @@
     "name": "账号",
     "description": "个人账号",
     "general": {
-      "label": "通用",
+      "group": "通用信息",
       "profile": "个人信息",
       "notification": "消息通知",
       "appearance": "外观设置"
     },
     "access": {
-      "label": "访问",
+      "group": "访问控制",
       "security": "密码安全",
       "sessions": "登录记录"
     },

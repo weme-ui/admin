@@ -1,7 +1,7 @@
 {
   "dashboard": {
     "name": "Dashboard",
-    "description": "Dashboard management",
+    "description": "Go to dashboard",
     "overview": "Overview",
     "integration": "Integration",
     "service": "Service"

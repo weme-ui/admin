@@ -1,9 +1,9 @@
 {
   "message": {
     "name": "Message",
-    "description": "Message management",
+    "description": "Message center",
     "inbox": {
-      "label": "Inbox",
+      "group": "Inbox",
       "list": "Message list",
       "logs": "Message logs",
       "stats": "Message stats"

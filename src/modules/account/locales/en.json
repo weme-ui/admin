@@ -1,15 +1,15 @@
 {
   "account": {
     "name": "Account",
-    "description": "Account management",
+    "description": "Personal account",
     "general": {
-      "label": "General",
+      "group": "General",
       "profile": "Profile",
       "notification": "Notification",
       "appearance": "Appearance"
     },
     "access": {
-      "label": "Access",
+      "group": "Access",
       "security": "Security",
       "sessions": "Sessions"
     },

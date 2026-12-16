@@ -8,7 +8,7 @@ export default defineModule({
   menus: [
     {
       id: 'inbox',
-      label: 'message.inbox.label',
+      label: 'message.inbox.group',
       children: [
         { id: 'list', label: 'message.inbox.list', icon: 'mingcute:inbox-line' },
         { id: 'logs', label: 'message.inbox.logs', icon: 'mingcute:history-line' },

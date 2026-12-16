@@ -3,7 +3,7 @@
     "name": "消息通知",
     "description": "消息中心",
     "inbox": {
-      "label": "消息中心",
+      "group": "消息中心",
       "list": "消息列表",
       "logs": "发送记录",
       "stats": "统计分析"
