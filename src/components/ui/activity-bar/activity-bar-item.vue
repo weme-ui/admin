@@ -44,7 +44,13 @@ const ui = useActivityBarItemStyle()
           <span :class="cn(ui.chip(), props.ui?.chip)" />
         </Float>
 
-        <AnimatedToggleIcon v-if="icon" :active="active" :icon="icon" :active-icon="activeIcon" />
+        <AnimatedToggleIcon
+          v-if="icon"
+          :active="active"
+          :icon="icon"
+          :active-icon="activeIcon"
+          :class="ui.icon()"
+        />
       </Motion>
     </RovingFocusItem>
   </Tooltip>
