@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import type { MenuDescriptor } from '~/runtime/types'
 import type { UserMenuProps } from './user-menu.props'
 import { toBoolDataAttrValue } from '~/utils/props'
 import { cn } from '~/utils/styles'
@@ -13,9 +14,16 @@ const { api } = useRuntimeAPI()
 const menus = computed(() => {
   const moduleMenu = api.module.getMenu('account.general')
   if (!moduleMenu || !moduleMenu.children) return []
-
-  return moduleMenu.children.map((child) => Object.assign(child, { label: t(child.label) }))
+  return moduleMenu.children
 })
+
+const router = useRouter()
+
+function handleMenuClick(menu: MenuDescriptor) {
+  if (menu.path) {
+    router.push(menu.path)
+  }
+}
 </script>
 
 <template>
@@ -50,9 +58,9 @@ const menus = computed(() => {
 
       <ul :class="ui.group()">
         <template v-for="menu in menus" :key="menu.id">
-          <li :class="ui.item()">
+          <li :class="ui.item()" @click="handleMenuClick(menu)">
             <UiIcon v-if="menu.icon" :name="menu.icon" :class="ui.itemIcon()" />
-            <span :class="ui.itemLabel()">{{ menu.label }}</span>
+            <span :class="ui.itemLabel()">{{ t(menu.label) }}</span>
           </li>
         </template>
       </ul>

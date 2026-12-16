@@ -1,6 +1,6 @@
 import { createVariants } from '~/utils/styles'
 
-export const useSplitterLayoutStyle = createVariants({
+export const useWithSidebarLayoutStyle = createVariants({
   slots: {
     root: 'relative flex-1',
     sidebarPanel: 'py-2',

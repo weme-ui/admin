@@ -3,8 +3,3 @@
 <template>
   <div>Template</div>
 </template>
-
-<route lang="yaml">
-meta:
-  layout: splitter
-</route>

@@ -2,7 +2,7 @@
 import type { NavigationMenuItem } from '~/components/ui/navigation-menu/navigation-menu-item.props'
 import { SplitterGroup, SplitterPanel, SplitterResizeHandle } from 'reka-ui'
 import UserMenu from '~/modules/account/components/user-menu.vue'
-import { useSplitterLayoutStyle } from './splitter.style'
+import { useWithSidebarLayoutStyle } from './with-sidebar.style'
 
 const DEFAULT_SIDEBAR_SIZE = 240
 const MIN_SIDEBAR_SIZE = 200
@@ -34,7 +34,7 @@ const items = computed<NavigationMenuItem[]>(() =>
 )
 
 const ui = computed(() =>
-  useSplitterLayoutStyle({
+  useWithSidebarLayoutStyle({
     collapsed: isCollapsed.value,
   }),
 )

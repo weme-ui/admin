@@ -4,7 +4,10 @@
   <div>Sessions</div>
 </template>
 
-<route lang="yaml">
-meta:
-  layout: splitter
-</route>
+<route>
+  {
+    "meta": {
+      "layout": "with-sidebar"
+    }
+  }
+  </route>

@@ -68,6 +68,8 @@ const MODULE_ACTIVITY_ORDER = {
 const DEFAULT_MODULE_ICON = 'mingcute:classify-3-line'
 const DEFAULT_MODULE_ACTIVE_ICON = 'mingcute:classify-3-fill'
 
+const DEFAULT_SETTINGS_LAYOUT = 'with-sidebar'
+
 /**
  * 模块注册表
  */
@@ -391,7 +393,7 @@ export class ModuleRegistry {
               name: makeMenuPath(child.id, 'page'),
               path: child.id.replace(group.id + '.', ''),
               meta: {
-                layout: 'splitter',
+                layout: DEFAULT_SETTINGS_LAYOUT,
               },
               component: this.settingsViewMap.get(child.id)!,
             })

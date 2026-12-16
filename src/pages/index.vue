@@ -3,8 +3,3 @@
     <div>Building</div>
   </PageContainer>
 </template>
-
-<route lang="yaml">
-meta:
-  layout: default
-</route>

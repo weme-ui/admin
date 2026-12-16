@@ -4,7 +4,10 @@
   <div>Info</div>
 </template>
 
-<route lang="yaml">
-meta:
-  layout: splitter
+<route>
+{
+  "meta": {
+    "layout": "with-sidebar"
+  }
+}
 </route>
