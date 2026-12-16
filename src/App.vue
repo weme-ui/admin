@@ -16,17 +16,17 @@ body {
 /**
  * Transitions for layout content
  */
-.content-enter-active,
-.content-leave-active {
+.page-enter-active,
+.page-leave-active {
   transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
+    opacity 0.1s ease,
+    transform 0.15s ease;
 }
-.content-enter-from {
+.page-enter-from {
   opacity: 0;
   transform: translateX(10px);
 }
-.content-leave-to {
+.page-leave-to {
   opacity: 0;
   transform: translateX(-10px);
 }

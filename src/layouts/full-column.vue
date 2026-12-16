@@ -12,7 +12,7 @@ const { user } = useAuthUser()
       </template>
 
       <RouterView v-slot="{ Component, route }">
-        <Transition name="content" mode="out-in">
+        <Transition name="page" mode="out-in">
           <Component :is="Component" :key="route.path" />
         </Transition>
       </RouterView>

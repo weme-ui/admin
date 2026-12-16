@@ -74,7 +74,7 @@ const ui = useLayoutContentStyle()
       </div>
     </header>
 
-    <UiScrollArea :scroll-hide-delay="450" :class="ui.content()">
+    <UiScrollArea type="scroll" :class="ui.content()">
       <slot />
     </UiScrollArea>
   </main>

@@ -84,7 +84,7 @@ function toggleSidebar() {
           </template>
 
           <RouterView v-slot="{ Component, route }">
-            <Transition name="content" mode="out-in">
+            <Transition name="page" mode="out-in">
               <Component :is="Component" :key="route.path" />
             </Transition>
           </RouterView>
@@ -93,3 +93,17 @@ function toggleSidebar() {
     </SplitterGroup>
   </LayoutFrame>
 </template>
+
+<style>
+.sidebar-view {
+  background:
+    linear-gradient(var(--neutral-2), var(--neutral-2)) padding-box,
+    linear-gradient(
+        135deg,
+        var(--border-elevated) 0%,
+        var(--border) 45%,
+        var(--border-elevated) 100%
+      )
+      border-box;
+}
+</style>
