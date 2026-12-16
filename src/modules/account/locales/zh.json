@@ -1,0 +1,18 @@
+{
+  "account": {
+    "name": "账号",
+    "description": "个人账号",
+    "general": {
+      "label": "通用",
+      "profile": "个人信息",
+      "notification": "消息通知",
+      "appearance": "外观设置"
+    },
+    "access": {
+      "label": "访问",
+      "security": "密码安全",
+      "sessions": "登录记录"
+    },
+    "logout": "退出登录"
+  }
+}

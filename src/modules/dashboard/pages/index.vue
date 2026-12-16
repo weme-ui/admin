@@ -7,3 +7,8 @@ import Container from '../components/container.vue'
     <div>Dashboard</div>
   </Container>
 </template>
+
+<route lang="yaml">
+meta:
+  layout: full-column
+</route>

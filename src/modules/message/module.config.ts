@@ -1,10 +1,10 @@
 export default defineModule({
   id: 'message',
+  activity: 'bottom',
   name: 'message.name',
   description: 'message.description',
   icon: 'mingcute:chat-4-line',
   activeIcon: 'mingcute:chat-4-fill',
-  slot: 'bottom',
   menus: [
     {
       id: 'inbox',

@@ -1,0 +1,18 @@
+{
+  "account": {
+    "name": "Account",
+    "description": "Account management",
+    "general": {
+      "label": "General",
+      "profile": "Profile",
+      "notification": "Notification",
+      "appearance": "Appearance"
+    },
+    "access": {
+      "label": "Access",
+      "security": "Security",
+      "sessions": "Sessions"
+    },
+    "logout": "Logout"
+  }
+}

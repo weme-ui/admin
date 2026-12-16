@@ -1,6 +1,6 @@
 export default defineModule({
   id: 'app',
-  slot: 'bottom',
+  activity: 'bottom',
   name: 'app.name',
   description: 'app.description',
   icon: 'mingcute:device-line',

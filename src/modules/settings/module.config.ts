@@ -1,10 +1,10 @@
 export default defineModule({
   id: 'settings',
+  activity: 'bottom',
   name: 'settings.name',
   description: 'settings.description',
   icon: 'mingcute:settings-1-line',
   activeIcon: 'mingcute:settings-1-fill',
-  slot: 'bottom',
   sort: 99,
   menus: [
     {
