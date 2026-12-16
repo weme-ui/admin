@@ -2,9 +2,9 @@
   "lang": "简体中文",
   "common": {
     "space": {
-      "tooltip": "切换工作区",
-      "internal": {
-        "main": "默认空间"
+      "main": "默认空间",
+      "actions": {
+        "switch": "切换工作区"
       }
     },
     "actions": {

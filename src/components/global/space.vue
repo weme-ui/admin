@@ -32,7 +32,7 @@ function handleSelect(spaceId: string) {
 <template>
   <UiPopover :content="{ side: 'right' }" :ui="{ content: ui.content() }">
     <template #default="{ open }">
-      <UiTooltip :content="t('common.space.tooltip')" side="right" as-child>
+      <UiTooltip :content="t('common.space.actions.switch')" side="right" as-child>
         <button
           :data-active="toBoolDataAttrValue(open)"
           :class="ui.trigger()"

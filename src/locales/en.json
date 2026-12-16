@@ -2,9 +2,9 @@
   "lang": "English",
   "common": {
     "space": {
-      "tooltip": "Switch space",
-      "internal": {
-        "main": "Default space"
+      "main": "Default space",
+      "actions": {
+        "switch": "Switch space"
       }
     },
     "actions": {
