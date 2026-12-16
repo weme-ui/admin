@@ -62,7 +62,7 @@ const plugins = vitePlugins(
 
   // https://github.com/JohnCampionJr/vite-plugin-vue-layouts
   Layouts({
-    pagesDirs: ['src/pages', 'src/modules/**/pages'],
+    pagesDirs: ['src/pages', 'src/modules/**/pages', 'src/modules/**/settings/**'],
   }),
 
   // https://github.com/antfu/unplugin-auto-import
@@ -119,7 +119,6 @@ const plugins = vitePlugins(
       resolve(dirname(fileURLToPath(import.meta.url)), 'src/modules/**/locales/**'),
     ],
     module: 'petite-vue-i18n',
-    treeShaking: true,
   }),
 
   // https://github.com/unplugin/unplugin-icons
