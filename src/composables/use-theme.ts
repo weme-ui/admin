@@ -37,10 +37,10 @@ interface UseThemeReturn {
 
 const DEFAULT_CONTEXT: ThemeContext = {
   theme: 'default',
-  radius: 'default',
-  scaling: 'default',
-  accent: 'default',
-  neutral: 'default',
+  radius: 'md',
+  scaling: '100%',
+  accent: 'puerto',
+  neutral: 'iron',
 }
 const DEFAULT_APPEARANCE: ThemeModeValue = 'auto'
 
