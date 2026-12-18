@@ -1,6 +1,6 @@
 import type {
   ThemeAccentValue,
-  ThemeAppearanceValue,
+  ThemeModeValue,
   ThemeNeutralValue,
   ThemeRadiusValue,
   ThemeScalingValue,
@@ -9,7 +9,7 @@ import type {
 
 export interface ThemeProviderProps {
   name?: ThemeValue
-  appearance?: ThemeAppearanceValue
+  appearance?: ThemeModeValue
   radius?: ThemeRadiusValue
   scaling?: ThemeScalingValue
   accent?: ThemeAccentValue

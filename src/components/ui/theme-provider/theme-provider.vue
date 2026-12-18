@@ -8,28 +8,42 @@ defineOptions({
 })
 
 const props = defineProps<ThemeProviderProps>()
-const { preferences, appearance } = useTheme()
+
+const {
+  theme,
+  radius,
+  scaling,
+  accent,
+  neutral,
+  appearance,
+  setTheme,
+  setRadius,
+  setScaling,
+  setAccent,
+  setNeutral,
+  setAppearance,
+} = useTheme()
 
 watch(
   () => ({ ...props }),
   (updated, val) => {
     if (updated.name !== val?.name) {
-      preferences.value.theme = updated.name ?? 'default'
+      setTheme(updated.name ?? 'default')
     }
     if (updated.appearance !== val?.appearance) {
-      appearance.value = updated.appearance ?? 'auto'
+      setAppearance(updated.appearance ?? 'auto')
     }
     if (updated.radius !== val?.radius) {
-      preferences.value.radius = updated.radius ?? 'default'
+      setRadius(updated.radius ?? 'default')
     }
     if (updated.scaling !== val?.scaling) {
-      preferences.value.scaling = updated.scaling ?? 'default'
+      setScaling(updated.scaling ?? 'default')
     }
     if (updated.accent !== val?.accent) {
-      preferences.value.accent = updated.accent ?? 'default'
+      setAccent(updated.accent ?? 'default')
     }
     if (updated.neutral !== val?.neutral) {
-      preferences.value.neutral = updated.neutral ?? 'default'
+      setNeutral(updated.neutral ?? 'default')
     }
   },
 )
@@ -37,23 +51,25 @@ watch(
 const html = document.documentElement
 
 watchEffect(() => {
-  if (appearance.value !== 'auto') {
+  if (appearance.value === 'auto') {
+    html.classList.toggle('dark', window.matchMedia('(prefers-color-scheme: dark)').matches)
+  } else {
     html.classList.toggle('dark', appearance.value === 'dark')
   }
 
-  html.setAttribute('data-theme', preferences.value.theme)
-  html.setAttribute('data-radius', preferences.value.radius)
-  html.setAttribute('data-scaling', preferences.value.scaling)
+  html.setAttribute('data-theme', theme.value)
+  html.setAttribute('data-radius', radius.value)
+  html.setAttribute('data-scaling', scaling.value)
 
-  if (preferences.value.accent && preferences.value.accent !== 'default') {
+  if (accent.value && accent.value !== 'default') {
     for (let i = 1; i <= 12; i++) {
-      html.style.setProperty(`--custom-accent-${i}`, `var(--${preferences.value.accent}-${i})`)
+      html.style.setProperty(`--custom-accent-${i}`, `var(--${accent.value}-${i})`)
     }
   }
 
-  if (preferences.value.neutral && preferences.value.neutral !== 'default') {
+  if (neutral.value && neutral.value !== 'default') {
     for (let i = 1; i <= 12; i++) {
-      html.style.setProperty(`--custom-neutral-${i}`, `var(--${preferences.value.neutral}-${i})`)
+      html.style.setProperty(`--custom-neutral-${i}`, `var(--${neutral.value}-${i})`)
     }
   }
 })

@@ -44,5 +44,6 @@
 
   // For i18n-ally
   "i18n-ally.localesPaths": ["src/locales", "src/modules/**/locales"],
-  "i18n-ally.sourceLanguage": "zh"
+  "i18n-ally.sourceLanguage": "zh",
+  "i18n-ally.keystyle": "nested"
 }

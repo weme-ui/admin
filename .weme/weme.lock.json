@@ -152,7 +152,6 @@
       "name": "button",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -179,7 +178,8 @@
           "source": "src/components/button/README.md",
           "dest": "src/components/ui/button/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "button-group",
@@ -236,6 +236,29 @@
         }
       ],
       "prefix": "ui"
+    },
+    {
+      "name": "color-swatch-picker",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "prefix": "ui",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/color-swatch-picker/color-swatch-picker.vue",
+          "dest": "src/components/ui/color-swatch-picker/color-swatch-picker.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/color-swatch-picker/color-swatch-picker.style.ts",
+          "dest": "src/components/ui/color-swatch-picker/color-swatch-picker.style.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/color-swatch-picker/color-swatch-picker.props.ts",
+          "dest": "src/components/ui/color-swatch-picker/color-swatch-picker.props.ts"
+        }
+      ]
     },
     {
       "name": "config-provider",
@@ -528,6 +551,34 @@
       "prefix": "ui"
     },
     {
+      "name": "radio-group",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/radio-group/radio-group.vue",
+          "dest": "src/components/ui/radio-group/radio-group.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/radio-group/radio-group.props.ts",
+          "dest": "src/components/ui/radio-group/radio-group.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/radio-group/radio-group.style.ts",
+          "dest": "src/components/ui/radio-group/radio-group.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/radio-group/README.md",
+          "dest": "src/components/ui/radio-group/README.md"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
       "name": "scroll-area",
       "type": "component",
       "registry": "weme-ui/slim",
@@ -556,6 +607,62 @@
       "prefix": "ui"
     },
     {
+      "name": "select",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/select/select.vue",
+          "dest": "src/components/ui/select/select.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/select/select.props.ts",
+          "dest": "src/components/ui/select/select.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/select/select.style.ts",
+          "dest": "src/components/ui/select/select.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/select/README.md",
+          "dest": "src/components/ui/select/README.md"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "separator",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/separator/separator.vue",
+          "dest": "src/components/ui/separator/separator.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/separator/separator.props.ts",
+          "dest": "src/components/ui/separator/separator.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/separator/separator.style.ts",
+          "dest": "src/components/ui/separator/separator.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/separator/README.md",
+          "dest": "src/components/ui/separator/README.md"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
       "name": "theme-provider",
       "type": "component",
       "registry": "weme-ui/slim",
@@ -577,7 +684,6 @@
       "name": "toast",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -629,7 +735,8 @@
           "source": "src/components/toast/README.md",
           "dest": "src/components/ui/toast/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "tooltip",
@@ -658,6 +765,57 @@
         }
       ],
       "prefix": "ui"
+    },
+    {
+      "name": "use-form-field-context",
+      "type": "composable",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/composables/use-form-field-context.ts",
+          "dest": "src/composables/use-form-field-context.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/composables/use-form-field-context.md",
+          "dest": "src/composables/use-form-field-context.md"
+        }
+      ]
+    },
+    {
+      "name": "use-group-items",
+      "type": "composable",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/composables/use-group-items.ts",
+          "dest": "src/composables/use-group-items.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/composables/use-group-items.md",
+          "dest": "src/composables/use-group-items.md"
+        }
+      ]
+    },
+    {
+      "name": "use-popover-content",
+      "type": "composable",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/composables/use-popover-content.ts",
+          "dest": "src/composables/use-popover-content.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/composables/use-popover-content.md",
+          "dest": "src/composables/use-popover-content.md"
+        }
+      ]
     },
     {
       "name": "use-theme",

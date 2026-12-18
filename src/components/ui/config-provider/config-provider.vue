@@ -10,12 +10,14 @@ const props = withDefaults(defineProps<ConfigProviderProps>(), {
   useId: () => useId(),
 })
 
-const delegated = reactivePick(props, 'dir', 'locale', 'nonce', 'scrollBody', 'teleportTo', 'useId')
+const delegated = reactivePick(props, 'dir', 'nonce', 'scrollBody', 'teleportTo', 'useId')
 const tooltipProps = toRef(() => props.tooltip)
+
+const { locale } = useLocale()
 </script>
 
 <template>
-  <ConfigProvider v-bind="delegated">
+  <ConfigProvider v-bind="delegated" :locale="locale">
     <TooltipProvider v-bind="tooltipProps">
       <slot />
     </TooltipProvider>
