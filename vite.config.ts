@@ -114,11 +114,15 @@ const plugins = vitePlugins(
 
   // https://github.com/intlify/vue-i18n
   I18n({
+    strictMessage: true,
+    runtimeOnly: true,
+    compositionOnly: true,
+    dropMessageCompiler: true,
+    module: 'petite-vue-i18n',
     include: [
       resolve(dirname(fileURLToPath(import.meta.url)), 'src/locales/**'),
       resolve(dirname(fileURLToPath(import.meta.url)), 'src/modules/**/locales/**'),
     ],
-    module: 'petite-vue-i18n',
   }),
 
   // https://github.com/unplugin/unplugin-icons
