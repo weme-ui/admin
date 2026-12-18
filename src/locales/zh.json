@@ -11,7 +11,9 @@
       }
     },
     "actions": {
-      "back": "返 回"
+      "back": "返 回",
+      "cancel": "取 消",
+      "confirm": "确 认"
     }
   },
   "error": {
