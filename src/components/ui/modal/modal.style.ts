@@ -11,8 +11,9 @@ export const useModalStyle = createVariants({
     headerTitle: 'text-highlighted font-semibold',
     headerDescription: 'text-subtle',
     content: 'relative flex-1',
-    footer: 'flex items-center justify-end gap-2 b-t b-t-border bg-modal-footer rounded-b-inherit',
-    overlay: 'fixed inset-0 z-overlay bg-black/10 pointer-events-auto backdrop-blur-3xl',
+    footer:
+      'flex items-center justify-end gap-2 b-t b-t-border-elevated bg-modal-footer rounded-b-inherit',
+    overlay: 'fixed inset-0 z-overlay bg-black-2/10 pointer-events-auto backdrop-blur-xl',
     close:
       'flex flex-center ml-auto rounded-xl transition-colors hover:(bg-muted text-highlighted)',
   },

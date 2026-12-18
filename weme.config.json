@@ -22,23 +22,28 @@
       "brown",
       "amber",
       "clay",
+      "puerto",
       "green",
       "indigo",
       "violet",
       "crimson",
       "tomato"
     ],
-    "neutralColors": ["covert", "gray", "mauve", "slate", "sage", "olive", "sand"]
+    "neutralColors": ["iron", "covert", "gray", "mauve", "slate", "sage", "olive", "sand"]
   },
   "unocss": {
     "cssVars": {
+      "tooltip": {
+        "background": "neutral.5",
+        "color": "neutral.12"
+      },
       "toast": {
         "width": "20rem"
       },
       "modal": {
         "width": "30rem",
-        "bg": "neutral.1",
-        "footer-bg": "neutral.2"
+        "bg": "neutral.2",
+        "footer-bg": "neutral.3"
       },
       "popover": {
         "bg": "neutral.1"
@@ -52,10 +57,6 @@
         "color": "neutral.3",
         "thumb-color": "neutral.8",
         "thumb-hover-color": "neutral.9"
-      },
-      "tooltip": {
-        "background": "neutral.5",
-        "color": "neutral.12"
       }
     }
   }

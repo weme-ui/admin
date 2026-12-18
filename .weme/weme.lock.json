@@ -241,7 +241,6 @@
       "name": "color-swatch-picker",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -258,7 +257,8 @@
           "source": "src/components/color-swatch-picker/color-swatch-picker.props.ts",
           "dest": "src/components/ui/color-swatch-picker/color-swatch-picker.props.ts"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "config-provider",
@@ -340,10 +340,60 @@
       "prefix": "ui"
     },
     {
-      "name": "icon",
+      "name": "form",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/form/form.vue",
+          "dest": "src/components/ui/form/form.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/form/form.props.ts",
+          "dest": "src/components/ui/form/form.props.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/form/README.md",
+          "dest": "src/components/ui/form/README.md"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "form-field",
       "type": "component",
       "registry": "weme-ui/slim",
       "prefix": "ui",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/form-field/form-field.vue",
+          "dest": "src/components/ui/form-field/form-field.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/form-field/form-field.props.ts",
+          "dest": "src/components/ui/form-field/form-field.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/form-field/form-field.style.ts",
+          "dest": "src/components/ui/form-field/form-field.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/form-field/README.md",
+          "dest": "src/components/ui/form-field/README.md"
+        }
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "component",
+      "registry": "weme-ui/slim",
       "files": [
         {
           "kind": "file",
@@ -360,7 +410,8 @@
           "source": "src/components/icon/README.md",
           "dest": "src/components/ui/icon/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "icon-tile",
@@ -386,6 +437,34 @@
           "kind": "doc",
           "source": "src/components/icon-tile/README.md",
           "dest": "src/components/ui/icon-tile/README.md"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "input",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/input/input.vue",
+          "dest": "src/components/ui/input/input.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/input/input.props.ts",
+          "dest": "src/components/ui/input/input.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/input/input.style.ts",
+          "dest": "src/components/ui/input/input.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/input/README.md",
+          "dest": "src/components/ui/input/README.md"
         }
       ],
       "prefix": "ui"
@@ -523,6 +602,34 @@
           "kind": "doc",
           "source": "src/components/navigation-menu/README.md",
           "dest": "src/components/ui/navigation-menu/README.md"
+        }
+      ],
+      "prefix": "ui"
+    },
+    {
+      "name": "password-input",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/password-input/password-input.vue",
+          "dest": "src/components/ui/password-input/password-input.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/password-input/password-input.props.ts",
+          "dest": "src/components/ui/password-input/password-input.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/password-input/password-input.style.ts",
+          "dest": "src/components/ui/password-input/password-input.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/password-input/README.md",
+          "dest": "src/components/ui/password-input/README.md"
         }
       ],
       "prefix": "ui"
@@ -765,6 +872,23 @@
         }
       ],
       "prefix": "ui"
+    },
+    {
+      "name": "use-form-context",
+      "type": "composable",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/composables/use-form-context.ts",
+          "dest": "src/composables/use-form-context.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/composables/use-form-context.md",
+          "dest": "src/composables/use-form-context.md"
+        }
+      ]
     },
     {
       "name": "use-form-field-context",
