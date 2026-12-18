@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { useElementSize } from '@vueuse/core'
+import { useForwardExpose } from 'reka-ui'
 import { BreadcrumbItem } from '../ui/breadcrumb/breadcrumb.props'
 import { useLayoutContentStyle } from './content.style'
 
@@ -34,6 +36,18 @@ const breadcrumbs = computed(() => {
 })
 
 const ui = useLayoutContentStyle()
+
+const { forwardRef, currentElement } = useForwardExpose()
+const { width } = useElementSize(currentElement)
+
+const breakpoint = computed<LayoutContentBreakpoint>(() => {
+  if (width.value < 520) return 'mobile'
+  if (width.value < 768) return 'tablet'
+  if (width.value < 1024) return 'laptop'
+  return 'desktop'
+})
+
+provide(LayoutContentBreakpointInjectionKey, breakpoint)
 </script>
 
 <template>
@@ -74,7 +88,7 @@ const ui = useLayoutContentStyle()
       </div>
     </header>
 
-    <UiScrollArea type="scroll" :class="ui.content()">
+    <UiScrollArea :ref="forwardRef" type="scroll" :class="ui.content()">
       <slot />
     </UiScrollArea>
   </main>

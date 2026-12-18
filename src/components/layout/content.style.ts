@@ -9,6 +9,6 @@ export const useLayoutContentStyle = createVariants({
     breadcrumb: 'text-xs',
     breadcrumbIcon: 'size-4',
     extends: 'flex-(~ y-center) gap-2 ml-auto',
-    content: 'h-[calc(100vh-56px)] px-5',
+    content: 'h-[calc(100vh-56px)] px-5 py-2',
   },
 })
