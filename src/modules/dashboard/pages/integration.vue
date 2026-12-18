@@ -8,7 +8,10 @@ import Container from '../components/container.vue'
   </Container>
 </template>
 
-<route lang="yaml">
-meta:
-  layout: full-column
+<route>
+{
+  "meta": {
+    "layout": "full-column"
+  }
+}
 </route>
