@@ -1,5 +1,5 @@
 <template>
-  <UiConfigProvider locale="zh-CN">
+  <UiConfigProvider>
     <UiToastProvider>
       <UiThemeProvider>
         <RouterView />
