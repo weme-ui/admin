@@ -2,6 +2,7 @@
 import type { NavigationMenuItem } from '~/components/ui/navigation-menu/navigation-menu-item.props'
 import { SplitterGroup, SplitterPanel, SplitterResizeHandle } from 'reka-ui'
 import UserMenu from '~/modules/account/components/user-menu.vue'
+import { cn } from '~/utils/styles'
 import { useWithSidebarLayoutStyle } from './with-sidebar.style'
 
 const DEFAULT_SIDEBAR_SIZE = 240
@@ -63,7 +64,7 @@ function toggleSidebar() {
         @collapse="isCollapsed = true"
         @expand="isCollapsed = false"
       >
-        <div :class="ui.sidebarView()">
+        <div :class="cn(ui.sidebarView(), 'sidebar-view')">
           <UiScrollArea class="size-full">
             <UiNavigationMenu
               :active="route.path"
@@ -97,7 +98,11 @@ function toggleSidebar() {
 <style>
 .sidebar-view {
   background:
-    linear-gradient(var(--neutral-2), var(--neutral-2)) padding-box,
+    linear-gradient(
+        color-mix(in oklab, var(--neutral-2) 85%, transparent),
+        color-mix(in oklab, var(--neutral-2) 85%, transparent)
+      )
+      padding-box,
     linear-gradient(
         135deg,
         var(--border-elevated) 0%,
