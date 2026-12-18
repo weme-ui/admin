@@ -1,0 +1,20 @@
+import { createVariants } from '~/utils/styles'
+
+export const useSettingsItemStyle = createVariants({
+  slots: {
+    root: 'flex flex-y-center gap-4 px-4 py-3',
+    icon: 'rounded-md bg-neutral-2',
+    header: 'flex flex-col flex-1 gap-1 select-none',
+    label: 'text-(sm highlighted) font-medium',
+    description: 'text-(xs muted)',
+    content: 'flex-(~ center) pr-2',
+  },
+
+  variants: {
+    linkable: {
+      true: {
+        root: 'transition-colors hover:bg-neutral-3/80 active:bg-neutral-3',
+      },
+    },
+  },
+})
