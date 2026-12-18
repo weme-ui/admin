@@ -5,7 +5,7 @@ export const useSettingsSectionStyle = createVariants({
     root: 'mx-auto py-6 flex flex-col',
     header: 'relative flex flex-col gap-1 pb-4',
     title: 'text-(2xl highlighted) font-medium',
-    description: 'text-(xs subtle)',
+    description: 'text-(sm subtle)',
     actions: 'absolute right-0 bottom-3',
     content: 'flex flex-col',
   },
