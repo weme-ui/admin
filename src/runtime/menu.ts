@@ -93,7 +93,7 @@ export function makeMenuId(menuId: string, parentId?: string): string {
  * @returns 模块菜单类型
  */
 export function makeMenuType(menuId: string, children?: ModuleMenuOptions[]): MenuType {
-  if (menuId === MENU_TYPE.INDEX) {
+  if (menuId.endsWith(MENU_TYPE.INDEX)) {
     return MENU_TYPE.INDEX
   } else if (menuId.startsWith('#')) {
     return MENU_TYPE.ACTION

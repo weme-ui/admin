@@ -273,7 +273,7 @@ export class ModuleRegistry {
    */
   private prepareMenu(module: ModuleDescriptor, options: ModuleMenuOptions, parentId: string) {
     const menuId = makeMenuId(options.id, parentId)
-    const menuType = makeMenuType(menuId, options.children)
+    const menuType = options.type ?? makeMenuType(menuId, options.children)
     const menuPath = makeMenuPath(menuId, menuType)
 
     const menu: MenuDescriptor = {
