@@ -33,6 +33,12 @@
   },
   "unocss": {
     "cssVars": {
+      "password-strength": {
+        "too-weak-color": "error.9",
+        "weak-color": "error.7",
+        "medium-color": "success.7",
+        "strong-color": "success.9"
+      },
       "tooltip": {
         "background": "neutral.5",
         "color": "neutral.12"
