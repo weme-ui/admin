@@ -66,11 +66,12 @@ const scalingOptions = computed<SelectItems>(() => [
     :title="t('account.general.appearance.name')"
     :description="t('account.general.appearance.description')"
   >
-    <SettingsGroup :title="t('account.general.appearance.theme.name')">
-      <SettingsItem
+    <Card :caption="t('account.general.appearance.theme.name')">
+      <Item
         icon="mingcute:contrast-line"
         :label="t('account.general.appearance.theme.mode.name')"
         :description="t('account.general.appearance.theme.mode.description')"
+        underline
       >
         <UiSelect
           class="min-w-40"
@@ -78,14 +79,13 @@ const scalingOptions = computed<SelectItems>(() => [
           :items="appearanceOptions"
           @change="(value) => setAppearance(value as ThemeModeValue)"
         />
-      </SettingsItem>
+      </Item>
 
-      <SettingsSeparator />
-
-      <SettingsItem
+      <Item
         icon="mingcute:palette-line"
         :label="t('account.general.appearance.theme.color.name')"
         :description="t('account.general.appearance.theme.color.description')"
+        underline
       >
         <UiColorSwatchPicker
           size="sm"
@@ -93,11 +93,9 @@ const scalingOptions = computed<SelectItems>(() => [
           :colors="accentColors"
           @change="(value) => setAccent(value as ThemeAccentValue)"
         />
-      </SettingsItem>
+      </Item>
 
-      <SettingsSeparator />
-
-      <SettingsItem
+      <Item
         icon="mingcute:text-color-line"
         :label="t('account.general.appearance.theme.text.name')"
         :description="t('account.general.appearance.theme.text.description')"
@@ -108,14 +106,15 @@ const scalingOptions = computed<SelectItems>(() => [
           :colors="neutralColors"
           @change="(value) => setNeutral(value as ThemeNeutralValue)"
         />
-      </SettingsItem>
-    </SettingsGroup>
+      </Item>
+    </Card>
 
-    <SettingsGroup :title="t('account.general.appearance.style.name')">
-      <SettingsItem
+    <Card :caption="t('account.general.appearance.style.name')">
+      <Item
         icon="mingcute:border-radius-line"
         :label="t('account.general.appearance.style.radius.name')"
         :description="t('account.general.appearance.style.radius.description')"
+        underline
       >
         <UiSelect
           class="min-w-40"
@@ -123,11 +122,9 @@ const scalingOptions = computed<SelectItems>(() => [
           :items="radiusOptions"
           @change="(value) => setRadius(value as ThemeRadiusValue)"
         />
-      </SettingsItem>
+      </Item>
 
-      <SettingsSeparator />
-
-      <SettingsItem
+      <Item
         icon="mingcute:aspect-ratio-line"
         :label="t('account.general.appearance.style.scaling.name')"
         :description="t('account.general.appearance.style.scaling.description')"
@@ -138,14 +135,15 @@ const scalingOptions = computed<SelectItems>(() => [
           :items="scalingOptions"
           @change="(value) => setScaling(value as ThemeScalingValue)"
         />
-      </SettingsItem>
-    </SettingsGroup>
+      </Item>
+    </Card>
 
-    <SettingsGroup :title="t('account.general.appearance.locale.name')">
-      <SettingsItem
+    <Card :caption="t('account.general.appearance.locale.name')">
+      <Item
         icon="mingcute:translate-2-line"
         :label="t('account.general.appearance.locale.language.name')"
         :description="t('account.general.appearance.locale.language.description')"
+        underline
       >
         <UiSelect
           class="min-w-40"
@@ -153,38 +151,34 @@ const scalingOptions = computed<SelectItems>(() => [
           :items="localeOptions"
           @change="(value) => setLocale(value as LocaleValue)"
         />
-      </SettingsItem>
+      </Item>
 
-      <SettingsSeparator />
-
-      <SettingsItem
+      <Item
         icon="mingcute:time-line"
         :label="t('account.general.appearance.locale.timezone.name')"
         :description="t('account.general.appearance.locale.timezone.description')"
+        underline
       >
         <span class="text-xs">待实现</span>
-      </SettingsItem>
+      </Item>
 
-      <SettingsSeparator />
-
-      <SettingsItem
+      <Item
         icon="mingcute:hours-line"
         :label="t('account.general.appearance.locale.date.name')"
         :description="t('account.general.appearance.locale.date.description')"
+        underline
       >
         <span class="text-xs">待实现</span>
-      </SettingsItem>
+      </Item>
 
-      <SettingsSeparator />
-
-      <SettingsItem
+      <Item
         icon="mingcute:binary-line"
         :label="t('account.general.appearance.locale.number.name')"
         :description="t('account.general.appearance.locale.number.description')"
       >
         <span class="text-xs">待实现</span>
-      </SettingsItem>
-    </SettingsGroup>
+      </Item>
+    </Card>
   </SettingsSection>
 </template>
 

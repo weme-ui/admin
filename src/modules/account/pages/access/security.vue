@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import ChangePassword from '~/modules/account/components/change-password.vue'
+import { useToggle } from '@vueuse/core'
+import ChangePassword from '../../components/security/change-password.vue'
 
 const { t } = useI18n()
+
+const showChangePassword = ref(false)
+const toggleShowChangePassword = useToggle(showChangePassword)
 </script>
 
 <template>
@@ -9,14 +13,15 @@ const { t } = useI18n()
     :title="t('account.access.security.name')"
     :description="t('account.access.security.description')"
   >
-    <SettingsGroup
-      :title="t('account.access.security.methods.name')"
-      :description="t('account.access.security.methods.description')"
+    <Card
+      :caption="t('account.access.security.methods.name')"
+      :summary="t('account.access.security.methods.description')"
     >
-      <SettingsItem
+      <Item
         icon="mingcute:mail-line"
         :label="t('account.access.security.email.name')"
         :description="t('account.access.security.email.description')"
+        underline
       >
         <UiButton
           :label="t('account.access.security.email.bind')"
@@ -24,14 +29,13 @@ const { t } = useI18n()
           variant="soft"
           size="sm"
         />
-      </SettingsItem>
+      </Item>
 
-      <SettingsSeparator />
-
-      <SettingsItem
+      <Item
         icon="mingcute:cellphone-line"
         :label="t('account.access.security.phone.name')"
         :description="t('account.access.security.phone.description')"
+        underline
       >
         <UiButton
           :label="t('account.access.security.phone.bind')"
@@ -39,28 +43,33 @@ const { t } = useI18n()
           variant="soft"
           size="sm"
         />
-      </SettingsItem>
+      </Item>
 
-      <SettingsSeparator />
-
-      <SettingsItem
+      <Item
         icon="mingcute:lock-line"
         :label="t('account.access.security.password.name')"
         :description="t('account.access.security.password.description')"
+        :expand="showChangePassword"
+        underline
       >
-        <ChangePassword>
-          <UiButton
-            :label="t('account.access.security.password.change.name')"
-            icon="mingcute:refresh-2-line"
-            variant="soft"
-            size="sm"
-          />
-        </ChangePassword>
-      </SettingsItem>
+        <UiButton
+          :label="
+            showChangePassword
+              ? t('common.actions.hide')
+              : t('account.access.security.password.change.name')
+          "
+          :icon="showChangePassword ? 'mingcute:eye-off-line' : 'mingcute:refresh-2-line'"
+          variant="soft"
+          size="sm"
+          @click="toggleShowChangePassword()"
+        />
 
-      <SettingsSeparator />
+        <template #expand>
+          <ChangePassword />
+        </template>
+      </Item>
 
-      <SettingsItem
+      <Item
         icon="mingcute:scan-line"
         :label="t('account.access.security.wechat.name')"
         :description="t('account.access.security.wechat.description')"
@@ -71,8 +80,8 @@ const { t } = useI18n()
           variant="soft"
           size="sm"
         />
-      </SettingsItem>
-    </SettingsGroup>
+      </Item>
+    </Card>
   </SettingsSection>
 </template>
 

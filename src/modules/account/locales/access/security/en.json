@@ -31,6 +31,12 @@
               "name": "New Password",
               "required": "Please enter new password",
               "minLength": "New password must be at least 8 characters"
+            },
+            "confirmPassword": {
+              "name": "Confirm Password",
+              "required": "Please confirm password",
+              "minLength": "Confirm password must be at least 8 characters",
+              "match": "Password does not match"
             }
           }
         },
