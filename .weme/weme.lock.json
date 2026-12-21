@@ -366,7 +366,6 @@
       "name": "form-field",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -388,12 +387,14 @@
           "source": "src/components/form-field/README.md",
           "dest": "src/components/ui/form-field/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "icon",
       "type": "component",
       "registry": "weme-ui/slim",
+      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -410,8 +411,7 @@
           "source": "src/components/icon/README.md",
           "dest": "src/components/ui/icon/README.md"
         }
-      ],
-      "prefix": "ui"
+      ]
     },
     {
       "name": "icon-tile",
@@ -768,6 +768,34 @@
         }
       ],
       "prefix": "ui"
+    },
+    {
+      "name": "switch",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "prefix": "ui",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/switch/switch.vue",
+          "dest": "src/components/ui/switch/switch.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/switch/switch.props.ts",
+          "dest": "src/components/ui/switch/switch.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/switch/switch.style.ts",
+          "dest": "src/components/ui/switch/switch.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/switch/README.md",
+          "dest": "src/components/ui/switch/README.md"
+        }
+      ]
     },
     {
       "name": "theme-provider",
