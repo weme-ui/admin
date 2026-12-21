@@ -94,9 +94,9 @@ const motion = computed(() => {
 
     default:
       return {
-        initial: { opacity: 0, top: '55%', scale: 0.9 },
+        initial: { opacity: 0, top: '50%', scale: 0.9 },
         animate: { opacity: 1, top: '50%', scale: 1 },
-        exit: { opacity: 0, top: '55%', scale: 0.9 },
+        exit: { opacity: 0, top: '50%', scale: 0.9 },
       }
   }
 })
