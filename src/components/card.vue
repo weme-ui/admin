@@ -53,9 +53,7 @@ const ui = useCardStyle()
           </slot>
         </div>
 
-        <div :class="cn(ui.content(), props.ui?.content)">
-          <slot />
-        </div>
+        <slot />
       </slot>
     </div>
   </div>

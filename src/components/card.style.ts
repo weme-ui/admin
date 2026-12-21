@@ -12,7 +12,6 @@ export const useCardStyle = createVariants({
     header: 'flex flex-col px-4 py-3',
     title: 'text-sm font-medium',
     description: 'text-(xs muted)',
-    content: '',
   },
 })
 
