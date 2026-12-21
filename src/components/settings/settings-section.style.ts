@@ -7,7 +7,7 @@ export const useSettingsSectionStyle = createVariants({
     title: 'text-(2xl highlighted) font-medium',
     description: 'text-(sm subtle)',
     actions: 'absolute right-0 bottom-3',
-    content: 'flex flex-col',
+    content: 'flex flex-col gap-12 py-8',
   },
 
   variants: {
