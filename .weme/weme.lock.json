@@ -47,6 +47,34 @@
       "prefix": "ui"
     },
     {
+      "name": "alert",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "prefix": "ui",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/alert/alert.vue",
+          "dest": "src/components/ui/alert/alert.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/alert/alert.props.ts",
+          "dest": "src/components/ui/alert/alert.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/alert/alert.style.ts",
+          "dest": "src/components/ui/alert/alert.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/alert/README.md",
+          "dest": "src/components/ui/alert/README.md"
+        }
+      ]
+    },
+    {
       "name": "animated-toggle-icon",
       "type": "component",
       "registry": "weme-ui/slim",
@@ -394,6 +422,7 @@
       "name": "icon",
       "type": "component",
       "registry": "weme-ui/slim",
+      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -410,8 +439,7 @@
           "source": "src/components/icon/README.md",
           "dest": "src/components/ui/icon/README.md"
         }
-      ],
-      "prefix": "ui"
+      ]
     },
     {
       "name": "icon-tile",
@@ -506,6 +534,7 @@
       "name": "link-overlay",
       "type": "component",
       "registry": "weme-ui/slim",
+      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -527,8 +556,7 @@
           "source": "src/components/link-overlay/README.md",
           "dest": "src/components/ui/link-overlay/README.md"
         }
-      ],
-      "prefix": "ui"
+      ]
     },
     {
       "name": "modal",
@@ -638,7 +666,6 @@
       "name": "password-strength",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -660,7 +687,8 @@
           "source": "src/components/password-strength/README.md",
           "dest": "src/components/ui/password-strength/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "popover",
