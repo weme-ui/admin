@@ -30,4 +30,24 @@ body {
   opacity: 0;
   transform: translateX(-10px);
 }
+
+/**
+ * Gradient border
+ */
+.gradient-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(
+        color-mix(in oklab, var(--neutral-2) 85%, transparent),
+        color-mix(in oklab, var(--neutral-2) 85%, transparent)
+      )
+      padding-box,
+    linear-gradient(
+        135deg,
+        var(--border-elevated) 0%,
+        var(--border) 45%,
+        var(--border-elevated) 100%
+      )
+      border-box;
+}
 </style>
