@@ -64,7 +64,7 @@ function toggleSidebar() {
         @collapse="isCollapsed = true"
         @expand="isCollapsed = false"
       >
-        <div :class="cn(ui.sidebarView(), 'sidebar-view')">
+        <div :class="cn(ui.sidebarView(), 'gradient-border')">
           <UiScrollArea class="size-full">
             <UiNavigationMenu
               :active="route.path"
@@ -94,21 +94,3 @@ function toggleSidebar() {
     </SplitterGroup>
   </LayoutFrame>
 </template>
-
-<style>
-.sidebar-view {
-  background:
-    linear-gradient(
-        color-mix(in oklab, var(--neutral-2) 85%, transparent),
-        color-mix(in oklab, var(--neutral-2) 85%, transparent)
-      )
-      padding-box,
-    linear-gradient(
-        135deg,
-        var(--border-elevated) 0%,
-        var(--border) 45%,
-        var(--border-elevated) 100%
-      )
-      border-box;
-}
-</style>

@@ -4,7 +4,7 @@ export const useWithSidebarLayoutStyle = createVariants({
   slots: {
     root: 'relative flex-1',
     sidebarPanel: 'py-2',
-    sidebarView: 'relative h-full b b-transparent rounded-lg',
+    sidebarView: 'relative h-full rounded-lg',
     contentPanel: 'flex flex-col gap-3',
     collapseButton:
       'flex flex-center b b-default bg-muted size-6 rounded-full z-raised transition-colors absolute cursor-pointer top-1/2 -translate-y-1/2 left-2 hover:(text-accent b-accent)',
