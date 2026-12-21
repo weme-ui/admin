@@ -2,7 +2,7 @@
 import type { ButtonProps } from './button.props'
 import { useMousePressed } from '@vueuse/core'
 import { Primitive } from 'reka-ui'
-import { computed, ref, toRef, useTemplateRef } from 'vue'
+import { computed, toRef, useTemplateRef } from 'vue'
 import { toBoolAriaValue, toBoolValue } from '~/utils/props'
 import { cn } from '~/utils/styles'
 import Icon from '../icon/icon.vue'
@@ -21,8 +21,7 @@ const props = withDefaults(defineProps<ButtonProps>(), {
 const buttonRef = useTemplateRef<HTMLButtonElement>('buttonRef')
 const { pressed } = useMousePressed({ target: buttonRef })
 
-const loadingState = ref(false)
-const isLoading = toRef(() => !!props.loading || loadingState.value)
+const isLoading = toRef(() => !!props.loading)
 const isDisabled = toRef(() => !!props.disabled || isLoading.value)
 
 const ui = computed(() =>
@@ -36,18 +35,6 @@ const ui = computed(() =>
     unstyled: toBoolValue(props.unstyled),
   }),
 )
-
-async function handleClick(event: MouseEvent) {
-  loadingState.value = true
-
-  const callbacks = Array.isArray(props.onClick) ? props.onClick : [props.onClick]
-
-  try {
-    await Promise.all(callbacks.map((fn) => fn?.(event)))
-  } finally {
-    loadingState.value = false
-  }
-}
 </script>
 
 <template>
@@ -63,7 +50,6 @@ async function handleClick(event: MouseEvent) {
     :tabindex="tabIndex || 0"
     :disabled="isDisabled"
     :class="cn(ui.root(), props.ui?.root, props.class)"
-    @click="handleClick"
   >
     <template v-if="isLoading">
       <slot name="loading-icon" v-bind="{ loadingIcon }">
