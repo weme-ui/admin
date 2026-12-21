@@ -2,7 +2,8 @@
   "account": {
     "general": {
       "profile": {
-        "name": "个人信息"
+        "name": "个人信息",
+        "description": "管理您的个人信息"
       }
     }
   }

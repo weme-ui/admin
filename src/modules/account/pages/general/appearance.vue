@@ -129,8 +129,8 @@ const scalingOptions = computed<SelectItems>(() => [
 
       <SettingsItem
         icon="mingcute:aspect-ratio-line"
-        :label="t('account.general.appearance.style.scale.name')"
-        :description="t('account.general.appearance.style.scale.description')"
+        :label="t('account.general.appearance.style.scaling.name')"
+        :description="t('account.general.appearance.style.scaling.description')"
       >
         <UiSelect
           class="min-w-40"

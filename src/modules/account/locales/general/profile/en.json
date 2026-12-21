@@ -2,7 +2,8 @@
   "account": {
     "general": {
       "profile": {
-        "name": "Profile"
+        "name": "Profile",
+        "description": "Manage your profile information"
       }
     }
   }

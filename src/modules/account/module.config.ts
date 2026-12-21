@@ -17,11 +17,6 @@ export default defineModule({
           icon: 'mingcute:user-1-line',
         },
         {
-          id: 'notification',
-          label: 'account.general.notification.name',
-          icon: 'mingcute:notification-line',
-        },
-        {
           id: 'appearance',
           label: 'account.general.appearance.name',
           icon: 'mingcute:palette-2-line',

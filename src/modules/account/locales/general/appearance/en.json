@@ -58,9 +58,9 @@
             }
           }
         },
-        "scale": {
+        "scaling": {
           "name": "Scale",
-          "description": "Adjust the scale of your application"
+          "description": "Adjust the scaling of your application"
         }
       }
     }

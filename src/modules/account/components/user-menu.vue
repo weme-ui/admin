@@ -12,9 +12,7 @@ const { t } = useI18n()
 const { api } = useRuntimeAPI()
 
 const menus = computed(() => {
-  const moduleMenu = api.module.getMenu('account.general')
-  if (!moduleMenu || !moduleMenu.children) return []
-  return moduleMenu.children
+  return api.module.getMenus((menu) => menu.module === 'account')
 })
 
 const router = useRouter()
@@ -56,14 +54,17 @@ function handleMenuClick(menu: MenuDescriptor) {
 
       <div :class="ui.separator()" />
 
-      <ul :class="ui.group()">
-        <template v-for="menu in menus" :key="menu.id">
-          <li :class="ui.item()" @click="handleMenuClick(menu)">
-            <UiIcon v-if="menu.icon" :name="menu.icon" :class="ui.itemIcon()" />
-            <span :class="ui.itemLabel()">{{ t(menu.label) }}</span>
-          </li>
-        </template>
-      </ul>
+      <template v-for="(group, index) in menus" :key="group.id">
+        <ul :class="ui.group()">
+          <template v-for="menu in group.children" :key="menu.id">
+            <li :class="ui.item()" @click="handleMenuClick(menu)">
+              <UiIcon v-if="menu.icon" :name="menu.icon" :class="ui.itemIcon()" />
+              <span :class="ui.itemLabel()">{{ t(menu.label) }}</span>
+            </li>
+          </template>
+        </ul>
+        <div v-if="index < menus.length - 1" :class="ui.separator()" />
+      </template>
 
       <div :class="ui.separator()" />
 
