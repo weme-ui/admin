@@ -33,7 +33,11 @@ const groups = computed(() => {
 const ui = useNavigationMenuStyle()
 
 function isActive(item: NavigationMenuItemType): boolean {
-  return item.to === active.value || item.id === active.value
+  return (
+    item.to === active.value ||
+    item.id === active.value ||
+    (typeof item.to === 'string' && !!active.value && active.value.startsWith(item.to as string))
+  )
 }
 </script>
 
