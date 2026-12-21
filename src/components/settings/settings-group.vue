@@ -14,18 +14,20 @@ const ui = useSettingsGroupStyle()
       v-if="!!$slots.header || !!$slots.title || !!$slots.description || !!title || !!description"
       :class="ui.header()"
     >
-      <slot name="header">
-        <h4 v-if="!!$slots.title || !!title" :class="ui.title()">
-          <slot name="title">
-            {{ title }}
-          </slot>
-        </h4>
-        <p v-if="!!$slots.description || !!description" :class="ui.description()">
-          <slot name="description">
-            {{ description }}
-          </slot>
-        </p>
-      </slot>
+      <div :class="ui.headerContent()">
+        <slot name="header">
+          <h4 v-if="!!$slots.title || !!title" :class="ui.title()">
+            <slot name="title">
+              {{ title }}
+            </slot>
+          </h4>
+          <p v-if="!!$slots.description || !!description" :class="ui.description()">
+            <slot name="description">
+              {{ description }}
+            </slot>
+          </p>
+        </slot>
+      </div>
       <div v-if="!!$slots.actions" :class="ui.actions()">
         <slot name="actions" />
       </div>
