@@ -13,7 +13,8 @@
     "actions": {
       "back": "Back",
       "cancel": "Cancel",
-      "confirm": "Confirm"
+      "confirm": "Confirm",
+      "hide": "Hide"
     }
   },
   "error": {

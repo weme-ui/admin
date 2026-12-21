@@ -13,7 +13,8 @@
     "actions": {
       "back": "返 回",
       "cancel": "取 消",
-      "confirm": "确 认"
+      "confirm": "确 认",
+      "hide": "隐 藏"
     }
   },
   "error": {
