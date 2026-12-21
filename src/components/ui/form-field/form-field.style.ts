@@ -6,7 +6,7 @@ export const useFormFieldStyle = createVariants({
     root: 'flex gap-2',
     header: 'flex flex-col',
     labelWrapper: 'flex gap-1 select-none',
-    label: 'text-(base highlighted nowrap) font-medium',
+    label: 'text-(sm highlighted nowrap) font-medium',
     description: 'text-(sm subtle)',
     required: 'text-red align-middle',
     content: 'flex flex-col gap-2',
