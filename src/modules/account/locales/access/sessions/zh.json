@@ -1,0 +1,21 @@
+{
+  "account": {
+    "access": {
+      "sessions": {
+        "name": "登录会话",
+        "description": "查看和管理您的活跃登录会话",
+        "status": {
+          "active": "活跃"
+        },
+        "web": {
+          "name": "Web 会话",
+          "description": "这是您账户登录的设备列表。"
+        },
+        "wechat": {
+          "name": "微信会话",
+          "description": "这是您账户通过微信小程序登录的设备列表。"
+        }
+      }
+    }
+  }
+}

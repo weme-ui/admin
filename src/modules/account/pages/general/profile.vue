@@ -5,9 +5,9 @@
 </template>
 
 <route>
-  {
-    "meta": {
-      "layout": "with-sidebar"
-    }
+{
+  "meta": {
+    "layout": "with-sidebar"
   }
-  </route>
+}
+</route>

@@ -3,15 +3,10 @@
     "name": "账号",
     "description": "个人账号",
     "general": {
-      "group": "通用信息",
-      "profile": "个人信息",
-      "notification": "消息通知",
-      "appearance": "外观设置"
+      "name": "通用信息"
     },
     "access": {
-      "group": "访问控制",
-      "security": "密码安全",
-      "sessions": "登录记录"
+      "name": "访问控制"
     },
     "logout": "退出登录"
   }

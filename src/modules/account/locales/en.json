@@ -3,15 +3,10 @@
     "name": "Account",
     "description": "Personal account",
     "general": {
-      "group": "General",
-      "profile": "Profile",
-      "notification": "Notification",
-      "appearance": "Appearance"
+      "name": "General"
     },
     "access": {
-      "group": "Access",
-      "security": "Security",
-      "sessions": "Sessions"
+      "name": "Access"
     },
     "logout": "Logout"
   }

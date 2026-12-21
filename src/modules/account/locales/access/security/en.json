@@ -1,0 +1,46 @@
+{
+  "account": {
+    "access": {
+      "security": {
+        "name": "Security",
+        "description": "View and manage your security settings",
+        "methods": {
+          "name": "Authorization Methods",
+          "description": "Set authorization methods to allow login through these methods"
+        },
+        "email": {
+          "name": "Email",
+          "description": "Set email as authorization method to allow login through email",
+          "bind": "Bind Email"
+        },
+        "phone": {
+          "name": "Phone",
+          "description": "Set phone as authorization method to allow login through phone",
+          "bind": "Verify Phone Number"
+        },
+        "password": {
+          "name": "Password",
+          "description": "Set password as authorization method to allow login through password",
+          "change": {
+            "name": "Change Password",
+            "oldPassword": {
+              "name": "Old Password",
+              "required": "Please enter old password"
+            },
+            "newPassword": {
+              "name": "New Password",
+              "required": "Please enter new password",
+              "minLength": "New password must be at least 8 characters"
+            }
+          }
+        },
+        "wechat": {
+          "name": "Wechat",
+          "description": "Set wechat as authorization method to allow login through wechat",
+          "bind": "Bind Wechat",
+          "unbind": "Unbind Wechat"
+        }
+      }
+    }
+  }
+}

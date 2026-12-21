@@ -1,0 +1,9 @@
+{
+  "account": {
+    "general": {
+      "notification": {
+        "name": "消息通知"
+      }
+    }
+  }
+}

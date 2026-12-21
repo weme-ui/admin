@@ -9,23 +9,39 @@ export default defineModule({
   menus: [
     {
       id: 'general',
-      label: 'account.general.group',
+      label: 'account.general.name',
       children: [
-        { id: 'profile', label: 'account.general.profile', icon: 'mingcute:user-1-line' },
+        {
+          id: 'profile',
+          label: 'account.general.profile.name',
+          icon: 'mingcute:user-1-line',
+        },
         {
           id: 'notification',
-          label: 'account.general.notification',
+          label: 'account.general.notification.name',
           icon: 'mingcute:notification-line',
         },
-        { id: 'appearance', label: 'account.general.appearance', icon: 'mingcute:palette-2-line' },
+        {
+          id: 'appearance',
+          label: 'account.general.appearance.name',
+          icon: 'mingcute:palette-2-line',
+        },
       ],
     },
     {
       id: 'access',
-      label: 'account.access.group',
+      label: 'account.access.name',
       children: [
-        { id: 'security', label: 'account.access.security', icon: 'mingcute:safe-lock-line' },
-        { id: 'sessions', label: 'account.access.sessions', icon: 'mingcute:base-station-line' },
+        {
+          id: 'security',
+          label: 'account.access.security.name',
+          icon: 'mingcute:safe-lock-line',
+        },
+        {
+          id: 'sessions',
+          label: 'account.access.sessions.name',
+          icon: 'mingcute:base-station-line',
+        },
       ],
     },
   ],

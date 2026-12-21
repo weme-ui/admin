@@ -1,0 +1,21 @@
+{
+  "account": {
+    "access": {
+      "sessions": {
+        "name": "Sessions",
+        "description": "View and manage your active login sessions",
+        "status": {
+          "active": "Active"
+        },
+        "web": {
+          "name": "Web sessions",
+          "description": "This is a list of devices that have logged into your account."
+        },
+        "wechat": {
+          "name": "Wechat sessions",
+          "description": "This is a list of devices that have logged into your account through Wechat Mini Program."
+        }
+      }
+    }
+  }
+}

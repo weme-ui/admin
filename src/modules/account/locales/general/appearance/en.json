@@ -1,0 +1,68 @@
+{
+  "account": {
+    "general": {
+      "appearance": {
+        "name": "Appearance",
+        "description": "Set or customize the appearance of your application.",
+        "theme": {
+          "name": "Theme",
+          "mode": {
+            "name": "Theme mode",
+            "description": "Choose light, dark, or system default",
+            "options": {
+              "auto": "Auto",
+              "light": "Light",
+              "dark": "Dark"
+            }
+          },
+          "color": {
+            "name": "Theme color",
+            "description": "Change the primary color of buttons, highlights, and other interface elements"
+          },
+          "text": {
+            "name": "Text color",
+            "description": "Adjust text color and contrast for better readability"
+          }
+        },
+        "locale": {
+          "name": "Locale format",
+          "language": {
+            "name": "Language",
+            "description": "Switch menu, button, and content display language"
+          },
+          "timezone": {
+            "name": "Timezone",
+            "description": "Adjust the timezone of your application"
+          },
+          "date": {
+            "name": "Date format",
+            "description": "Adjust the date format of your application"
+          },
+          "number": {
+            "name": "Number format",
+            "description": "Adjust the number format of your application"
+          }
+        },
+        "style": {
+          "name": "Style",
+          "radius": {
+            "name": "Radius",
+            "description": "Adjust the radius of your application",
+            "options": {
+              "none": "None",
+              "xs": "Extra small",
+              "sm": "Small",
+              "md": "Medium",
+              "lg": "Large",
+              "full": "Full"
+            }
+          }
+        },
+        "scale": {
+          "name": "Scale",
+          "description": "Adjust the scale of your application"
+        }
+      }
+    }
+  }
+}
