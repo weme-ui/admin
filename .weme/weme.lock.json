@@ -394,7 +394,6 @@
       "name": "icon",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -411,7 +410,8 @@
           "source": "src/components/icon/README.md",
           "dest": "src/components/ui/icon/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "icon-tile",
@@ -635,6 +635,34 @@
       "prefix": "ui"
     },
     {
+      "name": "password-strength",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "prefix": "ui",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/password-strength/password-strength.vue",
+          "dest": "src/components/ui/password-strength/password-strength.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/password-strength/password-strength.props.ts",
+          "dest": "src/components/ui/password-strength/password-strength.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/password-strength/password-strength.style.ts",
+          "dest": "src/components/ui/password-strength/password-strength.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/password-strength/README.md",
+          "dest": "src/components/ui/password-strength/README.md"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "component",
       "registry": "weme-ui/slim",
@@ -773,7 +801,6 @@
       "name": "switch",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -795,7 +822,8 @@
           "source": "src/components/switch/README.md",
           "dest": "src/components/ui/switch/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "theme-provider",
@@ -949,6 +977,23 @@
           "kind": "doc",
           "source": "src/composables/use-group-items.md",
           "dest": "src/composables/use-group-items.md"
+        }
+      ]
+    },
+    {
+      "name": "use-password-strength",
+      "type": "composable",
+      "registry": "weme-ui/slim",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/composables/use-password-strength.ts",
+          "dest": "src/composables/use-password-strength.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/composables/use-password-strength.md",
+          "dest": "src/composables/use-password-strength.md"
         }
       ]
     },
