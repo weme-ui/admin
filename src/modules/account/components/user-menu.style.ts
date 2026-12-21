@@ -2,7 +2,7 @@ import { createVariants } from '~/utils/styles'
 
 export const useUserMenuStyle = createVariants({
   slots: {
-    popover: 'min-w-70 p-unset',
+    popover: 'min-w-70 p-unset bg-neutral-2',
     trigger: 'relative size-8 rounded-full data-[active]:ring-(2 accent)',
     user: 'flex gap-md p-lg select-none',
     profile: 'flex flex-col',
