@@ -9,7 +9,7 @@ const ui = useSettingsGroupStyle()
 </script>
 
 <template>
-  <Primitive :class="cn(ui.root(), props.class)">
+  <Primitive :as="as" :as-child="asChild" :class="cn(ui.root(), props.class)">
     <div
       v-if="!!$slots.header || !!$slots.title || !!$slots.description || !!title || !!description"
       :class="ui.header()"

@@ -7,6 +7,6 @@ export const useSettingsGroupStyle = createVariants({
     title: 'text-sm font-medium',
     description: 'text-(xs muted)',
     actions: 'absolute right-0 bottom-3',
-    content: 'rounded-lg bg-neutral-2 b b-default',
+    content: 'rounded-lg bg-neutral-2 gradient-border',
   },
 })
