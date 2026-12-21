@@ -191,6 +191,7 @@ export default defineConfig(({ mode }) => {
     optimizeDeps: {
       include: [
         '@iconify/vue',
+        '@tanstack/vue-form',
         '@vueuse/core',
         '@weme-ui/utilities',
         'clsx',
@@ -200,6 +201,7 @@ export default defineConfig(({ mode }) => {
         'reka-ui/namespaced',
         'tailwind-merge',
         'tailwind-variants/lite',
+        'valibot',
       ],
     },
 
