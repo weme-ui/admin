@@ -6,7 +6,7 @@ import Vue from '@vitejs/plugin-vue'
 import VueJsx from '@vitejs/plugin-vue-jsx'
 import WemeUIConfig from '@weme-ui/config'
 import MagicString from 'magic-string'
-import path, { resolve } from 'node:path'
+import { resolve } from 'node:path'
 import { dirname } from 'node:path/posix'
 import { fileURLToPath } from 'node:url'
 import UnoCSS from 'unocss/vite'
@@ -156,10 +156,17 @@ export default defineConfig(({ mode }) => {
     },
 
     resolve: {
-      alias: {
-        '~': path.resolve(import.meta.dirname, 'src'),
-        '~~': path.resolve(import.meta.dirname, '.'),
-      },
+      alias: [
+        { find: '~', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
+        { find: '~~', replacement: fileURLToPath(new URL('.', import.meta.url)) },
+
+        // FIXME: `tsconfig.json` 中的 `paths` 难搞，先注释掉吧
+        // Find components in modules: @/account/user-menu.vue -> src/modules/account/components/user-menu.vue
+        // {
+        //   find: /^@\/([^/]+)\/(.+)$/,
+        //   replacement: fileURLToPath(new URL('./src/modules/$1/components/$2', import.meta.url)),
+        // },
+      ],
     },
 
     build: {
