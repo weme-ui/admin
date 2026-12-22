@@ -62,12 +62,12 @@ const scalingOptions = computed<SelectItems>(() => [
 </script>
 
 <template>
-  <SettingsSection
+  <SettingsPage
     :title="t('account.general.appearance.name')"
     :description="t('account.general.appearance.description')"
   >
-    <Card :caption="t('account.general.appearance.theme.name')">
-      <Item
+    <ContentCard :caption="t('account.general.appearance.theme.name')">
+      <ContentItem
         icon="mingcute:contrast-line"
         :label="t('account.general.appearance.theme.mode.name')"
         :description="t('account.general.appearance.theme.mode.description')"
@@ -79,9 +79,9 @@ const scalingOptions = computed<SelectItems>(() => [
           :items="appearanceOptions"
           @change="(value) => setAppearance(value as ThemeModeValue)"
         />
-      </Item>
+      </ContentItem>
 
-      <Item
+      <ContentItem
         icon="mingcute:palette-line"
         :label="t('account.general.appearance.theme.color.name')"
         :description="t('account.general.appearance.theme.color.description')"
@@ -93,9 +93,9 @@ const scalingOptions = computed<SelectItems>(() => [
           :colors="accentColors"
           @change="(value) => setAccent(value as ThemeAccentValue)"
         />
-      </Item>
+      </ContentItem>
 
-      <Item
+      <ContentItem
         icon="mingcute:text-color-line"
         :label="t('account.general.appearance.theme.text.name')"
         :description="t('account.general.appearance.theme.text.description')"
@@ -106,11 +106,11 @@ const scalingOptions = computed<SelectItems>(() => [
           :colors="neutralColors"
           @change="(value) => setNeutral(value as ThemeNeutralValue)"
         />
-      </Item>
-    </Card>
+      </ContentItem>
+    </ContentCard>
 
-    <Card :caption="t('account.general.appearance.style.name')">
-      <Item
+    <ContentCard :caption="t('account.general.appearance.style.name')">
+      <ContentItem
         icon="mingcute:border-radius-line"
         :label="t('account.general.appearance.style.radius.name')"
         :description="t('account.general.appearance.style.radius.description')"
@@ -122,9 +122,9 @@ const scalingOptions = computed<SelectItems>(() => [
           :items="radiusOptions"
           @change="(value) => setRadius(value as ThemeRadiusValue)"
         />
-      </Item>
+      </ContentItem>
 
-      <Item
+      <ContentItem
         icon="mingcute:aspect-ratio-line"
         :label="t('account.general.appearance.style.scaling.name')"
         :description="t('account.general.appearance.style.scaling.description')"
@@ -135,11 +135,11 @@ const scalingOptions = computed<SelectItems>(() => [
           :items="scalingOptions"
           @change="(value) => setScaling(value as ThemeScalingValue)"
         />
-      </Item>
-    </Card>
+      </ContentItem>
+    </ContentCard>
 
-    <Card :caption="t('account.general.appearance.locale.name')">
-      <Item
+    <ContentCard :caption="t('account.general.appearance.locale.name')">
+      <ContentItem
         icon="mingcute:translate-2-line"
         :label="t('account.general.appearance.locale.language.name')"
         :description="t('account.general.appearance.locale.language.description')"
@@ -151,35 +151,35 @@ const scalingOptions = computed<SelectItems>(() => [
           :items="localeOptions"
           @change="(value) => setLocale(value as LocaleValue)"
         />
-      </Item>
+      </ContentItem>
 
-      <Item
+      <ContentItem
         icon="mingcute:time-line"
         :label="t('account.general.appearance.locale.timezone.name')"
         :description="t('account.general.appearance.locale.timezone.description')"
         underline
       >
         <span class="text-xs">待实现</span>
-      </Item>
+      </ContentItem>
 
-      <Item
+      <ContentItem
         icon="mingcute:hours-line"
         :label="t('account.general.appearance.locale.date.name')"
         :description="t('account.general.appearance.locale.date.description')"
         underline
       >
         <span class="text-xs">待实现</span>
-      </Item>
+      </ContentItem>
 
-      <Item
+      <ContentItem
         icon="mingcute:binary-line"
         :label="t('account.general.appearance.locale.number.name')"
         :description="t('account.general.appearance.locale.number.description')"
       >
         <span class="text-xs">待实现</span>
-      </Item>
-    </Card>
-  </SettingsSection>
+      </ContentItem>
+    </ContentCard>
+  </SettingsPage>
 </template>
 
 <route>

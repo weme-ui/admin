@@ -17,15 +17,15 @@ const toggleShowChangePassword = useToggle(showChangePassword)
 </script>
 
 <template>
-  <SettingsSection
+  <SettingsPage
     :title="t('account.access.security.name')"
     :description="t('account.access.security.description')"
   >
-    <Card
+    <ContentCard
       :caption="t('account.access.security.methods.name')"
       :summary="t('account.access.security.methods.description')"
     >
-      <Item
+      <ContentItem
         icon="mingcute:mail-line"
         :label="t('account.access.security.email.name')"
         :description="t('account.access.security.email.description')"
@@ -47,9 +47,9 @@ const toggleShowChangePassword = useToggle(showChangePassword)
         <template #expand>
           <ChangeEmail />
         </template>
-      </Item>
+      </ContentItem>
 
-      <Item
+      <ContentItem
         icon="mingcute:cellphone-line"
         :label="t('account.access.security.phone.name')"
         :description="t('account.access.security.phone.description')"
@@ -71,9 +71,9 @@ const toggleShowChangePassword = useToggle(showChangePassword)
         <template #expand>
           <ChangePhoneNumber />
         </template>
-      </Item>
+      </ContentItem>
 
-      <Item
+      <ContentItem
         icon="mingcute:lock-line"
         :label="t('account.access.security.password.name')"
         :description="t('account.access.security.password.description')"
@@ -95,9 +95,9 @@ const toggleShowChangePassword = useToggle(showChangePassword)
         <template #expand>
           <ChangePassword />
         </template>
-      </Item>
+      </ContentItem>
 
-      <Item
+      <ContentItem
         icon="mingcute:scan-line"
         :label="t('account.access.security.wechat.name')"
         :description="t('account.access.security.wechat.description')"
@@ -108,9 +108,9 @@ const toggleShowChangePassword = useToggle(showChangePassword)
           variant="soft"
           size="sm"
         />
-      </Item>
-    </Card>
-  </SettingsSection>
+      </ContentItem>
+    </ContentCard>
+  </SettingsPage>
 </template>
 
 <route>
