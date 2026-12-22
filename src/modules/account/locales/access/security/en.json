@@ -23,19 +23,27 @@
               "required": "Please enter verification code",
               "invalid": "Please enter a valid verification code",
               "match": "Verification code does not match"
-            },
-            "sendCode": {
-              "name": "Send Verification Code",
-              "countdown": "{countdown} seconds",
-              "success": "Verification code sent",
-              "error": "Failed to send verification code"
             }
           }
         },
         "phone": {
           "name": "Phone",
           "description": "Set phone as authorization method to allow login through phone",
-          "bind": "Verify Phone Number"
+          "change": {
+            "name": "Change Phone Number",
+            "tips": "After entering the phone number, the system will send a verification code to your phone number, please check your phone number",
+            "phone": {
+              "name": "Phone Number",
+              "required": "Please enter phone number",
+              "invalid": "Please enter a valid phone number"
+            },
+            "code": {
+              "name": "Verification Code",
+              "required": "Please enter verification code",
+              "invalid": "Please enter a valid verification code",
+              "match": "Verification code does not match"
+            }
+          }
         },
         "password": {
           "name": "Password",

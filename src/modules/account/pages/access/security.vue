@@ -2,11 +2,15 @@
 import { useToggle } from '@vueuse/core'
 import ChangeEmail from '../../components/security/change-email.vue'
 import ChangePassword from '../../components/security/change-password.vue'
+import ChangePhoneNumber from '../../components/security/change-phone-number.vue'
 
 const { t } = useI18n()
 
 const showChangeEmail = ref(false)
 const toggleShowChangeEmail = useToggle(showChangeEmail)
+
+const showChangePhone = ref(false)
+const toggleShowChangePhone = useToggle(showChangePhone)
 
 const showChangePassword = ref(false)
 const toggleShowChangePassword = useToggle(showChangePassword)
@@ -49,18 +53,24 @@ const toggleShowChangePassword = useToggle(showChangePassword)
         icon="mingcute:cellphone-line"
         :label="t('account.access.security.phone.name')"
         :description="t('account.access.security.phone.description')"
-        :expand="showChangeEmail"
+        :expand="showChangePhone"
         underline
       >
         <UiButton
           :label="
-            showChangeEmail ? t('common.actions.hide') : t('account.access.security.phone.bind')
+            showChangePhone
+              ? t('common.actions.hide')
+              : t('account.access.security.phone.change.name')
           "
-          :icon="showChangeEmail ? 'mingcute:eye-off-line' : 'mingcute:link-2-line'"
+          :icon="showChangePhone ? 'mingcute:eye-off-line' : 'mingcute:link-2-line'"
           variant="soft"
           size="sm"
-          @click="toggleShowChangeEmail()"
+          @click="toggleShowChangePhone()"
         />
+
+        <template #expand>
+          <ChangePhoneNumber />
+        </template>
       </Item>
 
       <Item

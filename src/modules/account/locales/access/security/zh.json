@@ -23,19 +23,27 @@
               "required": "请输入验证码",
               "invalid": "请输入有效的验证码",
               "match": "验证码不匹配"
-            },
-            "sendCode": {
-              "name": "发送验证码",
-              "countdown": "{countdown} 秒",
-              "success": "验证码已发送",
-              "error": "发送验证码失败"
             }
           }
         },
         "phone": {
           "name": "手机号",
           "description": "设置手机号作为授权方式，允许通过手机号进行登录授权",
-          "bind": "验证手机号"
+          "change": {
+            "name": "绑定手机号",
+            "tips": "填写手机号后，系统将发送验证码到您的手机号，请注意查收。",
+            "phone": {
+              "name": "手机号",
+              "required": "请输入手机号",
+              "invalid": "请输入有效的手机号"
+            },
+            "code": {
+              "name": "验证码",
+              "required": "请输入验证码",
+              "invalid": "请输入有效的验证码",
+              "match": "验证码不匹配"
+            }
+          }
         },
         "password": {
           "name": "密码",

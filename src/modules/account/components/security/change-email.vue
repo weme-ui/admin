@@ -38,8 +38,8 @@ function onSendCode() {
   sendingCode.value = true
 
   toast.add({
-    title: t('account.access.security.email.change.sendCode.name'),
-    description: t('account.access.security.email.change.sendCode.success'),
+    title: t('common.actions.sendCode.name'),
+    description: t('common.actions.sendCode.success'),
     status: 'success',
   })
 
@@ -87,10 +87,10 @@ watch(sendCodeTimeout, (value) => {
             size="sm"
             :label="
               sendingCode
-                ? t('account.access.security.email.change.sendCode.countdown', {
+                ? t('common.actions.sendCode.countdown', {
                     countdown: sendCodeTimeout,
                   })
-                : t('account.access.security.email.change.sendCode.name')
+                : t('common.actions.sendCode.name')
             "
             :disabled="sendingCode"
             @click="onSendCode"
