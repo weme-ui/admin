@@ -1,12 +1,12 @@
 <script lang="ts" setup>
-import type { ItemProps } from './item.props'
+import type { ContentItemProps } from './item.props'
 import { toBoolValue } from '~/utils/props'
 import { cn } from '~/utils/styles'
-import { useItemStyle } from './item.style'
+import { useContentItemStyle } from './item.style'
 
-const props = defineProps<ItemProps>()
+const props = defineProps<ContentItemProps>()
 const ui = computed(() =>
-  useItemStyle({
+  useContentItemStyle({
     linkable: toBoolValue(props.linkable),
     underline: toBoolValue(props.underline),
   }),

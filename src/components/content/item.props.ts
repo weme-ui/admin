@@ -1,7 +1,7 @@
 import type { IconifyIconProps } from '@iconify/vue'
-import type { ItemStyleSlots } from './item.style'
+import type { ContentItemStyleSlots } from './item.style'
 
-export interface ItemProps {
+export interface ContentItemProps {
   icon?: IconifyIconProps['icon']
   label?: string
   description?: string
@@ -9,5 +9,5 @@ export interface ItemProps {
   linkable?: boolean
   underline?: boolean
   class?: any
-  ui?: Partial<ItemStyleSlots>
+  ui?: Partial<ContentItemStyleSlots>
 }

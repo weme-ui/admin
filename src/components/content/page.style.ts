@@ -1,6 +1,6 @@
 import { createVariants } from '~/utils/styles'
 
-export const useSettingsSectionStyle = createVariants({
+export const useContentPageStyle = createVariants({
   slots: {
     root: 'mx-auto py-6 flex flex-col',
     header: 'relative flex flex-col gap-1 pb-4',
@@ -9,13 +9,6 @@ export const useSettingsSectionStyle = createVariants({
     actions: 'absolute right-0 bottom-3',
     content: 'flex flex-col gap-12 py-8',
   },
-
-  variants: {
-    breakpoint: {
-      mobile: { root: 'w-full' },
-      tablet: { root: 'w-xl' },
-      laptop: { root: 'w-2xl' },
-      desktop: { root: 'w-4xl' },
-    },
-  },
 })
+
+export type ContentPageStyleSlots = (typeof useContentPageStyle)['slots']

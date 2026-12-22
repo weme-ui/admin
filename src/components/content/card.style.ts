@@ -1,6 +1,6 @@
 import { createVariants } from '~/utils/styles'
 
-export const useCardStyle = createVariants({
+export const useContentCardStyle = createVariants({
   slots: {
     root: 'flex flex-col gap-3',
     overview: 'flex items-center',
@@ -15,4 +15,4 @@ export const useCardStyle = createVariants({
   },
 })
 
-export type CardStyleSlots = (typeof useCardStyle)['slots']
+export type ContentCardStyleSlots = (typeof useContentCardStyle)['slots']

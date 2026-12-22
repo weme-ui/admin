@@ -1,10 +1,10 @@
 <script lang="ts" setup>
-import type { CardProps } from './card.props'
+import type { ContentCardProps } from './card.props'
 import { cn } from '~/utils/styles'
-import { useCardStyle } from './card.style'
+import { useContentCardStyle } from './card.style'
 
-const props = defineProps<CardProps>()
-const ui = useCardStyle()
+const props = defineProps<ContentCardProps>()
+const ui = useContentCardStyle()
 </script>
 
 <template>

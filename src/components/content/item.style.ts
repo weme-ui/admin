@@ -1,6 +1,6 @@
 import { createVariants } from '~/utils/styles'
 
-export const useItemStyle = createVariants({
+export const useContentItemStyle = createVariants({
   slots: {
     root: 'relative flex flex-col px-4 gap-3',
     wrapper: 'flex items-center gap-4',
@@ -30,4 +30,4 @@ export const useItemStyle = createVariants({
   },
 })
 
-export type ItemStyleSlots = (typeof useItemStyle)['slots']
+export type ContentItemStyleSlots = (typeof useContentItemStyle)['slots']
