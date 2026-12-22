@@ -14,7 +14,13 @@
       "back": "返 回",
       "cancel": "取 消",
       "confirm": "确 认",
-      "hide": "隐 藏"
+      "hide": "隐 藏",
+      "sendCode": {
+        "name": "发送验证码",
+        "countdown": "{countdown} 秒",
+        "success": "验证码已发送",
+        "error": "发送验证码失败"
+      }
     }
   },
   "error": {

@@ -14,7 +14,13 @@
       "back": "Back",
       "cancel": "Cancel",
       "confirm": "Confirm",
-      "hide": "Hide"
+      "hide": "Hide",
+      "sendCode": {
+        "name": "Send Verification Code",
+        "countdown": "{countdown} seconds",
+        "success": "Verification code sent",
+        "error": "Failed to send verification code"
+      }
     }
   },
   "error": {
