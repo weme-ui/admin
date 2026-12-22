@@ -11,7 +11,26 @@
         "email": {
           "name": "Email",
           "description": "Set email as authorization method to allow login through email",
-          "bind": "Bind Email"
+          "change": {
+            "name": "Change Email",
+            "address": {
+              "name": "Email Address",
+              "required": "Please enter email address",
+              "invalid": "Please enter a valid email address"
+            },
+            "code": {
+              "name": "Verification Code",
+              "required": "Please enter verification code",
+              "invalid": "Please enter a valid verification code",
+              "match": "Verification code does not match"
+            },
+            "sendCode": {
+              "name": "Send Verification Code",
+              "countdown": "{countdown} seconds",
+              "success": "Verification code sent",
+              "error": "Failed to send verification code"
+            }
+          }
         },
         "phone": {
           "name": "Phone",

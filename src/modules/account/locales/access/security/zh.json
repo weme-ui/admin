@@ -11,7 +11,26 @@
         "email": {
           "name": "邮箱",
           "description": "设置邮箱作为授权方式，允许通过邮箱进行登录授权",
-          "bind": "绑定邮箱"
+          "change": {
+            "name": "绑定邮箱",
+            "address": {
+              "name": "邮箱地址",
+              "required": "请输入邮箱地址",
+              "invalid": "请输入有效的邮箱地址"
+            },
+            "code": {
+              "name": "验证码",
+              "required": "请输入验证码",
+              "invalid": "请输入有效的验证码",
+              "match": "验证码不匹配"
+            },
+            "sendCode": {
+              "name": "发送验证码",
+              "countdown": "{countdown} 秒",
+              "success": "验证码已发送",
+              "error": "发送验证码失败"
+            }
+          }
         },
         "phone": {
           "name": "手机号",

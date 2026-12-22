@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { useToggle } from '@vueuse/core'
+import ChangeEmail from '../../components/security/change-email.vue'
 import ChangePassword from '../../components/security/change-password.vue'
 
 const { t } = useI18n()
+
+const showChangeEmail = ref(false)
+const toggleShowChangeEmail = useToggle(showChangeEmail)
 
 const showChangePassword = ref(false)
 const toggleShowChangePassword = useToggle(showChangePassword)
@@ -21,27 +25,41 @@ const toggleShowChangePassword = useToggle(showChangePassword)
         icon="mingcute:mail-line"
         :label="t('account.access.security.email.name')"
         :description="t('account.access.security.email.description')"
+        :expand="showChangeEmail"
         underline
       >
         <UiButton
-          :label="t('account.access.security.email.bind')"
-          icon="mingcute:link-2-line"
+          :label="
+            showChangeEmail
+              ? t('common.actions.hide')
+              : t('account.access.security.email.change.name')
+          "
+          :icon="showChangeEmail ? 'mingcute:eye-off-line' : 'mingcute:link-2-line'"
           variant="soft"
           size="sm"
+          @click="toggleShowChangeEmail()"
         />
+
+        <template #expand>
+          <ChangeEmail />
+        </template>
       </Item>
 
       <Item
         icon="mingcute:cellphone-line"
         :label="t('account.access.security.phone.name')"
         :description="t('account.access.security.phone.description')"
+        :expand="showChangeEmail"
         underline
       >
         <UiButton
-          :label="t('account.access.security.phone.bind')"
-          icon="mingcute:link-2-line"
+          :label="
+            showChangeEmail ? t('common.actions.hide') : t('account.access.security.phone.bind')
+          "
+          :icon="showChangeEmail ? 'mingcute:eye-off-line' : 'mingcute:link-2-line'"
           variant="soft"
           size="sm"
+          @click="toggleShowChangeEmail()"
         />
       </Item>
 
