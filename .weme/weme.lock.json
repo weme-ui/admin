@@ -50,7 +50,6 @@
       "name": "alert",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -72,7 +71,8 @@
           "source": "src/components/alert/README.md",
           "dest": "src/components/ui/alert/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "animated-toggle-icon",
@@ -422,7 +422,6 @@
       "name": "icon",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -439,7 +438,8 @@
           "source": "src/components/icon/README.md",
           "dest": "src/components/ui/icon/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "icon-tile",
@@ -534,7 +534,6 @@
       "name": "link-overlay",
       "type": "component",
       "registry": "weme-ui/slim",
-      "prefix": "ui",
       "files": [
         {
           "kind": "file",
@@ -556,7 +555,8 @@
           "source": "src/components/link-overlay/README.md",
           "dest": "src/components/ui/link-overlay/README.md"
         }
-      ]
+      ],
+      "prefix": "ui"
     },
     {
       "name": "modal",
@@ -689,6 +689,34 @@
         }
       ],
       "prefix": "ui"
+    },
+    {
+      "name": "pin-input",
+      "type": "component",
+      "registry": "weme-ui/slim",
+      "prefix": "ui",
+      "files": [
+        {
+          "kind": "file",
+          "source": "src/components/pin-input/pin-input.vue",
+          "dest": "src/components/ui/pin-input/pin-input.vue"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/pin-input/pin-input.props.ts",
+          "dest": "src/components/ui/pin-input/pin-input.props.ts"
+        },
+        {
+          "kind": "file",
+          "source": "src/components/pin-input/pin-input.style.ts",
+          "dest": "src/components/ui/pin-input/pin-input.style.ts"
+        },
+        {
+          "kind": "doc",
+          "source": "src/components/pin-input/README.md",
+          "dest": "src/components/ui/pin-input/README.md"
+        }
+      ]
     },
     {
       "name": "popover",
