@@ -3,7 +3,29 @@
     "general": {
       "profile": {
         "name": "Profile",
-        "description": "Manage your profile information"
+        "description": "Manage your profile information",
+        "basic": {
+          "name": "Basic Information",
+          "username": {
+            "name": "Username",
+            "description": "Your username, for login and identification",
+            "placeholder": "Please enter your username"
+          },
+          "avatar": {
+            "name": "Avatar",
+            "description": "Your avatar, for displaying your personal image",
+            "placeholder": "Please select your avatar"
+          },
+          "pronouns": {
+            "name": "Pronouns",
+            "description": "Your pronouns, for addressing you",
+            "placeholder": "Please select pronouns",
+            "options": {
+              "mr": "Mr.",
+              "ms": "Ms."
+            }
+          }
+        }
       }
     }
   }

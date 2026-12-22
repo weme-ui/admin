@@ -3,7 +3,29 @@
     "general": {
       "profile": {
         "name": "个人信息",
-        "description": "管理您的个人信息"
+        "description": "管理您的个人信息",
+        "basic": {
+          "name": "基础信息",
+          "username": {
+            "name": "用户名",
+            "description": "您的用户名，用于登录和识别",
+            "placeholder": "请输入用户名"
+          },
+          "avatar": {
+            "name": "头像",
+            "description": "您的头像，用于展示您的个人形象",
+            "placeholder": "请选择头像"
+          },
+          "pronouns": {
+            "name": "称谓",
+            "description": "您的称谓，用于称呼您",
+            "placeholder": "请选择称谓",
+            "options": {
+              "mr": "先生",
+              "ms": "女士"
+            }
+          }
+        }
       }
     }
   }
