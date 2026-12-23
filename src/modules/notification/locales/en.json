@@ -1,0 +1,16 @@
+{
+  "notification": {
+    "name": "Message",
+    "description": "Message center",
+    "inbox": {
+      "name": "Inbox"
+    },
+    "system": {
+      "name": "System notification"
+    },
+    "empty": {
+      "title": "No messages",
+      "description": "You don't have any messages yet."
+    }
+  }
+}

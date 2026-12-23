@@ -1,0 +1,16 @@
+{
+  "notification": {
+    "name": "消息通知",
+    "description": "消息中心",
+    "inbox": {
+      "name": "收件箱"
+    },
+    "system": {
+      "name": "系统消息"
+    },
+    "empty": {
+      "title": "没有消息",
+      "description": "您还没有收到任何消息"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "notification": {
+    "inbox": {
+      "index": {
+        "name": "我的消息",
+        "description": "您有 {count} 条未读消息"
+      },
+      "reply": {
+        "name": "回复消息"
+      },
+      "mention": {
+        "name": "提及消息"
+      }
+    },
+    "system": {
+      "notification": {
+        "name": "系统消息"
+      }
+    }
+  }
+}

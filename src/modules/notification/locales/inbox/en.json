@@ -1,0 +1,21 @@
+{
+  "notification": {
+    "inbox": {
+      "index": {
+        "name": "My message",
+        "description": "You have {count} unread messages"
+      },
+      "reply": {
+        "name": "Reply"
+      },
+      "mention": {
+        "name": "Mention"
+      }
+    },
+    "system": {
+      "notification": {
+        "name": "Notification"
+      }
+    }
+  }
+}
