@@ -7,21 +7,21 @@ const props = withDefaults(defineProps<ContentPageProps>(), {
   breakpoint: false,
 })
 
-const ui = useContentPageStyle()
 const { breakpoint } = useLayoutContent()
+const ui = useContentPageStyle()
 
 const classNames = computed(() => {
   if (props.breakpoint === false) return ''
 
   switch (breakpoint.value) {
     case 'mobile':
-      return props.breakpoint?.mobile
+      return props.breakpoint === true ? 'w-full' : props.breakpoint?.mobile
     case 'tablet':
-      return props.breakpoint?.tablet
+      return props.breakpoint === true ? 'w-xl' : props.breakpoint?.tablet
     case 'laptop':
-      return props.breakpoint?.laptop
+      return props.breakpoint === true ? 'w-2xl' : props.breakpoint?.laptop
     case 'desktop':
-      return props.breakpoint?.desktop
+      return props.breakpoint === true ? 'w-4xl' : props.breakpoint?.desktop
     default:
       return ''
   }

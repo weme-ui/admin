@@ -10,7 +10,7 @@ interface ContentPageBreakpoint {
 export interface ContentPageProps {
   title?: string
   description?: string
-  breakpoint?: ContentPageBreakpoint | false
+  breakpoint?: ContentPageBreakpoint | boolean
   class?: any
   ui?: Partial<ContentPageStyleSlots>
 }
